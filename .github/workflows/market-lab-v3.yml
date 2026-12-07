@@ -1,0 +1,66 @@
+name: Market Evolution Lab V3
+on:
+  schedule:
+    - cron: '20 8 * * 1-5'
+    - cron: '20 10 * * 1-5'
+    - cron: '20 22 * * 0-4'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'lab-v3/mel/**'
+      - 'lab-v3/tests/**'
+      - 'lab-v3/config/**'
+      - 'lab-v3/requirements*.txt'
+      - '.github/workflows/market-lab-v3.yml'
+permissions:
+  contents: write
+concurrency:
+  group: market-lab-v3
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: lab-v3
+    env:
+      TZ: Asia/Taipei
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: lab-v3/requirements-lock.txt
+      - name: Install free dependencies
+        run: pip install -r requirements-lock.txt
+      - name: Financial and integrity tests
+        run: python -m pytest tests -q --junitxml=reports/tests.xml
+      - name: Collect official data and publish forward forecasts
+        run: python -m mel.run --collect
+      - name: Bounded weekly candidate research
+        if: github.event_name != 'schedule' || github.event.schedule == '20 8 * * 1-5'
+        run: |
+          if [ "$(TZ=Asia/Taipei date +%u)" = "1" ] || [ "${{ github.event_name }}" != "schedule" ]; then
+            python -m mel.run --research
+          fi
+      - name: Generate acceptance and operating reports
+        if: always()
+        run: python -m mel.report
+      - name: Persist ledger partitions and reports
+        if: always()
+        working-directory: .
+        run: |
+          git config user.name 'market-evolution-lab'
+          git config user.email 'market-evolution-lab@users.noreply.github.com'
+          git add lab-v3/data lab-v3/reports lab-v3/DELIVERY.md
+          if ! git diff --cached --quiet; then
+            git commit -m "lab-v3: persist official snapshots and immutable research records"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

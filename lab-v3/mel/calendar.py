@@ -1,0 +1,44 @@
+from datetime import date,datetime,timedelta
+import re
+
+class Calendar:
+    def __init__(self,records):
+        self.holidays=set();self.years=set();self.revisions=[]
+        for rec in records:
+            data=rec['data']
+            if str(data.get('stat','')).lower()!='ok' or not data.get('data'):continue
+            self.years.add(rec['year']);self.revisions.append(rec.get('_id'))
+            for row in data['data']:
+                if '開始交易' not in row[1] and '最後交易' not in row[1]:self.holidays.add(row[0])
+    def is_open(self,d):
+        d=date.fromisoformat(str(d))
+        if d.year not in self.years:raise ValueError(f'official calendar missing: {d.year}')
+        return d.weekday()<5 and d.isoformat() not in self.holidays
+    def advance(self,d,n):
+        d=date.fromisoformat(str(d));step=1 if n>=0 else -1;left=abs(n)
+        while left:
+            d+=timedelta(days=step)
+            if self.is_open(d):left-=1
+        return d.isoformat()
+    def expected_close_date(self,at):
+        d=at.date()
+        if not self.is_open(d) or at.hour<16:return self.advance(d,-1)
+        return d.isoformat()
+    def expiry(self,code):
+        m=re.fullmatch(r'(\d{4})(\d{2})(?:([WF])(\d))?',code)
+        if not m:raise ValueError('unsupported contract code')
+        y,mo=int(m[1]),int(m[2]);wd=4 if m[3]=='F' else 2;n=int(m[4]) if m[4] else 3
+        d=date(y,mo,1);d+=timedelta(days=(wd-d.weekday())%7+7*(n-1))
+        if d.month!=mo:raise ValueError('invalid expiry ordinal')
+        # Official rule: business-day postponement. Actual listing, not this rule, activates contracts.
+        while not self.is_open(d):d+=timedelta(days=1)
+        return d.isoformat()
+
+def night_trade_date(timestamp,calendar):
+    dt=datetime.fromisoformat(timestamp)
+    if dt.tzinfo is None:raise ValueError('timezone required')
+    if dt.hour>=15:return calendar.advance(dt.date(),1)
+    if dt.hour<5:
+        previous=dt.date()-timedelta(days=1)
+        return calendar.advance(previous,1)
+    raise ValueError('not a night-session timestamp')

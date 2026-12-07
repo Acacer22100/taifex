@@ -1,0 +1,11 @@
+__pycache__/
+lab-v3/data/lab.sqlite
+lab-v3/data/ledger.jsonl.gz
+lab-v3/data/raw/
+*.pyc
+lab-v3/data/*.sqlite-wal
+lab-v3/data/*.sqlite-shm
+lab-v3/data/cache/
+lab-v3/data/backups/
+lab-v3/.pytest_cache/
+lab-v3/.venv/

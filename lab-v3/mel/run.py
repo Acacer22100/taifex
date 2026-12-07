@@ -1,0 +1,299 @@
+from __future__ import annotations
+import argparse,json,sys,time,shutil,gzip,sqlite3,platform
+from pathlib import Path
+from datetime import datetime,date,timedelta
+import numpy as np,pandas as pd
+from .core import Ledger,ROOT,now,TPE,num,day,digest,write_json,canonical,archive_raw
+from .calendar import Calendar
+from .models import empirical,walk_forward,metrics,crps,QUANTILES,shadow
+from .derivatives import implied_vol,greeks,payoff,payoff_summary,dividend_impact
+from .validation import policy,check_guards,promotion,risk_gate
+
+def latest_datasets(ledger):
+    out={}
+    for r in ledger.records('dataset'):out[r['source']]=r
+    return out
+
+def price_frames(ledger):
+    rows=ledger.records('price');out={}
+    for symbol in ['TAIEX','TAIEX_TR']:
+        selected=[r for r in rows if r['symbol']==symbol]
+        if selected:
+            frame=pd.DataFrame(selected).drop_duplicates('date',keep='last').sort_values('date').reset_index(drop=True)
+            out[symbol]=frame
+    return out
+
+def verify_due(ledger,frames):
+    count=0
+    for pred in ledger.records('forecast'):
+        if ledger.has_key('evaluation',pred['_id']):continue
+        frame=frames.get(pred['symbol'])
+        if frame is None:continue
+        actual=frame.loc[frame.date==pred['target_date']]
+        if actual.empty:continue
+        # Never evaluate against a different target (settlement vs close).
+        if pred['target_type']!='official_daily_close':continue
+        close=float(actual.iloc[-1]['close']);ret=close/pred['base_price']-1;qs=np.array(list(pred['quantiles'].values()))
+        prob=pred['p_up'];up=int(ret>0);samples=np.array(pred['endpoint_samples'])
+        ledger.append('evaluation',pred['_id'],{'forecast_id':pred['_id'],'symbol':pred['symbol'],'horizon':pred['horizon'],
+          'model':pred['model'],'issued_at':pred['issued_at'],'base_date':pred['base_date'],'target_date':pred['target_date'],
+          'actual_close':close,'actual_price_record':actual.iloc[-1]['_id'],'verified_at':now(),
+          'error_points':pred['expected_price']-close,'brier':(prob-up)**2,
+          'log_loss':float(-np.log(max(prob if up else 1-prob,1e-8))),
+          'crps_points':crps(samples,close),'coverage90':int(qs[1]<=close<=qs[7]),
+          'pinball_points':float(np.mean(np.maximum(QUANTILES*(close-qs),(QUANTILES-1)*(close-qs)))),
+          'research_type':'true_forward','immutable_original':True})
+        count+=1
+    return count
+
+def issue(ledger,frames,cal,at=None):
+    at=at or datetime.now(TPE);issued=[];blocked=[]
+    for symbol,frame in frames.items():
+        base=frame.iloc[-1];d=base['date']
+        try:
+            expected=cal.expected_close_date(at)
+            if d!=expected:raise ValueError(f'stale/incomplete close: {d}, required {expected}')
+            for h in [1,5,20]:
+                target=cal.advance(d,h);key=f'{symbol}:{d}:T{h}:empirical-horizon-v1'
+                if at.isoformat()>=target+'T09:00:00+08:00':raise ValueError('target session already started')
+                if ledger.has_key('forecast',key):continue
+                result=empirical(frame.close.values,h)
+                result.update(symbol=symbol,contract=None,issued_at=at.isoformat(),data_cutoff=max(frame.retrieved_at),base_date=d,
+                  target_date=target,target_type='official_daily_close',base_price=float(base['close']),
+                  source_price_record=base['_id'],model_version='3.0.0',factor_version='price-only-v1',
+                  dataset_hash=digest([list(frame.date),list(map(float,frame.close))]),
+                  source_snapshot_ids=[r['_id'] for r in ledger.records('snapshot') if r['source']==base['source']][-1:],
+                  calendar_version=cal.revisions,data_completeness={'price_history':len(frame),'dividends':'unknown','ten_domains_complete':False},
+                  research_type='true_forward',publication_channel='append-only ledger and website export')
+                identity=ledger.append('forecast',key,result);issued.append(identity)
+                if not ledger.records('experiment_start'):ledger.append('experiment_start','first_formal_forecast',{'started_at':result['issued_at'],'first_forecast_id':identity,'duration_days':180,'continues_after_day180':True})
+        except Exception as e:blocked.append({'symbol':symbol,'reason':str(e)})
+    for b in blocked:ledger.append('forecast_block',now(),dict(b,at=now()))
+    return {'new_forecasts':issued,'blocked':blocked}
+
+def issue_shadows(ledger,frames):
+    for pred in ledger.records('forecast'):
+        key=pred['_id']+':ridge-logistic-shadow-v1'
+        if ledger.has_key('shadow_forecast',key):continue
+        at=now()
+        if at>=pred['target_date']+'T09:00:00+08:00':continue
+        frame=frames[pred['symbol']];frame=frame[frame.date<=pred['base_date']]
+        try:
+            s=shadow(frame.close.values,pred['horizon']);s.update(symbol=pred['symbol'],base_date=pred['base_date'],target_date=pred['target_date'],
+              baseline_forecast_id=pred['_id'],base_price=pred['base_price'],issued_at=at,data_cutoff=max(frame.retrieved_at),research_type='true_forward_shadow',
+              latest_train_label_date=frame.iloc[s['train_last_label_index']]['date'],historical_training_publication_audit=False)
+            ledger.append('shadow_forecast',key,s)
+        except ValueError as e:ledger.append('shadow_failure',key,{'error':str(e),'at':now()})
+
+def verify_shadows(ledger,frames):
+    for pred in ledger.records('shadow_forecast'):
+        if ledger.has_key('shadow_evaluation',pred['_id']):continue
+        actual=frames[pred['symbol']][frames[pred['symbol']].date==pred['target_date']]
+        if actual.empty:continue
+        ret=float(actual.iloc[-1]['close'])/pred['base_price']-1;prob=pred['direction_p_up']
+        ledger.append('shadow_evaluation',pred['_id'],{'forecast_id':pred['_id'],'baseline_forecast_id':pred['baseline_forecast_id'],
+          'symbol':pred['symbol'],'horizon':pred['horizon'],'model':pred['model'],'target_date':pred['target_date'],
+          'actual_return':ret,'absolute_return_error':abs(ret-pred['amplitude_expected_return']),'brier':(prob-int(ret>0))**2,'verified_at':now(),'research_type':'true_forward_shadow'})
+
+def option_research(datasets,cal,spot):
+    raw=datasets.get('options',{}).get('rows',[]);rows=[];forward={};groups={}
+    for r in raw:
+        if r.get('Contract')!='TXO':continue
+        try:expiry=cal.expiry(r['ContractMonth(Week)'])
+        except ValueError:expiry=None
+        bid,ask=num(r.get('BestBid')),num(r.get('BestAsk'));volume=num(r.get('Volume'));strike=num(r.get('StrikePrice'))
+        good=bid is not None and ask is not None and bid>0 and ask>=bid and (ask-bid)/max((ask+bid)/2,1)<=.15 and volume is not None and volume>=1
+        row={'date':day(r['Date']),'contract':r['ContractMonth(Week)'],'expiry':expiry,'session':r['TradingSession'],
+          'strike':strike,'kind':'C' if r.get('CallPut')=='買權' else 'P','bid':bid,'ask':ask,'volume':volume,
+          'open_interest':num(r.get('OpenInterest')),'settlement_price':num(r.get('SettlementPrice')),
+          'close':num(r.get('Close')),'quote_valid_for_research':good,'executable':False,
+          'quote_timestamp':None,'iv':None,'greeks':None,'expected_pnl':None,
+          'quality':'daily closing quote; no quote timestamp or execution evidence'}
+        rows.append(row)
+        if good and expiry and strike:
+            groups.setdefault((row['date'],row['contract'],row['session']),{}).setdefault(strike,{})[row['kind']]=row
+    for key,strikes in groups.items():
+        fs=[]
+        for k,pair in strikes.items():
+            if len(pair)!=2:continue
+            c,p=pair['C'],pair['P'];cm=(c['bid']+c['ask'])/2;pm=(p['bid']+p['ask'])/2
+            if spot is not None and abs(k/spot-1)>.08:continue
+            fs.append(k+cm-pm) # r=0 scenario; Q pricing input, not P forecast.
+        if len(fs)>=3:forward[key]=float(np.median(fs))
+    for row in rows:
+        key=(row['date'],row['contract'],row['session']);f=forward.get(key)
+        if f and row['quote_valid_for_research'] and row['expiry']:
+            t=max(0,(date.fromisoformat(row['expiry'])-date.fromisoformat(row['date'])).days/365-15/(24*60*365))
+            iv=implied_vol((row['bid']+row['ask'])/2,f,row['strike'],t,0,row['kind'],model='Black76')
+            if iv:
+                row['iv']=iv;row['greeks']=greeks(f,row['strike'],t,0,iv,row['kind'],model='Black76')
+                row['forward_scenario']=f;row['pricing_assumption']='r=0; median put-call parity forward; Black76 forward Greeks; not calibrated P'
+    # Discrete Q diagnostic only. Irregular strike spacing: change of slopes divided by cell width.
+    qdiag=[]
+    for key,strikes in groups.items():
+        calls=sorted((k,(p['C']['bid']+p['C']['ask'])/2) for k,p in strikes.items() if 'C' in p)
+        densities=[];violations=0
+        for (ka,ca),(kb,cb),(kc,cc) in zip(calls,calls[1:],calls[2:]):
+            curvature=2*((cc-cb)/(kc-kb)-(cb-ca)/(kb-ka))/(kc-ka)
+            violations+=int(curvature<0 or cb>ca)
+            densities.append({'strike':kb,'density_estimate':curvature})
+        if densities:qdiag.append({'date':key[0],'contract':key[1],'session':key[2],'arbitrage_violations':violations,
+          'status':'rejected_unsmoothed_Q' if violations else 'partial_Q_density_only_no_tail_mass',
+          'probability_interpretation':'risk-neutral diagnostic, not real-world probability','nodes':densities})
+    return {'chain':rows,'listed_contracts':sorted({r['contract'] for r in rows}),
+      'rows':len(rows),'valid_daily_quotes':sum(r['quote_valid_for_research'] for r in rows),
+      'iv_rows':sum(r['iv'] is not None for r in rows),'Q_diagnostics':qdiag,'executable_expected_values_enabled':False,
+      'missing':['quote timestamps','execution evidence','validated contract-settlement P distributions','official rate history','historical specification audit']}
+
+def futures_research(datasets,cal,frames):
+    spotmap=dict(zip(frames.get('TAIEX',pd.DataFrame(columns=['date','close'])).date,frames.get('TAIEX',pd.DataFrame(columns=['date','close'])).close))
+    out=[]
+    for r in datasets.get('futures',{}).get('rows',[]):
+        if r.get('Contract') not in ['TX','MTX','TMF']:continue
+        d=day(r['Date']);settle=num(r['SettlementPrice']);s=spotmap.get(d)
+        try:expiry=cal.expiry(r['ContractMonth(Week)'])
+        except ValueError:expiry=None
+        out.append({'date':d,'product':r['Contract'],'contract':r['ContractMonth(Week)'],'expiry':expiry,
+          'session':r['TradingSession'],'last':num(r.get('Last')),'settlement':settle,
+          'basis_points':float(settle-s) if settle is not None and s is not None and r['TradingSession']=='一般' else None,
+          'volume':num(r['Volume']),'open_interest':num(r['OpenInterest']),'bid':num(r.get('BestBid')),'ask':num(r.get('BestAsk')),
+          'executable':False,'prediction':None,'dividend_points':None})
+    for group in {(r['product'],r['session'],r['date']) for r in out}:
+        monthly=sorted([r for r in out if (r['product'],r['session'],r['date'])==group and len(r['contract'])==6],key=lambda r:r['contract'])
+        for first,second in zip(monthly,monthly[1:]):
+            if first['settlement'] is not None and second['settlement'] is not None:first['next_month_spread']=second['settlement']-first['settlement']
+    return out
+
+def research(ledger,frames,p):
+    results=[];begin=time.monotonic()
+    for symbol,frame in frames.items():
+        for h in [1,5,20]:
+            code_hash=digest((ROOT/'mel/models.py').read_text('utf8'))
+            key=digest([symbol,h,list(frame.date),list(map(float,frame.close)),code_hash])
+            prior=[r for r in ledger.records('backtest') if r.get('experiment_key')==key]
+            if prior:results.append(prior[-1]);continue
+            result=walk_forward(frame.close.values,list(frame.date),h)
+            result.update(symbol=symbol,experiment_key=key,run_at=now(),seed=p['research']['seed'],research_type='historical_exploratory')
+            ledger.append('backtest',key,result);results.append(result)
+            if time.monotonic()-begin>p['research']['max_cycle_seconds']:break
+    # Finite hypothesis search and ablation; deduplicate by data, hypothesis, and policy version.
+    frame=frames.get('TAIEX');experiments=[]
+    candidates=[('ridge',1,['r1','r5','r20','vol20','vol60','ma20']),('ridge',10,['r1','r5','r20']),
+      ('ridge',10,['vol20','vol60','ma20']),('forest',10,['r1','r5','r20','vol20','vol60','ma20'])]
+    if frame is not None:
+        for algo,alpha,mask in candidates[:p['research']['max_candidates_per_cycle']]:
+            if time.monotonic()-begin>p['research']['max_cycle_seconds']:break
+            key=digest([list(frame.date),list(map(float,frame.close)),algo,alpha,mask,p['version'],digest((ROOT/'mel/models.py').read_text('utf8'))])
+            old=[r for r in ledger.records('experiment') if r['experiment_key']==key]
+            if old:experiments.append(old[-1]);continue
+            t=time.monotonic();res=walk_forward(frame.close.values,list(frame.date),5,mask=mask,algorithm=algo,alpha=alpha)
+            review=promotion({})
+            rec={'experiment_key':key,'hypothesis':'價格動能與波動特徵是否具有樣本外增量價值','symbol':'TAIEX','horizon':5,
+             'algorithm':algo,'alpha':alpha,'features':mask,'seed':7319,'dataset_version':digest([list(frame.date),list(map(float,frame.close))]),
+             'model_version':'3.0.0','factor_version':digest(mask),'strategy_version':None,'started_at':now(),
+             'seconds':time.monotonic()-t,'result':res,'independent_review':review,'status':'rejected_for_promotion',
+             'failure_reason':review['reasons'],'next_research':'累積影子前瞻及發布時間稽核；禁止以本次歷史成績直接晉升'}
+            ledger.append('experiment',key,rec);experiments.append(rec)
+    return results,experiments
+
+def build(run_research=False):
+    ledger=Ledger();archive_raw();p=policy();guards=check_guards(ledger);frames=price_frames(ledger);datasets=latest_datasets(ledger)
+    from .futures_history import export as export_futures
+    try:futures_history=export_futures(ledger)
+    except Exception as e:
+        futures_history={'status':'failed','error':str(e)};ledger.append('module_failure','futures_history',dict(futures_history,at=now()))
+    cal=Calendar(ledger.records('calendar'));evaluation_count=verify_due(ledger,frames);issued=issue(ledger,frames,cal)
+    issue_shadows(ledger,frames);verify_shadows(ledger,frames)
+    if run_research:backtests,experiments=research(ledger,frames,p)
+    else:backtests,experiments=ledger.records('backtest'),ledger.records('experiment')
+    experiments=ledger.records('experiment')
+    forecast_all=ledger.records('forecast');forecasts={}
+    for row in forecast_all:forecasts[f"{row['symbol']}:T{row['horizon']}"]=row
+    spot=float(frames['TAIEX'].iloc[-1]['close']) if 'TAIEX' in frames else None
+    options=option_research(datasets,cal,spot);futures=futures_research(datasets,cal,frames)
+    divs=[]
+    for r in datasets.get('dividends',{}).get('rows',[]):
+        try:d=day(r['Date'])
+        except (ValueError,KeyError):continue
+        divs.append({'code':r['Code'],'name':r['Name'],'ex_date':d,'type':'cash' if r.get('Exdividend')=='息' else 'other',
+          'cash':num(r.get('CashDividend')),'stock_ratio':num(r.get('StockDividendRatio')),
+          'announcement_time':None,'first_observed_at':datasets['dividends']['retrieved_at'],'index_weight':None,'points':None,
+          'asset_type':'ETF_or_fund' if r['Code'].startswith('00') else 'stock','revision_source':datasets['dividends']['_id']})
+    coverage=[]
+    for s,f in frames.items():
+        returns=np.log(f.close/f.close.shift(1));largest=f.loc[returns.abs().nlargest(5).index,['date','close']].to_dict('records')
+        coverage.append({'symbol':s,'first':f.iloc[0]['date'],'last':f.iloc[-1]['date'],'rows':len(f),'target_years':20,
+          'observed_years':round((date.fromisoformat(f.iloc[-1]['date'])-date.fromisoformat(f.iloc[0]['date'])).days/365.25,2),
+          'duplicate_dates':int(f.date.duplicated().sum()),'null_close':int(f.close.isna().sum()),'largest_moves_review':largest,
+          'historical_publication_time_audit':False,'status':'exploratory_history; forward snapshots timestamped'})
+        out=ROOT/'data/curated'/f'{s}.parquet';out.parent.mkdir(parents=True,exist_ok=True)
+        f[['date','close','volume','source','retrieved_at','historical_publication_verified']].to_parquet(out,index=False)
+    domains=[('新聞事件',['disclosures'],'官方重大訊息快照；未做歷史 LLM 情緒回測'),('國際市場',[],'尚未接入具有發布時間的跨市場資料'),
+      ('法人籌碼',['institutions'],'已保存官方快照；未納入模型'),('技術分析',['spot_latest'],'價格動能與波動特徵已研究'),
+      ('市場情緒',['options'],'可研究選擇權代理；TAIWAN VIX 尚未接入'),('資金流向',['fx'],'外幣參考匯率快照；非完整資金流'),
+      ('總體經濟',[],'缺發布日與修訂版本'),('企業基本面',['revenue'],'上市公司月營收快照；歷史發布時間與權重未完成'),
+      ('除權息與市場結構',['dividends'],'公告預告快照；缺歷史權重、股數與未公告股利估算'),
+      ('衍生性商品',['futures','options','margins','option_settlements'],'每日行情、買賣價、部位、保證金及結算資料')]
+    domain_report=[{'name':name,'sources':ss,'status':'partial' if ss and all(s in datasets for s in ss) else 'missing','detail':detail,'weight':None} for name,ss,detail in domains]
+    risk=risk_gate({});ledger.append('paper_decision',now(),dict(risk,at=now(),reason='基準尚無前瞻優勢與成交證據；保留不交易'))
+    sources=[]
+    runs=ledger.records('collection_run');last_source_status=runs[-1].get('status',{}) if runs else {}
+    for source,ds in datasets.items():
+        rows=ds['rows'];dates=[]
+        if isinstance(rows,list):
+            for r in rows:
+                if isinstance(r,dict) and 'Date' in r:
+                    try:dates.append(day(r['Date']))
+                    except ValueError:pass
+        sources.append({'source':source,'rows':len(rows),'retrieved_at':ds['retrieved_at'],'market_date':max(dates) if dates else None,
+          'status':last_source_status.get(source,{}).get('status','stored'),'publication_time':None})
+    start=ledger.records('experiment_start');start_at=start[0]['started_at'] if start else None
+    days=(datetime.now(TPE)-datetime.fromisoformat(start_at)).days+1 if start_at else 0
+    unique_bt={}
+    for b in backtests:unique_bt[(b['symbol'],b['horizon'])]=b
+    bt=list(unique_bt.values())
+    data={'title':'Market Evolution Lab V3.0','generated_at':now(),'maturity':'R1','live_trading':False,
+      'maturity_reason':'基準前瞻開始累積；歷史發布時間未完成稽核；無策略優勢證據',
+      'experiment':{'started_at':start_at,'day':days,'forecast_count':len(forecast_all),'evaluated_count':len(ledger.records('evaluation')),
+        'duration_days':180,'milestone_reports':[r for r in [30,90,180] if days>=r]},
+      'latest':{s:{'date':f.iloc[-1]['date'],'close':float(f.iloc[-1]['close']),'change':float(f.iloc[-1]['close']-f.iloc[-2]['close']) if len(f)>1 else None} for s,f in frames.items()},
+      'taiwan_vix':None,'products':json.loads((ROOT/'config/products.json').read_text('utf8'))['products'],
+      'forecasts':list(forecasts.values()),'forecast_issue':issued,'history_coverage':coverage,'domains':domain_report,
+      'sources':sources,'source_failures':ledger.records('source_failure')[-20:],'integrity':ledger.verify(),'guard_hashes':guards,
+      'futures':futures,'futures_history':futures_history,'options':options,'dividends':divs,'dividend_total':None,
+      'routes':{'A':'direct price-index empirical forecast active','B':'direct total-return empirical forecast active','C':'blocked: missing PIT weights and dividend uncertainty model'},
+      'backtests':bt,'evaluations':ledger.records('evaluation'),'shadow_forecasts':ledger.records('shadow_forecast'),
+      'shadow_evaluations':ledger.records('shadow_evaluation'),'experiments':experiments,'champion':p['initial_champion'],
+      'risk':risk,'policy':p,'storage_bytes':sum(f.stat().st_size for f in (ROOT/'data').rglob('*') if f.is_file()),
+      'limitations':['日資料並非盤中即時行情','歷史發布時間未稽核，回測僅探索性','尚無成熟前瞻或可交易優勢','結算分布不以收盤分布替代','觸及機率未啟用','股利影響未知，不當作零','現行商品規格不得回填歷史','VIX、新聞、宏觀與基本面尚未完成'],
+      'strategy_results':[{'name':'不交易基準','trades':0,'net_pnl':0,'max_drawdown':0,'status':'active_safety_baseline'},
+        {'name':'期貨與選擇權候選','trades':0,'net_pnl':None,'status':'blocked_pending_execution_and_distribution_validation'}],
+      'runtime':{'python':platform.python_version(),'seed':7319,'policy_version':p['version'],'monthly_external_budget_twd':0}}
+    write_json(ROOT/'data/public.json',data)
+    # JS data bundle keeps the deliverable usable from file:// as well as Pages.
+    (ROOT/'data/public.js').write_text('window.MEL_DATA='+canonical(data)+';',encoding='utf8')
+    for milestone in [30,90,180]:
+        if days>=milestone and not ledger.has_key('milestone',str(milestone)):
+            report={'day':milestone,'generated_at':now(),'forecasts':len(forecast_all),'evaluations':len(data['evaluations']),'maturity':data['maturity'],'promotion_claim':False}
+            ledger.append('milestone',str(milestone),report);write_json(ROOT/f'reports/day-{milestone}.json',report)
+    export=ROOT/'data/ledger.jsonl.gz'
+    with gzip.open(export,'wt',encoding='utf8') as handle:
+        for row in ledger.db.execute('SELECT * FROM events ORDER BY seq'):handle.write(canonical(dict(row))+'\n')
+    ledger.export_archives(ROOT/'data/ledger-parts')
+    backups=ROOT/'data/backups';backups.mkdir(exist_ok=True);backup=backups/'latest.sqlite';ledger.backup(backup)
+    restored=Ledger(backup);check=restored.verify();restored.db.close()
+    write_json(ROOT/'reports/backup-verification.json',check)
+    write_json(ROOT/'reports/run-latest.json',{'at':now(),'new_evaluations':evaluation_count,'issue':issued,'integrity':data['integrity'],'backup_restored':True,'forward_performance':'pending'})
+    print(json.dumps({'forecasts':len(forecast_all),'issued':issued,'coverage':coverage,'experiments':len(experiments),'integrity':data['integrity']},ensure_ascii=False),flush=True)
+    return data
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--collect',action='store_true');parser.add_argument('--research',action='store_true');a=parser.parse_args()
+    if a.collect:
+        from .collect import collect
+        collect()
+        from .futures_history import collect as collect_futures
+        collect_futures(date.today().year,'MTX')
+    build(a.research)
+
+if __name__=='__main__':main()

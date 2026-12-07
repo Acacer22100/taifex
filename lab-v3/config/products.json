@@ -1,0 +1,14 @@
+{
+ "version":"observed-2026-12-07-v1",
+ "historical_use_allowed":false,
+ "historical_effective_dates_verified":false,
+ "currency":"TWD",
+ "products":[
+  {"symbol":"TX","multiplier":200,"tick":1,"source":"https://www.taifex.com.tw/cht/2/tX","day":"08:45-13:45","expiry_close":"13:30","night":"15:00-05:00","expiry":"third_wednesday","settlement":"official_final_settlement_only"},
+  {"symbol":"MTX","multiplier":50,"tick":1,"source":"https://www.taifex.com.tw/cht/2/mTX","day":"08:45-13:45","expiry_close":"13:30","night":"15:00-05:00","expiry":"monthly_and_observed_weekly","settlement":"official_final_settlement_only"},
+  {"symbol":"TMF","multiplier":10,"tick":1,"source":"https://www.taifex.com.tw/cht/2/tMF","day":"08:45-13:45","expiry_close":"13:30","night":"15:00-05:00","expiry":"third_wednesday","settlement":"official_final_settlement_only"},
+  {"symbol":"TXO","multiplier":50,"style":"European","source":"https://www.taifex.com.tw/cht/2/tXO","day":"08:45-13:45","expiry_close":"13:30","night":"15:00-05:00","expiry":"observed_monthly_W_and_F","settlement":"official_final_settlement_only","tick_schedule":[[10,0.1],[50,0.5],[500,1],[1000,5],[null,10]],"strike_interval_policy":"retain_actual_listed_strikes; no fabricated chain"}
+ ],
+ "margin_policy":"official timestamped margins dataset; never assumed constant",
+ "fee_policy":"broker fee unavailable; user-entered scenario; no executable expected-value claims"
+}

@@ -1,0 +1,13 @@
+{
+ "version":"validation-risk-budget-v1",
+ "scope":"paper_research_only",
+ "live_trading":false,
+ "external_paid_budget_twd":0,
+ "research":{"seed":7319,"max_candidates_per_cycle":6,"max_cycle_seconds":480,"max_requests":600,"max_storage_mb":1500,"max_training_rows":6000,"holdout_days":252,"embargo_sessions":20},
+ "promotion":{"min_nonoverlapping_forward_n":60,"min_relative_improvement":0.02,"familywise_alpha":0.05,"require_point_in_time_audit":true,"require_cost_and_regime_review":true},
+ "simulation_limits":{"single_trade_risk_fraction":0.01,"daily_loss_fraction":0.02,"max_drawdown_fraction":0.10,"max_margin_fraction":0.30,"max_gross_leverage":1.0,"max_concentration_fraction":0.25,"max_abs_delta_notional_fraction":1.0,"max_gamma_scenario_loss_fraction":0.01,"max_vega_10pt_loss_fraction":0.02,"max_theta_day_loss_fraction":0.01,"max_tail_loss_fraction":0.05,"max_consecutive_losses":5},
+ "actual_money_limits":null,
+ "initial_champion":"empirical-horizon-v1",
+ "quote_policy":{"max_relative_spread":0.15,"minimum_volume":1,"intraday_execution_allowed":false},
+ "rates":{"pricing_r_scenario":0.0,"label":"零利率情境假設；非已觀察利率"}
+}
