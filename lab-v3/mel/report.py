@@ -65,6 +65,8 @@ def generate():
     write_json(ROOT/'reports/acceptance.json',acceptance)
     write_json(ROOT/'reports/history-coverage.json',d['history_coverage'])
     write_json(ROOT/'reports/domain-coverage.json',d['domains'])
+    if 'factor_research' in d:write_json(ROOT/'reports/ten-domain-factors.json',d['factor_research'])
+    if 'domain_models' in d:write_json(ROOT/'reports/domain-model-readiness.json',d['domain_models'])
     write_json(ROOT/'reports/options-quality.json',{k:v for k,v in d['options'].items() if k!='chain'})
     write_json(ROOT/'reports/initial-backtests.json',d['backtests'])
     write_json(ROOT/'reports/first-formal-forecasts.json',db.records('forecast')[:6])
@@ -96,6 +98,12 @@ def generate():
       f"已保留 {len(d['experiments'])} 個實驗；真實模型晉升 0 次。正式冠軍保持經驗分布基準；方向與幅度影子預測持續累積。",'',
       '## 驗收與限制','',f"測試：{tests}。",'', '| 驗收條件 | 狀態 | 證據或限制 |','|---|---|---|']
     for c in checks:lines.append(f"| {c['criterion']} | {c['status']} | {c['evidence']} |")
+    if 'factor_research' in d:
+        factors=d['factor_research']['factors']
+        lines+=['','## 十大面向因子管線','',f"已實作 {len(factors)} 個因子；本次 {sum(f['eligible_for_model'] for f in factors)} 個通過時效與完整性檢查。這不表示已證明預測優勢。",'',
+          '| 面向 | 已實作因子 | 當前合格 | 尚缺條件 |','|---|---:|---:|---|']
+        for domain in d['domains']:lines.append(f"| {domain['name']} | {domain['factor_count']} | {domain['eligible_factor_count']} | {'；'.join(domain['remaining'])} |")
+        lines+=['','多面向挑戰者保留獨立發布時段；資料首次取得前不能回填成歷史已知特徵。成熟的首次可得標籤配對不足時不啟動訓練，不修改現役模型。','']
     lines+=['','## 操作、成本與必要人工事項','',
       '架構及維運文件：docs/README.md。原始完整需求：docs/USER_REQUIREMENTS.txt。所有研究、失敗與更正保存在追加帳本。分區 gzip 加入 Git 作持久狀態，本地 SQLite 可由分區重建。備份復原檢查見 reports/backup-verification.json。','',
       '預估外部付費費用：每月 NT$0，前提為公開 GitHub 免費 Actions／Pages 額度內；沒有付費 API。儲存與免費額度仍需監控，不保證永久成本或服務可用性。','',

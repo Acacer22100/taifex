@@ -38,7 +38,9 @@ def collect(start_year=None,only_history=False):
     if not only_history:
         for key,url in SOURCES.items():
             try:
-                j=fetch.get(url,key);ledger.append('dataset',key,{'source':key,'rows':j,'retrieved_at':now()})
+                j=fetch.get(url,key)
+                from .domains import save_dataset
+                save_dataset(ledger,key,j)
                 status[key]={'status':'ok','rows':len(j)}
                 if key=='spot_latest':
                     for r in j:price(ledger,'TAIEX',day(r['Date']),num(r['TAIEX']),num(r['TradeVolume']),key)
@@ -74,6 +76,9 @@ def collect(start_year=None,only_history=False):
                 print(key,n,flush=True)
             except Exception as e:print(key,str(e),flush=True)
             time.sleep(1.0)
+    if not only_history:
+        from .domains import collect_extra
+        status.update(collect_extra(ledger,fetch))
     ledger.append('collection_run',now(),{'completed_at':now(),'status':status,'requests':fetch.count})
     write_json(ROOT/'data/source_status.json',status)
     print(json.dumps({'integrity':ledger.verify(),'sources':status},ensure_ascii=False),flush=True)

@@ -113,21 +113,24 @@ class Ledger:
 
 class Fetcher:
     def __init__(self,ledger,max_requests=300):self.ledger=ledger;self.count=0;self.max_requests=max_requests
-    def get(self,url,key,cache=False,json_data=True):
+    def get(self,url,key,cache=False,json_data=True,method='GET',body=None,max_attempts=3):
         import requests,time
-        cachefile=ROOT/'data/cache'/f'{hashlib.sha256(url.encode()).hexdigest()}.json'
+        cachekey=url if method=='GET' else canonical([url,body])
+        cachefile=ROOT/'data/cache'/f'{hashlib.sha256(cachekey.encode()).hexdigest()}.json'
         if cache and cachefile.exists():return json.loads(cachefile.read_text('utf8'))
         if self.count>=self.max_requests:raise RuntimeError('request budget exhausted')
-        self.count+=1; error=None
-        for attempt in range(3):
+        error=None
+        for attempt in range(max(1,min(3,max_attempts))):
             try:
-                r=requests.get(url,timeout=(10,35),headers={'User-Agent':'MarketEvolutionLab/3.0 public-data research; 1 request/second'})
+                if self.count>=self.max_requests:raise RuntimeError('request budget exhausted')
+                self.count+=1
+                r=requests.request(method,url,json=body,timeout=(10,35),headers={'User-Agent':'MarketEvolutionLab/3.1 public-data research; limited requests'})
                 r.raise_for_status(); b=r.content
                 if len(b)>30_000_000:raise ValueError('response size exceeds 30MB')
                 value=r.json() if json_data else r.text
                 sha=hashlib.sha256(b).hexdigest(); raw=ROOT/'data/raw'/f'{sha}.gz';raw.parent.mkdir(parents=True,exist_ok=True)
                 if not raw.exists():raw.write_bytes(gzip.compress(b,mtime=0))
-                self.ledger.append('snapshot',key,{'source':key,'url':url,'retrieved_at':now(),'sha256':sha,'bytes':len(b),'path':str(raw.relative_to(ROOT)).replace('\\','/'),'publication_time':None,'status':'ok'})
+                self.ledger.append('snapshot',key,{'source':key,'url':url,'method':method,'request_body':body,'retrieved_at':now(),'sha256':sha,'bytes':len(b),'path':str(raw.relative_to(ROOT)).replace('\\','/'),'publication_time':None,'status':'ok'})
                 if cache:write_json(cachefile,value)
                 return value
             except Exception as e:error=str(e);time.sleep(attempt+1)

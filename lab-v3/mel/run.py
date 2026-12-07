@@ -228,13 +228,11 @@ def build(run_research=False):
           'historical_publication_time_audit':False,'status':'exploratory_history; forward snapshots timestamped'})
         out=ROOT/'data/curated'/f'{s}.parquet';out.parent.mkdir(parents=True,exist_ok=True)
         f[['date','close','volume','source','retrieved_at','historical_publication_verified']].to_parquet(out,index=False)
-    domains=[('新聞事件',['disclosures'],'官方重大訊息快照；未做歷史 LLM 情緒回測'),('國際市場',[],'尚未接入具有發布時間的跨市場資料'),
-      ('法人籌碼',['institutions'],'已保存官方快照；未納入模型'),('技術分析',['spot_latest'],'價格動能與波動特徵已研究'),
-      ('市場情緒',['options'],'可研究選擇權代理；TAIWAN VIX 尚未接入'),('資金流向',['fx'],'外幣參考匯率快照；非完整資金流'),
-      ('總體經濟',[],'缺發布日與修訂版本'),('企業基本面',['revenue'],'上市公司月營收快照；歷史發布時間與權重未完成'),
-      ('除權息與市場結構',['dividends'],'公告預告快照；缺歷史權重、股數與未公告股利估算'),
-      ('衍生性商品',['futures','options','margins','option_settlements'],'每日行情、買賣價、部位、保證金及結算資料')]
-    domain_report=[{'name':name,'sources':ss,'status':'partial' if ss and all(s in datasets for s in ss) else 'missing','detail':detail,'weight':None} for name,ss,detail in domains]
+    from .factors import compute as compute_factors
+    from .domain_models import run as run_domain_model
+    factor_report=compute_factors(ledger,datasets,frames,cal,options)
+    domain_report=factor_report['domains']
+    domain_models=run_domain_model(ledger,frames.get('TAIEX'),factor_report,p['research']['max_training_rows'])
     risk=risk_gate({});ledger.append('paper_decision',now(),dict(risk,at=now(),reason='基準尚無前瞻優勢與成交證據；保留不交易'))
     sources=[]
     runs=ledger.records('collection_run');last_source_status=runs[-1].get('status',{}) if runs else {}
@@ -259,13 +257,14 @@ def build(run_research=False):
       'latest':{s:{'date':f.iloc[-1]['date'],'close':float(f.iloc[-1]['close']),'change':float(f.iloc[-1]['close']-f.iloc[-2]['close']) if len(f)>1 else None} for s,f in frames.items()},
       'taiwan_vix':None,'products':json.loads((ROOT/'config/products.json').read_text('utf8'))['products'],
       'forecasts':list(forecasts.values()),'forecast_issue':issued,'history_coverage':coverage,'domains':domain_report,
+      'factor_research':factor_report,'domain_models':domain_models,
       'sources':sources,'source_failures':ledger.records('source_failure')[-20:],'integrity':ledger.verify(),'guard_hashes':guards,
       'futures':futures,'futures_history':futures_history,'options':options,'dividends':divs,'dividend_total':None,
       'routes':{'A':'direct price-index empirical forecast active','B':'direct total-return empirical forecast active','C':'blocked: missing PIT weights and dividend uncertainty model'},
       'backtests':bt,'evaluations':ledger.records('evaluation'),'shadow_forecasts':ledger.records('shadow_forecast'),
       'shadow_evaluations':ledger.records('shadow_evaluation'),'experiments':experiments,'champion':p['initial_champion'],
       'risk':risk,'policy':p,'storage_bytes':sum(f.stat().st_size for f in (ROOT/'data').rglob('*') if f.is_file()),
-      'limitations':['日資料並非盤中即時行情','歷史發布時間未稽核，回測僅探索性','尚無成熟前瞻或可交易優勢','結算分布不以收盤分布替代','觸及機率未啟用','股利影響未知，不當作零','現行商品規格不得回填歷史','VIX、新聞、宏觀與基本面尚未完成'],
+      'limitations':['日資料並非盤中即時行情','歷史發布時間未稽核，回測僅探索性','尚無成熟前瞻或可交易優勢','結算分布不以收盤分布替代','觸及機率未啟用','股利影響未知，不當作零','現行商品規格不得回填歷史','十大面向已建因子管線，完整資料與前瞻優勢仍未完成'],
       'strategy_results':[{'name':'不交易基準','trades':0,'net_pnl':0,'max_drawdown':0,'status':'active_safety_baseline'},
         {'name':'期貨與選擇權候選','trades':0,'net_pnl':None,'status':'blocked_pending_execution_and_distribution_validation'}],
       'runtime':{'python':platform.python_version(),'seed':7319,'policy_version':p['version'],'monthly_external_budget_twd':0}}
