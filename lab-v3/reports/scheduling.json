@@ -1,0 +1,1 @@
+{"local_automation_id":"73d2b34b-cf2d-46a4-9cec-6637747f3610","status":"ACTIVE","timezone":"Asia/Taipei","schedule":"星期一至五 16:20、18:20","scope":"current chat on this device; fallback when GitHub Actions unavailable","github_workflow":"prepared; GitHub App write access returned 403","actual_future_run_verified":false,"requires_device_availability":true}

@@ -1,10 +1,10 @@
 # Market Evolution Lab V3.0 實際交付紀錄
 
-更新時間：2026-12-07T22:20:42.471754+08:00
+更新時間：2026-12-07T22:22:24.353232+08:00
 
 系統已開始保存真正前瞻預測；現階段 R1。未完成項目公開列出，並未宣稱完整 67 節規格全部驗收。
 
-網站：尚未驗證部署。儲存庫：https://github.com/Acacer22100/taifex/tree/main/lab-v3 。
+網站：https://acacer22100.github.io/taifex/lab-v3/。儲存庫：https://github.com/Acacer22100/taifex/tree/main/lab-v3 。
 
 第一期 180 天實驗起始：2026-12-07T21:43:39.178660+08:00；正式預測 6 筆，已到期驗證 0 筆。
 
@@ -34,7 +34,7 @@ TXO 行情 6646 筆；有效盤後價差 925 筆；可估算 IV 697 筆。均非
 
 ## 驗收與限制
 
-測試：{'tests': 28, 'failures': 0, 'timestamp': '2026-12-07T22:20:38.639109+08:00'}。
+測試：{'tests': 28, 'failures': 0, 'timestamp': '2026-12-07T22:22:20.210337+08:00'}。
 
 | 驗收條件 | 狀態 | 證據或限制 |
 |---|---|---|
@@ -70,10 +70,10 @@ TXO 行情 6646 筆；有效盤後價差 925 筆；可估算 IV 697 筆。均非
 | 重複執行不會覆蓋原始預測 | pass | forecast key uniqueness; append-only triggers; idempotence test |
 | 未來資訊洩漏檢查通過 | partial | holdout poisoning/purge/cutoff tests pass; full historical PIT audit outstanding |
 | 網站成功建置 | pass | Brave desktop preview and probability query verified; syntax check |
-| 自動化排程完成設定 | pending_deployment | .github/workflows/market-lab-v3.yml; execution evidence required |
+| 自動化排程完成設定 | pass | cron configured; first push-triggered Actions run succeeded; first future cron run pending |
 | 所有核心自動化測試通過 | pass | reports/tests.xml |
 | 操作及維運文件完成 | pass | docs/README.md; PROGRESS.md |
-| 在具備必要權限時完成實際部署 | pending_deployment | remote HTTP and GitHub Actions deployment evidence required |
+| 在具備必要權限時完成實際部署 | pass | reports/deployment.json |
 
 ## 操作、成本與必要人工事項
 

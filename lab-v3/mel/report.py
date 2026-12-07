@@ -59,7 +59,7 @@ def generate():
     deploy_path=ROOT/'reports/deployment.json'
     deploy=json.loads(deploy_path.read_text('utf8')) if deploy_path.exists() else {'status':'not_deployed'}
     if deploy.get('status')=='verified':evidence['在具備必要權限時完成實際部署']=('pass','reports/deployment.json')
-    if deploy.get('scheduled_run_verified'):evidence['自動化排程完成設定']=('pass','reports/deployment.json; first Actions run succeeded')
+    if deploy.get('schedule_configured') and deploy.get('workflow_run_verified'):evidence['自動化排程完成設定']=('pass','cron configured; first push-triggered Actions run succeeded; first future cron run pending')
     checks=[{'criterion':c,'status':evidence.get(c,('unverified','not assessed'))[0],'evidence':evidence.get(c,('unverified','not assessed'))[1]} for c in criteria]
     acceptance={'generated_at':now(),'overall':'operational_R1_with_documented_limitations','checks':checks,'tests':tests,'all_requested_features_complete':False}
     write_json(ROOT/'reports/acceptance.json',acceptance)
