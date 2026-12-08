@@ -39,6 +39,37 @@ def test_partitioned_ledger_restore_and_checksum(tmp_path):
     c=Ledger(tmp_path/'c.sqlite')
     with pytest.raises(ValueError):c.restore_archives(tmp_path/'parts')
 
+def test_manifest_head_failure_rolls_back_entire_restore(tmp_path):
+    a=Ledger(tmp_path/'a.sqlite');a.append('fixture','a',{'value':1});a.export_archives(tmp_path/'parts')
+    manifest=tmp_path/'parts/manifest.json';meta=json.loads(manifest.read_text('utf8'));meta['head']='f'*64;manifest.write_text(json.dumps(meta),encoding='utf8')
+    b=Ledger(tmp_path/'b.sqlite')
+    with pytest.raises(ValueError):b.restore_archives(tmp_path/'parts')
+    assert b.verify()['events']==0
+
+def test_export_head_uses_snapshot_even_when_another_writer_appends(tmp_path,monkeypatch):
+    a=Ledger(tmp_path/'a.sqlite');a.append('fixture','a',{'value':1});old=a._export_snapshot
+    def concurrent(directory,max_bytes,snapshot):
+        writer=Ledger(tmp_path/'a.sqlite');writer.append('fixture','b',{'value':2});writer.db.close()
+        return old(directory,max_bytes,snapshot)
+    monkeypatch.setattr(a,'_export_snapshot',concurrent);parts=a.export_archives(tmp_path/'parts')
+    b=Ledger(tmp_path/'b.sqlite');b.restore_archives(tmp_path/'parts')
+    assert b.verify()['events']==1 and a.verify()['events']==2
+    prior=(tmp_path/'parts'/parts[0]['file']).read_bytes()
+    monkeypatch.setattr(a,'_export_snapshot',old);a.export_archives(tmp_path/'parts')
+    assert (tmp_path/'parts'/parts[0]['file']).read_bytes()==prior
+    c=Ledger(tmp_path/'c.sqlite');c.restore_archives(tmp_path/'parts');assert c.verify()['events']==2
+
+def test_raw_archives_are_immutable_and_restore_original_bytes(tmp_path,monkeypatch):
+    import gzip,hashlib
+    from mel import core
+    monkeypatch.setattr(core,'ROOT',tmp_path);raw=tmp_path/'data/raw';raw.mkdir(parents=True)
+    def add(payload):
+        sha=hashlib.sha256(payload).hexdigest();p=raw/(sha+'.gz');p.write_bytes(gzip.compress(payload,mtime=0));return p
+    one=add(b'isolated source fixture one');core.archive_raw();first=next((tmp_path/'data/raw-archives').glob('*.zip'));old=first.read_bytes()
+    two=add(b'isolated source fixture two');core.archive_raw();assert first.read_bytes()==old
+    one.unlink();two.unlink();core.archive_raw()
+    assert gzip.decompress(one.read_bytes())==b'isolated source fixture one' and gzip.decompress(two.read_bytes())==b'isolated source fixture two'
+
 def test_calendar_holiday_and_ordinal(calendar):
     assert calendar.advance('2026-12-24',1)=='2026-12-28'
     assert calendar.expiry('202612')=='2026-12-16'

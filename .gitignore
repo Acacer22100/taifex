@@ -9,3 +9,5 @@ lab-v3/data/cache/
 lab-v3/data/backups/
 lab-v3/.pytest_cache/
 lab-v3/.venv/
+.manifest.lock
+lab-v3/data/**/*.tmp

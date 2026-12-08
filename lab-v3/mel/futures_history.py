@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse,csv,io,time,calendar
 from datetime import date
 import numpy as np,pandas as pd
-from .core import ROOT,Ledger,Fetcher,day,num,now,write_json
+from .core import ROOT,Ledger,Fetcher,day,num,now,write_json,atomic_bytes
 
 def parse_csv(text):
     records=[]
@@ -41,7 +41,7 @@ def collect(start_year=2006,product='MTX',max_requests=600,deadline=None):
             if not rows:raise ValueError('no parseable actual-contract rows')
             sha=hashlib.sha256(raw).hexdigest();path=ROOT/'data/raw'/f'{sha}.gz'
             path.parent.mkdir(parents=True,exist_ok=True)
-            if not path.exists():path.write_bytes(gzip.compress(raw,mtime=0))
+            if not path.exists():atomic_bytes(path,gzip.compress(raw,mtime=0))
             ledger.append('snapshot','futures_history:'+key,{'source':'TAIFEX futDataDown','url':r.url,'retrieved_at':now(),'sha256':sha,'path':str(path.relative_to(ROOT)).replace('\\','/'),'bytes':len(raw),'status':'ok'})
             ledger.append('futures_history_month',key,{'product':product,'year':y,'month':m,'rows':rows,'retrieved_at':now(),'snapshot_sha256':sha})
             new_months+=1

@@ -3,7 +3,7 @@ import argparse,json,sys,time,shutil,gzip,sqlite3,platform
 from pathlib import Path
 from datetime import datetime,date,timedelta
 import numpy as np,pandas as pd
-from .core import Ledger,ROOT,now,TPE,num,day,digest,write_json,canonical,archive_raw
+from .core import Ledger,ROOT,now,TPE,num,day,digest,write_json,canonical,archive_raw,atomic_bytes
 from .calendar import Calendar
 from .models import empirical,walk_forward,metrics,crps,QUANTILES,shadow
 from .derivatives import implied_vol,greeks,payoff,payoff_summary,dividend_impact
@@ -303,7 +303,7 @@ def build(run_research=False):
     data['integrity']=ledger.verify()
     write_json(ROOT/'data/public.json',data)
     # JS data bundle keeps the deliverable usable from file:// as well as Pages.
-    (ROOT/'data/public.js').write_text('window.MEL_DATA='+canonical(data)+';',encoding='utf8')
+    atomic_bytes(ROOT/'data/public.js',('window.MEL_DATA='+canonical(data)+';').encode('utf8'))
     for milestone in [30,90,180]:
         if days>=milestone and not ledger.has_key('milestone',str(milestone)):
             report={'day':milestone,'generated_at':now(),'forecasts':len(forecast_all),'evaluations':len(data['evaluations']),'maturity':data['maturity'],'promotion_claim':False}
