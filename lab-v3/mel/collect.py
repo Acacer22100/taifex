@@ -79,6 +79,11 @@ def collect(start_year=None,only_history=False):
     if not only_history:
         from .domains import collect_extra
         status.update(collect_extra(ledger,fetch))
+        from .taiwan_vix import collect as collect_vix
+        try:status['taiwan_vix']=collect_vix(ledger,fetch)
+        except Exception as e:
+            status['taiwan_vix']={'status':'failed','error':str(e)}
+            ledger.append('source_failure','taiwan_vix',dict(status['taiwan_vix'],at=now()))
     ledger.append('collection_run',now(),{'completed_at':now(),'status':status,'requests':fetch.count})
     write_json(ROOT/'data/source_status.json',status)
     print(json.dumps({'integrity':ledger.verify(),'sources':status},ensure_ascii=False),flush=True)

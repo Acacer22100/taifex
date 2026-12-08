@@ -1,0 +1,10 @@
+{
+  "taiwan_vix": {
+    "enabled": false,
+    "collection_authorized": false,
+    "public_redistribution_authorized": false,
+    "evidence_reference": null,
+    "reviewed_at": null,
+    "expires_at": null
+  }
+}

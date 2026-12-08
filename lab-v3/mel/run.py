@@ -275,12 +275,15 @@ def build(run_research=False):
     unique_bt={}
     for b in backtests:unique_bt[(b['symbol'],b['horizon'])]=b
     bt=list(unique_bt.values())
+    from .taiwan_vix import public_state as vix_state
+    taiwan_vix=vix_state(datasets.get('taiwan_vix'),cal=cal)
+    write_json(ROOT/'reports/taiwan-vix-status.json',taiwan_vix)
     data={'title':'Market Evolution Lab V3.0','generated_at':now(),'maturity':'R1','live_trading':False,
       'maturity_reason':'基準前瞻開始累積；歷史發布時間未完成稽核；無策略優勢證據',
       'experiment':{'started_at':start_at,'day':days,'forecast_count':len(forecast_all),'evaluated_count':len(ledger.records('evaluation')),
         'duration_days':180,'milestone_reports':[r for r in [30,90,180] if days>=r]},
       'latest':{s:{'date':f.iloc[-1]['date'],'close':float(f.iloc[-1]['close']),'change':float(f.iloc[-1]['close']-f.iloc[-2]['close']) if len(f)>1 else None} for s,f in frames.items()},
-      'taiwan_vix':None,'products':json.loads((ROOT/'config/products.json').read_text('utf8'))['products'],
+      'taiwan_vix':taiwan_vix,'products':json.loads((ROOT/'config/products.json').read_text('utf8'))['products'],
       'forecasts':list(forecasts.values()),'forecast_issue':issued,'history_coverage':coverage,'domains':domain_report,
       'factor_research':factor_report,'domain_models':domain_models,
       'event_routes':event_routes,'path_research':path_research,'volatility_research':volatility_research,'surface_research':surface_research,
