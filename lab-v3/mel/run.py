@@ -47,7 +47,9 @@ def verify_due(ledger,frames):
     return count
 
 def issue(ledger,frames,cal,at=None):
-    at=at or datetime.now(TPE);issued=[];blocked=[]
+    at=at or datetime.now(TPE)
+    if at.tzinfo is None:raise ValueError('timezone required')
+    at=at.astimezone(TPE);issued=[];blocked=[]
     for symbol,frame in frames.items():
         base=frame.iloc[-1];d=base['date']
         try:

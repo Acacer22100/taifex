@@ -23,6 +23,8 @@ def test_timezone_and_future_observation_guards():
     assert select_as_of([row],'2026-12-08T09:00:00+08:00')=={}
     assert select_as_of([row],'2026-12-08T11:00:00+08:00')['rate']['value']==4
     with pytest.raises(ValueError):select_as_of([row],'2026-12-08T12:00:00')
+    row=dict(row,available_at='2026-12-08T06:00:00+08:00')
+    assert select_as_of([row],'2026-12-07T23:00:00+00:00')['rate']['value']==4
 
 def test_treasury_nulls_are_not_zero():
     from mel.domains import parse_treasury

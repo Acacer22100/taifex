@@ -81,6 +81,12 @@ def test_night_session_monday_belongs_to_tuesday(calendar):
     assert night_trade_date('2026-12-08T01:00:00+08:00',calendar)=='2026-12-08'
     assert night_trade_date('2026-12-05T01:00:00+08:00',calendar)=='2026-12-07'
 
+def test_night_and_close_calendar_normalize_utc_and_reject_closed_starts(calendar):
+    assert night_trade_date('2026-12-07T13:00:00+00:00',calendar)=='2026-12-08'
+    assert calendar.expected_close_date(datetime.fromisoformat('2026-12-07T09:00:00+00:00'))=='2026-12-07'
+    with pytest.raises(ValueError):night_trade_date('2026-12-05T22:00:00+08:00',calendar)
+    with pytest.raises(ValueError):calendar.expected_close_date(datetime.fromisoformat('2026-12-07T17:00:00'))
+
 @pytest.mark.parametrize('h',[1,5,20])
 def test_distribution_consistency(h):
     p=np.exp(np.cumsum(np.random.default_rng(1).normal(0,.01,1000)))*100

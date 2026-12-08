@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import datetime,date
 import math
 import numpy as np,pandas as pd
-from .core import now,day,num,digest
+from .core import now,day,num,digest,TPE
 
 VERSION='ten-domains-v2'
 DOMAIN_NAMES=['新聞事件','國際市場','法人籌碼','技術分析','市場情緒','資金流向','總體經濟','企業基本面','除權息與市場結構','衍生性商品']
@@ -14,7 +14,7 @@ def aware(s):
     return d
 
 def select_as_of(rows,cutoff):
-    cutoff=aware(cutoff);out={}
+    cutoff=aware(cutoff).astimezone(TPE);out={}
     for row in rows:
         if row.get('value') is None or row.get('eligible_for_model',True) is not True:continue
         if aware(row['available_at'])>cutoff:continue
@@ -54,7 +54,7 @@ def med(values):
     return float(np.median(good)) if good else None
 
 def compute(ledger,datasets,frames,cal,options=None,cutoff=None):
-    cutoff=cutoff or now();at=aware(cutoff);rows=[];events=[]
+    cutoff=cutoff or now();at=aware(cutoff).astimezone(TPE);rows=[];events=[]
     def source(key):return datasets.get(key,{})
     def data(key):
         values=source(key).get('rows',[])

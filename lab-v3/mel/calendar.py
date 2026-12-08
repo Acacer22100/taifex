@@ -1,5 +1,6 @@
 from datetime import date,datetime,timedelta
 import re
+from .core import TPE
 
 class Calendar:
     def __init__(self,records):
@@ -21,6 +22,8 @@ class Calendar:
             if self.is_open(d):left-=1
         return d.isoformat()
     def expected_close_date(self,at):
+        if at.tzinfo is None:raise ValueError('timezone required')
+        at=at.astimezone(TPE)
         d=at.date()
         if not self.is_open(d) or at.hour<16:return self.advance(d,-1)
         return d.isoformat()
@@ -37,8 +40,12 @@ class Calendar:
 def night_trade_date(timestamp,calendar):
     dt=datetime.fromisoformat(timestamp)
     if dt.tzinfo is None:raise ValueError('timezone required')
-    if dt.hour>=15:return calendar.advance(dt.date(),1)
+    dt=dt.astimezone(TPE)
+    if dt.hour>=15:
+        if not calendar.is_open(dt.date()):raise ValueError('night session start is a closed date')
+        return calendar.advance(dt.date(),1)
     if dt.hour<5:
         previous=dt.date()-timedelta(days=1)
+        if not calendar.is_open(previous):raise ValueError('night session start is a closed date')
         return calendar.advance(previous,1)
     raise ValueError('not a night-session timestamp')
