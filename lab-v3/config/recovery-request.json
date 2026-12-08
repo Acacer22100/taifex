@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "request_id": "recovery-entry-verification-20261208",
-  "requested_at": "2026-12-08T10:43:13.434Z",
-  "reason": "recovery_entry_verification",
+  "request_id": "cloud-scheduler-initial-verification-20261208",
+  "requested_at": "2026-12-08T10:58:42.471Z",
+  "reason": "cloud_scheduler_verification",
   "expected_slot": "2026-12-08:18:20"
 }
