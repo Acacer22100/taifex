@@ -15,3 +15,5 @@
 完整檢查結果：reports/acceptance.json。遇中斷保留所有原始快照、失敗實驗、前瞻與更正紀錄。
 
 2026-12-08：十大面向新增官方資料適配器、46 個有公式／版本／首次可得時間的因子及品質封鎖；新增多面向影子候選的 200 起點門檻。不得將這次修訂歷史資料當作過去已知，也不得宣稱十大面向已驗證完成。每輪因子與模型狀態由 reports/ten-domain-factors.json 及 reports/domain-model-readiness.json 產生。
+
+2026-12-08 持續升級：event_routes/path_research/volatility/surface/futures_models/paper/diagnostics/adaptive/operations 已建立並整合；55 項測試通過。正式預測與憲章不改。最新資料與實際執行結果以雲端報告為準；後續優先核對歷史回補、網站、時序與正式紀錄。

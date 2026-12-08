@@ -76,7 +76,8 @@ def issue_shadows(ledger,frames):
         key=pred['_id']+':ridge-logistic-shadow-v1'
         if ledger.has_key('shadow_forecast',key):continue
         at=now()
-        if at>=pred['target_date']+'T09:00:00+08:00':continue
+        first_target=next((f['target_date'] for f in ledger.records('forecast') if f['symbol']==pred['symbol'] and f['base_date']==pred['base_date'] and f['horizon']==1),None)
+        if first_target is None or at>=first_target+'T09:00:00+08:00':continue
         frame=frames[pred['symbol']];frame=frame[frame.date<=pred['base_date']]
         try:
             s=shadow(frame.close.values,pred['horizon']);s.update(symbol=pred['symbol'],base_date=pred['base_date'],target_date=pred['target_date'],
@@ -164,7 +165,7 @@ def futures_research(datasets,cal,frames):
             if first['settlement'] is not None and second['settlement'] is not None:first['next_month_spread']=second['settlement']-first['settlement']
     return out
 
-def research(ledger,frames,p):
+def research(ledger,frames,p,candidate_search=True):
     results=[];begin=time.monotonic()
     for symbol,frame in frames.items():
         for h in [1,5,20]:
@@ -180,7 +181,7 @@ def research(ledger,frames,p):
     frame=frames.get('TAIEX');experiments=[]
     candidates=[('ridge',1,['r1','r5','r20','vol20','vol60','ma20']),('ridge',10,['r1','r5','r20']),
       ('ridge',10,['vol20','vol60','ma20']),('forest',10,['r1','r5','r20','vol20','vol60','ma20'])]
-    if frame is not None:
+    if frame is not None and candidate_search:
         for algo,alpha,mask in candidates[:p['research']['max_candidates_per_cycle']]:
             if time.monotonic()-begin>p['research']['max_cycle_seconds']:break
             key=digest([list(frame.date),list(map(float,frame.close)),algo,alpha,mask,p['version'],digest((ROOT/'mel/models.py').read_text('utf8'))])
@@ -197,14 +198,20 @@ def research(ledger,frames,p):
     return results,experiments
 
 def build(run_research=False):
-    ledger=Ledger();archive_raw();p=policy();guards=check_guards(ledger);frames=price_frames(ledger);datasets=latest_datasets(ledger)
+    ledger=Ledger();p=policy()
+    from .operations import resource_check
+    resources=resource_check(ledger,p)
+    if resources['status']!='ok':raise RuntimeError('resource stop: '+','.join(resources['reasons']))
+    deadline=time.monotonic()+p['research']['max_cycle_seconds']
+    archive_raw();guards=check_guards(ledger);frames=price_frames(ledger);datasets=latest_datasets(ledger)
     from .futures_history import export as export_futures
     try:futures_history=export_futures(ledger)
     except Exception as e:
         futures_history={'status':'failed','error':str(e)};ledger.append('module_failure','futures_history',dict(futures_history,at=now()))
     cal=Calendar(ledger.records('calendar'));evaluation_count=verify_due(ledger,frames);issued=issue(ledger,frames,cal)
     issue_shadows(ledger,frames);verify_shadows(ledger,frames)
-    if run_research:backtests,experiments=research(ledger,frames,p)
+    search_phase=len(ledger.records('research_cycle'))%2
+    if run_research:backtests,experiments=research(ledger,frames,p,candidate_search=search_phase==0)
     else:backtests,experiments=ledger.records('backtest'),ledger.records('experiment')
     experiments=ledger.records('experiment')
     forecast_all=ledger.records('forecast');forecasts={}
@@ -233,6 +240,22 @@ def build(run_research=False):
     factor_report=compute_factors(ledger,datasets,frames,cal,options)
     domain_report=factor_report['domains']
     domain_models=run_domain_model(ledger,frames.get('TAIEX'),factor_report,p['research']['max_training_rows'])
+    from .event_routes import run as run_event_routes
+    from .path_research import run as run_paths
+    from .surface import run as run_surface
+    from .volatility import run as run_volatility
+    from .diagnostics import forward_report
+    event_routes=run_event_routes(ledger,frames,cal)
+    path_research=run_paths(ledger,frames,cal,run_research and time.monotonic()<deadline)
+    volatility_research=run_volatility(ledger,frames,cal,run_research and search_phase==0 and time.monotonic()<deadline,deadline)
+    from .adaptive import run as run_adaptive
+    adaptive_research=run_adaptive(ledger,frames.get('TAIEX'),cal,run_research and search_phase==1,deadline,p['research']['max_candidates_per_cycle'])
+    if run_research:ledger.append('research_cycle',now(),{'at':now(),'phase':search_phase,'family':'price_4_plus_volatility_2' if search_phase==0 else 'adaptive_max_6','bounded_seconds':p['research']['max_cycle_seconds'],'candidate_cap':p['research']['max_candidates_per_cycle']})
+    surface_research=run_surface(options)
+    from .futures_models import run as run_futures_models
+    futures_models=run_futures_models(ledger,cal)
+    from .settlement_models import run as run_settlement_models
+    settlement_research=run_settlement_models(ledger,datasets,frames,cal,options,run_research and time.monotonic()<deadline)
     risk=risk_gate({});ledger.append('paper_decision',now(),dict(risk,at=now(),reason='基準尚無前瞻優勢與成交證據；保留不交易'))
     sources=[]
     runs=ledger.records('collection_run');last_source_status=runs[-1].get('status',{}) if runs else {}
@@ -258,16 +281,26 @@ def build(run_research=False):
       'taiwan_vix':None,'products':json.loads((ROOT/'config/products.json').read_text('utf8'))['products'],
       'forecasts':list(forecasts.values()),'forecast_issue':issued,'history_coverage':coverage,'domains':domain_report,
       'factor_research':factor_report,'domain_models':domain_models,
+      'event_routes':event_routes,'path_research':path_research,'volatility_research':volatility_research,'surface_research':surface_research,
+      'forward_diagnostics':forward_report(ledger),
+      'futures_models':futures_models,
+      'adaptive_research':adaptive_research,
+      'settlement_research':settlement_research,
       'sources':sources,'source_failures':ledger.records('source_failure')[-20:],'integrity':ledger.verify(),'guard_hashes':guards,
       'futures':futures,'futures_history':futures_history,'options':options,'dividends':divs,'dividend_total':None,
-      'routes':{'A':'direct price-index empirical forecast active','B':'direct total-return empirical forecast active','C':'blocked: missing PIT weights and dividend uncertainty model'},
+      'routes':{'A':'direct price-index empirical forecast active','B':'direct total-return empirical forecast active','C':'seasonal index-adjustment shadow pipeline active; formal constituent decomposition unvalidated'},
       'backtests':bt,'evaluations':ledger.records('evaluation'),'shadow_forecasts':ledger.records('shadow_forecast'),
       'shadow_evaluations':ledger.records('shadow_evaluation'),'experiments':experiments,'champion':p['initial_champion'],
       'risk':risk,'policy':p,'storage_bytes':sum(f.stat().st_size for f in (ROOT/'data').rglob('*') if f.is_file()),
-      'limitations':['日資料並非盤中即時行情','歷史發布時間未稽核，回測僅探索性','尚無成熟前瞻或可交易優勢','結算分布不以收盤分布替代','觸及機率未啟用','股利影響未知，不當作零','現行商品規格不得回填歷史','十大面向已建因子管線，完整資料與前瞻優勢仍未完成'],
+      'limitations':['日資料並非盤中即時行情','歷史發布時間未稽核，回測僅探索性','尚無成熟前瞻或可交易優勢','結算分布不以收盤分布替代','收盤路徑影子研究不代表盤中觸價機率','路線 C 為不確定指數調整估計；完整成分股股利拆解未完成','現行商品規格不得回填歷史','十大面向已建因子管線，完整資料與前瞻優勢仍未完成'],
       'strategy_results':[{'name':'不交易基準','trades':0,'net_pnl':0,'max_drawdown':0,'status':'active_safety_baseline'},
         {'name':'期貨與選擇權候選','trades':0,'net_pnl':None,'status':'blocked_pending_execution_and_distribution_validation'}],
       'runtime':{'python':platform.python_version(),'seed':7319,'policy_version':p['version'],'monthly_external_budget_twd':0}}
+    from .paper import run as run_paper
+    from .operations import run as run_operations
+    data['paper_research']=run_paper(ledger,options,spot,datasets,risk)
+    data['operations']=run_operations(ledger,frames,data,p)
+    data['integrity']=ledger.verify()
     write_json(ROOT/'data/public.json',data)
     # JS data bundle keeps the deliverable usable from file:// as well as Pages.
     (ROOT/'data/public.js').write_text('window.MEL_DATA='+canonical(data)+';',encoding='utf8')
@@ -289,10 +322,16 @@ def build(run_research=False):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--collect',action='store_true');parser.add_argument('--research',action='store_true');a=parser.parse_args()
     if a.collect:
+        from .operations import resource_check
+        resources=resource_check(Ledger(),policy())
+        if resources['status']!='ok':raise RuntimeError('resource stop before network acquisition')
         from .collect import collect
-        collect()
+        used=collect()
         from .futures_history import collect as collect_futures
-        collect_futures(date.today().year,'MTX')
+        remaining=policy()['research']['max_requests']-used
+        for product,start in [('MTX',date.today().year),('TX',2006),('TMF',2024)]:
+            if remaining<=0:break
+            remaining-=collect_futures(start,product,max_requests=remaining)
     build(a.research)
 
 if __name__=='__main__':main()

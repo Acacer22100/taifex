@@ -5,7 +5,7 @@ import math
 import numpy as np,pandas as pd
 from .core import now,day,num,digest
 
-VERSION='ten-domains-v1'
+VERSION='ten-domains-v2'
 DOMAIN_NAMES=['新聞事件','國際市場','法人籌碼','技術分析','市場情緒','資金流向','總體經濟','企業基本面','除權息與市場結構','衍生性商品']
 
 def aware(s):
@@ -106,18 +106,28 @@ def compute(ledger,datasets,frames,cal,options=None,cutoff=None):
     margins=data('margin_lending');pairs=[(num(r.get('融資今日餘額')),num(r.get('融資前日餘額'))) for r in margins]
     valid=[(a,b) for a,b in pairs if a is not None and b is not None]
     change=ratio(sum(a for a,b in valid),sum(b for a,b in valid)) if valid else None
-    add('margin_lending_balance_change','市場情緒',change-1 if change is not None else None,'margin_lending',formula='sum(today balance)/sum(previous balance)-1',notes='API 缺市場日期時封鎖模型使用；不是融資金額')
+    dated=next((r for r in data('margin_dated') if r.get('項目')=='融資(交易單位)'),{})
+    if dated:
+        change=ratio(num(dated.get('今日餘額')),num(dated.get('前日餘額')))
+        add('margin_lending_balance_change','市場情緒',change-1 if change is not None else None,'margin_dated',clean_date(dated.get('Date')),formula='official aggregate financing units today / revised previous balance -1',notes='交易單位，非融資金額；今日餘額仍可修訂；按實際取得時間保存')
+    else:add('margin_lending_balance_change','市場情緒',change-1 if change is not None else None,'margin_lending',formula='sum(today balance)/sum(previous balance)-1',notes='API 缺市場日期時封鎖模型使用；不是融資金額')
     fxs=sorted([r for r in data('fx') if num(r.get('USD/NTD')) is not None],key=lambda r:r['Date'])
     fxlast=fxs[-1] if fxs else {}
     add('usd_twd','資金流向',num(fxlast.get('USD/NTD')),'fx',clean_date(fxlast.get('Date')),formula='official USD/NTD reference FX',unit='TWD per USD',notes='匯率為資金流代理，非實際淨流入')
     for h in [1,5]:
         value=fxs[-1]['USD/NTD'] if fxs else None;prior=fxs[-h-1]['USD/NTD'] if len(fxs)>h else None
         add(f'usd_twd_return{h}','資金流向',ratio(num(value),num(prior))-1 if num(value) is not None and num(prior) not in [None,0] else None,'fx',clean_date(fxlast.get('Date')),formula=f'FXt/FXt-{h}-1',notes='匯率代理，非 ETF 申贖')
+    for name,label in [('foreign_equity_net_twd','外資及陸資(不含外資自營商)'),('trust_equity_net_twd','投信'),('dealer_equity_net_twd','自營商')]:
+        matched=[r for r in data('institution_cash') if r.get('單位名稱')==label or label=='自營商' and r.get('單位名稱','').startswith('自營商(')]
+        numbers=[num(r.get('買賣差額')) for r in matched]
+        add(name,'資金流向',sum(numbers) if numbers and all(x is not None for x in numbers) else None,'institution_cash',formula='official net securities purchase amount; dealer own plus hedge without double counting foreign dealers',unit='TWD',notes='法人證券成交淨額；不是跨境匯入或 ETF 申贖')
     yields=sorted(data('treasury_yields'),key=lambda r:r['Date']);yr=yields[-1] if yields else {}
     for tenor in ['2','10']:
         add('us_treasury_'+tenor+'y','總體經濟',yr.get('BC_'+tenor+'YEAR'),'treasury_yields',yr.get('Date'),formula='official Treasury par yield',unit='percent per annum')
     a,b=yr.get('BC_10YEAR'),yr.get('BC_2YEAR')
     add('us_yield_curve_10y_2y','總體經濟',a-b if a is not None and b is not None else None,'treasury_yields',yr.get('Date'),formula='10-year minus 2-year par yield',unit='percentage points')
+    cbc=data('cbc_policy_rate');rate=cbc[-1] if cbc else {}
+    add('tw_cbc_rediscount_rate','總體經濟',rate.get('rediscount_rate'),'cbc_policy_rate',rate.get('Date'),formula='official latest policy-state observation; effective change date kept separately',unit='percent',known_class='K',notes='臺灣央行重貼現率；生效日 '+str(rate.get('effective_date'))+'；不是選擇權定價用的配對無風險利率')
     bls=data('bls_macro')
     for sid,name,unit in [('LNS14000000','us_unemployment','percent'),('CUSR0000SA0','us_cpi','index'),('CES0000000001','us_payroll','thousand persons')]:
         values=sorted([r for r in bls if r['series']==sid and r['value'] is not None],key=lambda r:r['Date']);last=values[-1] if values else {}
@@ -134,8 +144,10 @@ def compute(ledger,datasets,frames,cal,options=None,cutoff=None):
     same_period=[r for r in financials if (str(r.get('年度','')),str(r.get('季別','')))==period]
     add('eps_median_general_industry','企業基本面',med([num(r.get('基本每股盈餘（元）')) for r in same_period]),'financials',latest_date(same_period),formula='unweighted median of reported basic EPS, same latest fiscal year/period, general industry only',unit='TWD/share',max_age_days=180,notes=f'財報期間 {period}；非單季推估；不與金融業或不同季別混合')
     breadth=data('breadth');r=next((r for r in breadth if r.get('類型')=='整體市場'),{})
+    breadth_key='breadth'
+    if data('breadth_dated'):r=data('breadth_dated')[-1];breadth_key='breadth_dated'
     up,down=num(r.get('上漲')),num(r.get('下跌'))
-    add('advance_decline_fraction','技術分析',ratio(up-down,up+down) if up is not None and down is not None else None,'breadth',clean_date(r.get('出表日期')),formula='(advances-declines)/(advances+declines)',notes='來源日期過期時自動排除')
+    add('advance_decline_fraction','技術分析',ratio(up-down,up+down) if up is not None and down is not None else None,breadth_key,clean_date(r.get('Date') or r.get('出表日期')),formula='(stock advances-stock declines)/(stock advances+stock declines)' if breadth_key=='breadth_dated' else '(overall advances-declines)/(overall advances+declines)',notes='帶日期資料限上市股票；來源日期過期時自動排除')
     divs=[r for r in data('dividends') if len(str(r.get('Code','')))==4 and not str(r.get('Code','')).startswith('00')]
     for h in [1,3,5,10,20]:
         try:target=cal.advance(base_date,h) if base_date else None
@@ -157,9 +169,9 @@ def compute(ledger,datasets,frames,cal,options=None,cutoff=None):
       '國際市場':['海外現貨與更多商品歷史','跨時區前瞻增量驗證'],
       '法人籌碼':['完整歷史 PIT 部位','籌碼因子前瞻效果'],
       '技術分析':['所有來源日期與品質稽核','新指標的增量與前瞻驗證'],
-      '市場情緒':['TAIWAN VIX 授權及接入','融資資料市場日期','情緒因子前瞻驗證'],
+      '市場情緒':['TAIWAN VIX 授權及接入','融資修訂與歷史發布版本','情緒因子前瞻驗證'],
       '資金流向':['真實 ETF 申贖及資金淨流量','類股資金流向','代理因子的前瞻驗證'],
-      '總體經濟':['台灣宏觀資料','歷史發布時間／修訂版本稽核','宏觀因子前瞻驗證'],
+      '總體經濟':['臺灣 CPI／GDP／M2 完整宏觀歷史','歷史發布時間／修訂版本稽核','宏觀因子前瞻驗證'],
       '企業基本面':['歷史 PIT 財報與權重','完整產業財報比較','基本面增量驗證'],
       '除權息與市場結構':['完整歷史權重及股數','未公告股利估算及誤差','可信路線 C 與結算影響驗證'],
       '衍生性商品':['經驗證的結算 P 分布','可靠路徑模型與觸及機率','完整無套利曲面及成本成交驗證']}

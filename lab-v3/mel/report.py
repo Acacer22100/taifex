@@ -20,7 +20,7 @@ def generate():
       '基準模型可運作':('pass','6 genuine forward records; models.py'),
       'T+1、T+5、T+20預測可運作':('pass','forecast events and public JSON'),
       '股價指數及報酬指數研究可運作':('pass','two index histories and independent predictions'),
-      '三條指數預測路線可運作':('partial','A/B active; C calculation tested but missing weights and dividend uncertainty'),
+      '三條指數預測路線可運作':('partial','A/B formal; C seasonal adjustment uncertainty shadow implemented; issuer weights/PIT audit and forward qualification pending'),
       '除權息資料處理正確':('partial','cash/other actions and ETF separation; missing PIT weights and unannounced-dividend model'),
       '點位及報酬預測可運作':('pass','empirical mean/median/return/point forecasts'),
       '波動率預測可運作':('pass','EWMA and historical-volatility low-frequency proxy comparison'),
@@ -33,11 +33,11 @@ def generate():
       '選擇權定價模型測試通過':('pass','put-call parity; IV roundtrip; expiry boundary'),
       '官方結算價處理測試通過':('pass','official_settlement test rejects daily-close substitution'),
       '交易成本計算測試通過':('pass','multiplier/fee/tax/slippage tests; actual broker tariffs unknown'),
-      '策略模擬測試通過':('partial','theoretical same-expiry multileg payoff tested; executable paper strategy not validated'),
+      '策略模擬測試通過':('partial','timestamp/depth/cost/official-settlement paper engine and calendar quote MTM tested; no licensed prospective execution feed or validated P distribution'),
       '風險管理及壓力測試通過':('pass','risk_gate tests and stress-results.json; hypothetical paper limits'),
       '不交易機制測試通過':('pass','data/edge/quotes/risk failures produce NO_TRADE'),
       '第一筆正式預測成功產生':('pass',d['forecasts'][0]['_id'] if d['forecasts'] else 'missing'),
-      '到期驗證功能通過測試':('pass','synthetic isolated fixture; no real target has matured yet'),
+      '到期驗證功能通過測試':('pass',f"isolated event tests; actual matured formal evaluations: {len(d['evaluations'])}"),
       '自主進化引擎完成至少一次完整實驗循環':('pass','finite hypothesis->train->walk-forward->independent reject->retained baseline; all experiments kept'),
       '新因子組合及候選模型可自動產生':('pass','enumerated feature ablation / Ridge alpha / RF search; no arbitrary generated code'),
       '挑戰者拒絕、晉升及回退流程通過測試':('pass','isolated fixture only; no actual candidate promoted'),
@@ -67,6 +67,19 @@ def generate():
     write_json(ROOT/'reports/domain-coverage.json',d['domains'])
     if 'factor_research' in d:write_json(ROOT/'reports/ten-domain-factors.json',d['factor_research'])
     if 'domain_models' in d:write_json(ROOT/'reports/domain-model-readiness.json',d['domain_models'])
+    for key in ['event_routes','path_research','volatility_research','surface_research','forward_diagnostics','paper_research','operations','futures_models','adaptive_research','settlement_research']:
+        if key in d:write_json(ROOT/f'reports/{key.replace("_","-")}.json',d[key])
+    sections=re.findall(r'^### (\d+)\. (.+)$',source,re.M)
+    blocked={8:'complete sources and forward validation',10:'licensed intraday streaming; daily collection operational',11:'complete historical specifications and settlement P samples',12:'historical release-time vintages',
+      13:'PIT weights/shares and issuer-level uncertain dividends',14:'issuer-level route C audit and forward qualification',19:'intraday RV data; daily GARCH/GJR operational',20:'full corporate-action impact data',
+      22:'intraday high/low paths; daily-close shadows operational',23:'enough exact official final settlements for a separate model',25:'matched term rates/dividends/basis decomposition validation',
+      27:'synchronous quotes, calendar constraints and unknown tails',28:'independently validated P and complete Q tails',29:'validated expiry-specific P and execution evidence',
+      31:'prospective quote/depth/cost/margin evidence',34:'LLM provider optional; all capability effects unproven',38:'mature paired evidence and independent promotion review',
+      40:'completed executable paper trades',41:'enough paired forward labels',44:'licensed prospective execution observations',45:'future market outcomes and milestone dates',47:'maturity evidence; remains R1',
+      59:'mature target-specific forward cohorts',60:'completed paper trades',62:'future 30/90/180-day milestones',65:'all data/evidence gates',67:'documented external/time dependencies'}
+    matrix=[{'section':int(i),'requirement':name.strip(),'status':'operational_with_documented_limits' if int(i) not in blocked else 'partial_waiting_for_data_or_validation',
+      'remaining':blocked.get(int(i)),'engineering_complete_claim':False,'all_validation_complete':False} for i,name in sections]
+    write_json(ROOT/'reports/requirements-map.json',{'generated_at':now(),'sections':matrix,'status_policy':'engineering and evidence are reviewed separately; not a percentage-complete metric'})
     write_json(ROOT/'reports/options-quality.json',{k:v for k,v in d['options'].items() if k!='chain'})
     write_json(ROOT/'reports/initial-backtests.json',d['backtests'])
     write_json(ROOT/'reports/first-formal-forecasts.json',db.records('forecast')[:6])

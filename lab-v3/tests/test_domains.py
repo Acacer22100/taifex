@@ -64,3 +64,10 @@ def test_domain_training_excludes_future_labels_and_cross_publication_hours():
     assert training_rows([snapshot],prices,1,'2026-12-09T12:00:00+08:00','Taipei-16h')==[]
     rows=training_rows([snapshot],prices,1,'2026-12-09T12:00:00+08:00','Taipei-18h')
     assert len(rows)==1 and rows[0]['label']==pytest.approx(.01)
+
+def test_domain_training_cannot_start_after_first_session_of_multiday_target():
+    from mel.domain_models import training_rows
+    prices=[{'date':d,'close':100+i,'retrieved_at':'2026-12-10T18:00:00+08:00'} for i,d in enumerate(['2026-12-07','2026-12-08','2026-12-09'])]
+    snapshot={'base_date':'2026-12-07','cutoff':'2026-12-08T12:00:00+08:00','factors':[
+      {'factor_id':'x','value':1,'observation_date':'2026-12-08','available_at':'2026-12-08T11:00:00+08:00'}]}
+    assert training_rows([snapshot],prices,2,'2026-12-11T12:00:00+08:00','Taipei-12h')==[]

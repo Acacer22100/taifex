@@ -24,7 +24,7 @@ def training_rows(snapshots,prices,horizon,cutoff,bucket):
         target=prices[i+horizon]
         if not target.get('retrieved_at') or aware(target['retrieved_at'])>cutoff:continue
         # No historic origin is admitted if its h-session target had already opened when features were saved.
-        if aware(snapshot['cutoff'])>=aware(target['date']+'T09:00:00+08:00'):continue
+        if aware(snapshot['cutoff'])>=aware(prices[i+1]['date']+'T09:00:00+08:00'):continue
         values=select_as_of(snapshot['factors'],snapshot['cutoff'])
         rec={'date':snapshot['base_date'],'target_date':target['date'],'snapshot_cutoff':snapshot['cutoff'],
           'values':{k:r['value'] for k,r in values.items()},'label':target['close']/prices[i]['close']-1}
@@ -50,7 +50,8 @@ def run(ledger,frame,current,max_rows=6000):
         if len(columns)<6:state['reasons'].append('insufficient_complete_features')
         candidates=[f for f in ledger.records('forecast') if f['symbol']=='TAIEX' and f['base_date']==current['base_date'] and f['horizon']==horizon]
         prediction=candidates[-1] if candidates else None
-        if prediction is None or aware(cutoff)>=aware(prediction['target_date']+'T09:00:00+08:00'):state['reasons'].append('no_eligible_future_target')
+        first_target=next((f['target_date'] for f in ledger.records('forecast') if f['symbol']=='TAIEX' and f['base_date']==current['base_date'] and f['horizon']==1),None)
+        if prediction is None or first_target is None or aware(cutoff)>=aware(first_target+'T09:00:00+08:00'):state['reasons'].append('no_eligible_future_origin')
         if not state['reasons']:
             x=np.array([[r['values'][k] for k in columns] for r in complete]);y=np.array([r['label'] for r in complete])
             if min(np.sum(y>0),np.sum(y<=0))<20:state['reasons'].append('insufficient_direction_classes')

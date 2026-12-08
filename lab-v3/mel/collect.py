@@ -82,6 +82,7 @@ def collect(start_year=None,only_history=False):
     ledger.append('collection_run',now(),{'completed_at':now(),'status':status,'requests':fetch.count})
     write_json(ROOT/'data/source_status.json',status)
     print(json.dumps({'integrity':ledger.verify(),'sources':status},ensure_ascii=False),flush=True)
+    return fetch.count
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--start-year',type=int);p.add_argument('--only-history',action='store_true');a=p.parse_args();collect(a.start_year,a.only_history)

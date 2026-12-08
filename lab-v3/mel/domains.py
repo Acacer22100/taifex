@@ -66,6 +66,33 @@ def collect_extra(ledger,fetch,start_year=2006):
             save_dataset(ledger,key,rows);status[key]={'status':'ok','rows':len(rows)}
         except Exception as e:status[key]={'status':'failed','error':str(e)}
         time.sleep(.5)
+    # Explicit-date TWSE reports fix the undated/stale OpenAPI feed limitations.
+    try:
+        from .calendar import Calendar
+        cal=Calendar(ledger.records('calendar'));market_date=cal.expected_close_date(datetime.fromisoformat(now()));compact=market_date.replace('-','')
+        for key,path in [('margin_dated','marginTrading/MI_MARGN'),('breadth_dated','afterTrading/MI_INDEX'),('institution_cash','fund/BFI82U')]:
+            try:
+                extra='&type=ALLBUT0999' if key=='breadth_dated' else ''
+                j=fetch.get(f'https://www.twse.com.tw/rwd/zh/{path}?date={compact}{extra}&response=json',key)
+                rows=parse_dated_market(j,key)
+                save_dataset(ledger,key,rows,metadata={'market_date':j['date'],'notes':[t.get('notes',[]) for t in j.get('tables',[])]})
+                status[key]={'status':'ok','rows':len(rows),'market_date':market_date}
+            except Exception as e:status[key]={'status':'failed','error':str(e)}
+    except Exception as e:status['dated_market_reports']={'status':'failed','error':str(e)}
+    try:
+        html=fetch.get('https://www.cbc.gov.tw/tw/lp-640-1-1-20.html','cbc_policy_rate',json_data=False)
+        rows=parse_cbc_policy(html,now())
+        save_dataset(ledger,'cbc_policy_rate',rows,metadata={'license':'https://www.cbc.gov.tw/tw/cp-307-36676-DE020-1.html','use':'government open-data attribution; policy rate is not a term-matched option pricing rate'})
+        status['cbc_policy_rate']={'status':'ok','rows':len(rows)}
+    except Exception as e:status['cbc_policy_rate']={'status':'failed','error':str(e)}
+    from .settlement_models import parse_history
+    for kind,key,page,commodity in [('future','future_final_history','futIndxFSP',1),('option','option_final_history','optIndxFSP',2)]:
+        try:
+            url=f'https://www.taifex.com.tw/cht/5/{page}?start_year=2006&start_month=01&end_year={year}&end_month=12&commodityIds={commodity}'
+            text=fetch.get(url,key,json_data=False);rows=parse_history(text,kind)
+            save_dataset(ledger,key,rows,metadata={'license_dataset':'https://data.gov.tw/dataset/'+('28824' if kind=='future' else '22654'),'historical_publication_verified':False})
+            status[key]={'status':'ok','rows':len(rows)}
+        except Exception as e:status[key]={'status':'failed','error':str(e)}
     try:
         prior=latest(ledger,'treasury_yields');all_rows=list(prior['rows']) if prior else []
         known={r['Date'][:4] for r in all_rows}
@@ -98,6 +125,41 @@ def collect_extra(ledger,fetch,start_year=2006):
         ledger.append('source_failure','bls_macro',dict(status['bls_macro'],at=now()))
     ledger.append('source_policy','official-domains-v1',SOURCE_POLICY)
     return status
+
+def parse_dated_market(j,key):
+    import re
+    from .core import day
+    if j.get('stat')!='OK' or not j.get('date'):raise ValueError('official dated report unavailable')
+    d=day(j['date']);rows=[]
+    if key=='institution_cash' and j.get('fields')==['單位名稱','買進金額','賣出金額','買賣差額']:
+        return [dict(zip(j['fields'],r),Date=d) for r in j.get('data',[])]
+    for table in j.get('tables',[]):
+        fields=table.get('fields',[])
+        if key=='margin_dated' and '今日餘額' in fields:
+            for raw in table.get('data',[]):rows.append(dict(zip(fields,raw),Date=d))
+        if key=='breadth_dated' and fields==['類型','整體市場','股票']:
+            row={'Date':d,'universe':'listed_stocks'}
+            for raw in table.get('data',[]):
+                label=raw[0].split('(')[0];row[label]=num(re.sub(r'\(.*','',str(raw[2])))
+            rows.append(row)
+    if not rows:raise ValueError('expected dated report fields missing')
+    return rows
+
+def parse_cbc_policy(html,observed_at):
+    import re
+    from html import unescape
+    from .core import day
+    if not all(label in html for label in ['調整日期','重貼現率','擔保放款融通利率','短期融通利率']):raise ValueError('CBC rate table schema missing')
+    values=[]
+    for tr in re.findall(r'<tr[^>]*>(.*?)</tr>',html,re.S|re.I):
+        cells=[unescape(re.sub('<[^>]+>','',x)).strip() for x in re.findall(r'<td[^>]*>(.*?)</td>',tr,re.S|re.I)]
+        if len(cells)!=4 or not re.fullmatch(r'\d{4}/\d{1,2}/\d{1,2}',cells[0]):continue
+        d=day(cells[0]);rates=[num(x) for x in cells[1:]]
+        if d<=observed_at[:10] and all(x is not None and 0<=x<100 for x in rates):values.append((d,rates))
+    if not values:raise ValueError('no valid CBC policy rate observations')
+    d,rates=max(values)
+    return [{'Date':observed_at[:10],'effective_date':d,'rediscount_rate':rates[0],'secured_lending_rate':rates[1],
+      'short_term_lending_rate':rates[2],'interpretation':'current policy state observed on Date; adjustment date separately preserved'}]
 
 if __name__=='__main__':
     ledger=Ledger();print(collect_extra(ledger,Fetcher(ledger,100)))
