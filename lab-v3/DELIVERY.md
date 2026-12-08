@@ -1,6 +1,6 @@
 # Market Evolution Lab V3.0 實際交付紀錄
 
-更新時間：2026-12-08T20:55:06.341240+08:00
+更新時間：2026-12-08T21:28:02.201427+08:00
 
 系統已開始保存真正前瞻預測；現階段 R1。未完成項目公開列出，並未宣稱完整 67 節規格全部驗收。
 
@@ -34,7 +34,7 @@ TXO 行情 6112 筆；有效盤後價差 287 筆；可估算 IV 229 筆。均非
 
 ## 驗收與限制
 
-測試：{'tests': 88, 'failures': 0, 'timestamp': '2026-12-08T20:55:00.605585+08:00'}。
+測試：{'tests': 101, 'failures': 0, 'timestamp': '2026-12-08T21:27:53.935888+08:00'}。
 
 | 驗收條件 | 狀態 | 證據或限制 |
 |---|---|---|
@@ -46,7 +46,7 @@ TXO 行情 6112 筆；有效盤後價差 287 筆；可估算 IV 229 筆。均非
 | T+1、T+5、T+20預測可運作 | pass | forecast events and public JSON |
 | 股價指數及報酬指數研究可運作 | pass | two index histories and independent predictions |
 | 三條指數預測路線可運作 | partial | A/B formal; C seasonal adjustment uncertainty shadow implemented; issuer weights/PIT audit and forward qualification pending |
-| 除權息資料處理正確 | partial | cash/other actions and ETF separation; missing PIT weights and unannounced-dividend model |
+| 除權息資料處理正確 | partial | monthly same-date weight/price/index cash-point estimates and explicit-rate carry scenarios; daily shares/divisor, unannounced dividends and full PIT audit pending |
 | 點位及報酬預測可運作 | pass | empirical mean/median/return/point forecasts |
 | 波動率預測可運作 | pass | EWMA and historical-volatility low-frequency proxy comparison |
 | 價格分位數及預測區間可運作 | pass | 9 quantiles and 50/80/90/98 intervals; consistent empirical samples |
