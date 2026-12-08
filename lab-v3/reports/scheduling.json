@@ -1,1 +1,23 @@
-{"cloud_workflow":"Market Evolution Lab V3","cloud_status":"configured_and_first_runs_successful","cloud_schedule_taipei":["06:20 weekdays","16:20 weekdays","18:20 weekdays"],"first_cron_occurrence":"future; not yet observed","local_automation_id":"73d2b34b-cf2d-46a4-9cec-6637747f3610","local_status":"ACTIVE","local_scope":"read-only website and workflow health checks; no data collection or GitHub writes","local_times":"weekdays 16:20 and 18:20 Asia/Taipei","review":"persistent local write fallback rejected; replaced with approved read-only monitoring"}
+{
+  "cloud_workflow": "Market Evolution Lab V3",
+  "cloud_status": "two_full_research_runs_and_first_natural_schedule_successful",
+  "cloud_schedule_taipei": [
+    "06:20 weekdays",
+    "16:20 weekdays",
+    "18:20 weekdays"
+  ],
+  "first_cron_occurrence": "verified success; run 48013449620",
+  "local_automation_id": "73d2b34b-cf2d-46a4-9cec-6637747f3610",
+  "local_status": "ACTIVE",
+  "local_scope": "read-only website and workflow health checks; no data collection or GitHub writes",
+  "local_times": "weekdays 16:20 and 18:20 Asia/Taipei",
+  "review": "persistent local write fallback rejected; replaced with approved read-only monitoring",
+  "research_schedule": "weekdays 16:20 Asia/Taipei; alternating bounded price/volatility and adaptive families",
+  "last_verified_runs": [
+    48010803525,
+    48011607497,
+    48013449620
+  ],
+  "first_cron_started_at": "2026-12-08T07:45:54Z",
+  "first_cron_completed_at": "2026-12-08T07:48:55Z"
+}

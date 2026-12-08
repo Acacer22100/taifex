@@ -1,1 +1,29 @@
-{"status":"verified","url":"https://acacer22100.github.io/taifex/lab-v3/","github_repository":"https://github.com/Acacer22100/taifex","source_commit":"d9ec544f33266e488f3efc5e95bbef083eb607df","http_status":200,"public_data_status":200,"workflow_run_id":47840370313,"workflow_run_verified":true,"workflow_conclusion":"success","schedule_configured":true,"scheduled_run_verified":false,"first_workflow_trigger":"push","first_future_cron_run":"pending","private_preview_url":"https://market-evolution-lab-chris-v3.jacky999254.chatgpt.site","verified_at":"2026-12-07T14:22:14.093Z"}
+{
+  "status": "verified",
+  "url": "https://acacer22100.github.io/taifex/lab-v3/",
+  "github_repository": "https://github.com/Acacer22100/taifex",
+  "source_commit": "f9b5db35941a70633e4e269598770c4251714c62",
+  "http_status": 200,
+  "public_data_status": 200,
+  "workflow_run_id": 48011607497,
+  "workflow_run_verified": true,
+  "workflow_conclusion": "success",
+  "schedule_configured": true,
+  "scheduled_run_verified": true,
+  "first_workflow_trigger": "push",
+  "first_future_cron_run": "success",
+  "private_preview_url": "https://market-evolution-lab-chris-v3.jacky999254.chatgpt.site",
+  "verified_at": "2026-12-08T07:52:42.278Z",
+  "upgrade": "extended research, exact settlements, primary Taiwan macro and snapshot-consistent recovery",
+  "automated_tests": 69,
+  "ui_verification": "real-data script rendering and HTTP; native browser minimized",
+  "first_scheduled_run_id": 48013449620,
+  "private_site": {
+    "commit": "e1599cf6f040208d7e55faa2627988bec994099b",
+    "deployment_id": "appgdep_6b17b6b75ba48191a5ebe89c1fd86ef2",
+    "version_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41~appgver_f08b0ec725988191a5e43147d26a1ed0",
+    "status": "succeeded",
+    "url": "https://market-evolution-lab-chris-v3.jacky999254.chatgpt.site",
+    "audience": "owner-only; preserved"
+  }
+}

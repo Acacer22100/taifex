@@ -1,0 +1,170 @@
+{
+  "verified_at": "2026-12-08T07:52:42.278Z",
+  "all_requested_features_complete": false,
+  "maturity": "R1",
+  "decision": "NO_TRADE",
+  "automated_tests": {
+    "tests": 69,
+    "failures": 0,
+    "errors": 0
+  },
+  "full_research_runs": [
+    {
+      "id": 48010803525,
+      "conclusion": "success",
+      "url": "https://github.com/Acacer22100/taifex/actions/runs/48010803525"
+    },
+    {
+      "id": 48011607497,
+      "conclusion": "success",
+      "url": "https://github.com/Acacer22100/taifex/actions/runs/48011607497"
+    }
+  ],
+  "first_natural_schedule": {
+    "id": 48013449620,
+    "event": "schedule",
+    "conclusion": "success",
+    "started_at": "2026-12-08T07:45:54Z",
+    "completed_at": "2026-12-08T07:48:55Z",
+    "bounded_research": "skipped as configured outside 16:20 research slot",
+    "url": "https://github.com/Acacer22100/taifex/actions/runs/48013449620"
+  },
+  "prior_failures": [
+    {
+      "run": 48006307100,
+      "result": "cancelled at workflow limit; collected data preserved"
+    },
+    {
+      "run": 48009323614,
+      "result": "failed on archive-head mismatch; original forecasts preserved"
+    }
+  ],
+  "durability_fix": "consistent SQLite backup snapshot; immutable hash partitions; cross-process manifest lock; atomic writes; whole-transaction restore rollback",
+  "canonical": {
+    "commit": "e7f5c91fd8d789bb5d0efb44ce3447fbd2aa1e56",
+    "generated_at": "2026-12-08T15:48:14.408913+08:00",
+    "integrity": {
+      "events": 13378,
+      "head": "b6d298fec5bc5273a510f7767d8849936c28c0bc96d86a66580d406673fbf084",
+      "integrity": "ok",
+      "tamper_resistance": "local hash chain; privileged operators can rewrite; external checkpoint recommended"
+    },
+    "factors": 57,
+    "eligible_factors": 56,
+    "futures": {
+      "continuous_series": "research factors only; unadjusted/difference/ratio separated",
+      "contracts": 787,
+      "execution_backtest_enabled": false,
+      "first": "2006-01-02",
+      "historical_spec_audit": false,
+      "last": "2026-12-08",
+      "nonpositive_settlement_rows_excluded_from_continuous": 34099,
+      "products": [
+        "MTX",
+        "TX",
+        "TMF"
+      ],
+      "rolls": 251,
+      "rows": 95885
+    },
+    "official_final_settlements": [
+      {
+        "kind": "future",
+        "rows": 780
+      },
+      {
+        "kind": "option",
+        "rows": 880
+      }
+    ],
+    "formal_forecasts": 6,
+    "matured_evaluations": 2,
+    "original_forecast_ids": [
+      "157024d1194539a5a6b079f550f3e783217e43db80c9e0a3cae08cf4f665d729",
+      "1ef98103c557efa200e0139e068ec431b6c87a327f1eb1d902b416efe3eb76fc",
+      "29de518a5e012969adfae902bbb98b1caf219187b417d284ba5e6aa7bdcc07a7",
+      "5e5fd55c4e365f1f6a22cf017b0ae6c200363b6a3ba7300cc208cedc2c2739cd",
+      "e4f790a26de546441c7a3cd38034cde8ac4c975089fe3606397777b8d7103c28",
+      "f2f0d4554e4adfddf91df1e8233d313e7c2992371bb87add496351813c6ae792"
+    ]
+  },
+  "clean_restore": "reports/clean-restore-verification.json; 12917 events, 1097 raw snapshots, zero missing; independent second rebuild matched",
+  "ui_render": {
+    "source": "actual successful cloud data",
+    "generated_at": "2026-12-08T15:32:04.378230+08:00",
+    "checks": [
+      {
+        "page": "futures",
+        "characters": 16804,
+        "undefined": false
+      },
+      {
+        "page": "options",
+        "characters": 2436,
+        "undefined": false
+      },
+      {
+        "page": "models",
+        "characters": 2792,
+        "undefined": false
+      },
+      {
+        "page": "volatility",
+        "characters": 3435,
+        "undefined": false
+      },
+      {
+        "page": "events",
+        "characters": 9357,
+        "undefined": false
+      },
+      {
+        "page": "strategies",
+        "characters": 2702,
+        "undefined": false
+      },
+      {
+        "page": "evolution",
+        "characters": 4323,
+        "undefined": false
+      },
+      {
+        "page": "health",
+        "characters": 5845,
+        "undefined": false
+      },
+      {
+        "page": "paths",
+        "characters": 5740,
+        "undefined": false
+      },
+      {
+        "page": "factors",
+        "characters": 16262,
+        "undefined": false
+      }
+    ]
+  },
+  "ui_refresh": {
+    "pendingProtectsQueries": true,
+    "navigationApplies": "2026-12-08T15:35:40.528581+08:00",
+    "unchangedMetadataSkipsBody": true,
+    "hiddenTabSkipsFetch": true
+  },
+  "visual_verification_limit": "Native browser was minimized and no supported activation API was available; actual-data script rendering, refresh simulation, HTTP and native deployment status checked.",
+  "private_site": {
+    "commit": "e1599cf6f040208d7e55faa2627988bec994099b",
+    "deployment_id": "appgdep_6b17b6b75ba48191a5ebe89c1fd86ef2",
+    "version_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41~appgver_f08b0ec725988191a5e43147d26a1ed0",
+    "status": "succeeded",
+    "url": "https://market-evolution-lab-chris-v3.jacky999254.chatgpt.site",
+    "audience": "owner-only; preserved"
+  },
+  "remaining": [
+    "Licensed prospective timestamped bid/ask and depth feed for execution evidence",
+    "Historical point-in-time release vintages, issuer weights and corporate actions audit",
+    "Unobserved forward outcomes and sufficiently large independent validation; no model promotion or profitable-edge claim"
+  ],
+  "external_paid_budget_ntd": 0,
+  "live_trading": false
+}

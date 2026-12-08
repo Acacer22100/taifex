@@ -104,3 +104,6 @@ TXO 行情 6112 筆；有效盤後價差 287 筆；可估算 IV 229 筆。均非
 沒有連接真實交易帳戶，沒有實際資金授權。若 GitHub 寫入、workflow 或 Pages 權限不足，只需處理對應權限；180 天前瞻驗證、歷史 PIT 稽核與尚缺資料無法提前宣告完成。
 
 來源與授權依據詳見 docs/README.md。資料由 TWSE／TAIFEX 產製，本系統計算不代表原機關認可。
+
+
+持續升級驗收：69 項測試、兩次完整研究、首個自然排程及私人網站部署均成功。完整逐項證據與剩餘條件：reports/continuous-upgrade-verification.json。
