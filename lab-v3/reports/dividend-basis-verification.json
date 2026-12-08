@@ -118,5 +118,12 @@
     "Missing announced event and all unannounced dividends remain unknown; partial cash subset is displayed explicitly.",
     "Rates are assumed scenarios, not market funding curves.",
     "No formal model promotion, historical PIT backfill or executable trading enabled."
-  ]
+  ],
+  "erratum": {
+    "recorded_date": "2026-12-09",
+    "superseded_scope": "constituent completeness and missing 6994 classification",
+    "finding": "Official source includes 6994 at rank 1,003. Old parser skipped comma-separated ranks 1,000–1,076.",
+    "correction_document": "docs/DIVIDEND_AUDIT_20261209.md",
+    "historical_values_retained": true
+  }
 }

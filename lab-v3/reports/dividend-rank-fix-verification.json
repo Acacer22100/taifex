@@ -1,0 +1,74 @@
+{
+  "status": "verified",
+  "date_taipei": "2026-12-09",
+  "scope": "first-row dividend audit and constituent parser correction",
+  "root_cause": "rank.isdigit() excluded comma-separated ranks 1,000 through 1,076; official source did include 6994 at rank 1,003",
+  "official_source": "https://www.taifex.com.tw/cht/2/weightedPropertion",
+  "source_commit": "8a5e648ef6f753ce6ae075d68fccdcfd842f89a3",
+  "canonical_data_commit": "f9bb0d5b0ccb7c5c88cf981167c02c18b4ecc5dd",
+  "cloud_run": {
+    "id": 48185559598,
+    "job_id": 147899535890,
+    "status": "success",
+    "tests": 103,
+    "failures": 0
+  },
+  "corrected": {
+    "constituents": 1076,
+    "priced_constituents": 1072,
+    "official_display_weight_sum": 1.000008,
+    "renormalized": false,
+    "front_contract": "202612",
+    "base_date": "2026-12-08",
+    "eligible_events": 4,
+    "priced_events": 4,
+    "announced_cash_points_estimate": 55.668421209410944,
+    "unannounced_dividend_points": null,
+    "total_expected_dividend_points": null,
+    "event6994_cash_points": 0.014255560562857145,
+    "unpriced_codes": [
+      "1423",
+      "1443",
+      "1583",
+      "2024"
+    ]
+  },
+  "integrity": {
+    "status": "ok",
+    "total_forecasts": 12,
+    "current_six_payloads_unchanged": true,
+    "published_head": "ef560bd5f1a30795eb27119966a2aa24ede2b196aaedd18166aa0a7c09be8f3a"
+  },
+  "public_http_data_verified": true,
+  "private_deployment": {
+    "id": "appgdep_6b1891dd93cc81918da7625598b7238a",
+    "project_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41",
+    "title": "Market Evolution Lab V3.0",
+    "version_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41~appgver_334bc5fd6f248191ae1fe0153214ca11",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://market-evolution-lab-chris-v3.jacky999254.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "release---6b16bf01d93c8191858c64527ff5bb46",
+    "failure_message": null,
+    "env_set_revision": 0,
+    "updated_at": "2026-12-08T23:25:31.343186+00:00"
+  },
+  "private_source_commit": "905a6c347e2854c0704b9c22f7d9e07a4c44f1e2",
+  "browser_verification_this_turn": false,
+  "browser_verification_limit": "prior verification window was closed; available native browser is minimized, so HTTP published payload and native Sites deployment were verified instead",
+  "remaining": [
+    "daily index-effective shares/divisor and corporate actions not integrated or audited",
+    "issuer-level unannounced dividend amount/date model absent",
+    "four month-end constituent prices missing; future relevant events remain blocked until price resolved",
+    "historical publication vintages incomplete"
+  ],
+  "free_source_checked": {
+    "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+    "field": "已發行普通股數或TDR原股發行股數",
+    "date": "2026-12-08",
+    "example6994": 74162071,
+    "caveat": "current basic snapshot is not an audited historical daily index-effective share count"
+  }
+}
