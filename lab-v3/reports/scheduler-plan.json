@@ -1,1 +1,1 @@
-{"expected_base_date":"2026-12-08","force":true,"forecast_postconditions_passed_before_run":false,"planned_at":"2026-12-08T18:33:35.695167+08:00","research":true,"run":true,"schedule_guaranteed":false,"slot":"2026-12-08:18:20","slots_taipei":["06:20","16:20","18:20"],"version":1}
+{"expected_base_date":"2026-12-08","force":true,"forecast_postconditions_passed_before_run":true,"planned_at":"2026-12-08T18:43:47.731607+08:00","research":false,"run":true,"schedule_guaranteed":false,"slot":"2026-12-08:18:20","slots_taipei":["06:20","16:20","18:20"],"version":1}
