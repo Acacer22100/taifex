@@ -1,12 +1,12 @@
 {
-  "verified_at": "2026-12-08T10:39:12.037419+00:00",
-  "source_commit": "df78fa7d20202a49549f2a2fb987c6087cd8fd56",
+  "verified_at": "2026-12-08T11:04:20.819Z",
+  "source_commit": "500b5654ea45d4a475f273c03c4e98d196b01ee1",
   "archive": "MarketEvolutionLab-V3.2.1-scheduler.zip",
-  "bytes": 40504488,
-  "sha256": "1caca6f1aaba771898ba8b0e58de43b80be789553161eb85d0a97e33371bea2a",
+  "bytes": 44089643,
+  "sha256": "5b70715c0bbd102c788a13aaa023371980389e46763775df78b76b67db574f9a",
   "zip_crc": "passed",
-  "chain_events": 13490,
-  "chain_head": "12b2bdfb88d39f059ccedfc738e0d87e155deb04db53b51eee9026b1ef164638",
+  "chain_events": 13654,
+  "chain_head": "d4e99d251af0eed05e63a520f0ad7845603f4a56b0c374a021f0be3637105ac9",
   "old_checkpoint_13378_unchanged": true,
   "original_six_forecast_ids_preserved": [
     "5e5fd55c4e365f1f6a22cf017b0ae6c200363b6a3ba7300cc208cedc2c2739cd",
@@ -61,12 +61,12 @@
     }
   ],
   "formal_forecast_total": 12,
-  "public_generated_at": "2026-12-08T18:36:40.179759+08:00",
+  "public_generated_at": "2026-12-08T19:01:47.871049+08:00",
   "scheduler_state": {
     "collections": [
       {
         "base_date": "2026-12-08",
-        "completed_at": "2026-12-08T18:37:13.229765+08:00",
+        "completed_at": "2026-12-08T19:02:17.757861+08:00",
         "forecast_ids": [
           "ca5fa73cd58af83f217b76a054de1ea4609461976390fc315bb615f41eb14559",
           "fec8b7f9ec95029853d87a47b3d1443414047bfb8dcf3d5289dfdd05760910e4",
@@ -75,12 +75,12 @@
           "51ec0d45ff070e639c74e1bc4de7263272aae39b2a62090b61392f823eec0a5d",
           "34fd461f06c0f5832dcb6298b933544236f5b79d497d787664aedea6fbc71846"
         ],
-        "ledger_head": "60150b50a62c6663ec8b44ad6e199acabad8aa339a9cbd2b31242255418a1a97",
-        "public_generated_at": "2026-12-08T18:36:40.179759+08:00",
+        "ledger_head": "dafd4b8b56cd79f0bb7886f0e5aac373f0b5857d5aa0356738f13edc0dee7eea",
+        "public_generated_at": "2026-12-08T19:01:47.871049+08:00",
         "slot": "2026-12-08:18:20"
       }
     ],
-    "last_success_at": "2026-12-08T18:37:13.229765+08:00",
+    "last_success_at": "2026-12-08T19:02:17.757861+08:00",
     "research_dates": [
       "2026-12-08"
     ],
@@ -126,5 +126,93 @@
     "completed_slot_skip": true,
     "missing_forecast_retry": true,
     "research_once_after_close": true
+  },
+  "recovery_entry_run": {
+    "id": 48042660179,
+    "conclusion": "success",
+    "url": "https://github.com/Acacer22100/taifex/actions/runs/48042660179",
+    "no_new_formal_forecasts": true,
+    "research_skipped": true
+  },
+  "second_pages_run": {
+    "id": 48043160670,
+    "conclusion": "success"
+  },
+  "idempotence_verified": true,
+  "canonical_state_guard": {
+    "run": false,
+    "research": false,
+    "verified_from": "fresh extracted canonical source and partitions"
+  },
+  "recovery_request_source_commit": "9e9a74c28d9afbc23b2ba13d64e0c196da435fac",
+  "repair_status": "today_backfilled; independent scheduled cloud recovery completed and published",
+  "natural_trigger_last_checked_at": "2026-12-08T10:54:04.593Z",
+  "github_platform_status": {
+    "actions": "operational",
+    "incidents": [],
+    "source": "https://www.githubstatus.com/api/v2/summary.json",
+    "cause_of_missing_tick": "not established"
+  },
+  "backfill_log_evidence": [
+    "2026-12-08T10:33:39.4589095Z {\"version\": 1, \"planned_at\": \"2026-12-08T18:33:35.695167+08:00\", \"slot\": \"2026-12-08:18:20\", \"expected_base_date\": \"2026-12-08\", \"run\": true, \"research\": true, \"forecast_postconditions_passed_before_run\": false, \"force\": true, \"schedule_guaranteed\": false, \"slots_taipei\": [\"06:20\", \"16:20\", \"18:20\"]}",
+    "2026-12-08T10:34:04.9308729Z 76 passed in 3.12s",
+    "2026-12-08T10:37:16.0934302Z {\"status\": \"verified\", \"slot\": \"2026-12-08:18:20\", \"forecast_ids\": [\"ca5fa73cd58af83f217b76a054de1ea4609461976390fc315bb615f41eb14559\", \"fec8b7f9ec95029853d87a47b3d1443414047bfb8dcf3d5289dfdd05760910e4\", \"1ede2868a2751aedbc62dd0ada673e1a7c25b033460319f610a28d42d6a06e9e\", \"89d0ccab51f634006eef7c01a668f782b9853cc297dbda7345525df0683a87fe\", \"51ec0d45ff070e639c74e1bc4de7263272aae39b2a62090b61392f823eec0a5d\", \"34fd461f06c0f5832dcb6298b933544236f5b79d497d787664aedea6fbc71846\"]}"
+  ],
+  "recovery_log_evidence": [
+    "2026-12-08T10:43:51.8727024Z {\"version\": 1, \"planned_at\": \"2026-12-08T18:43:47.731607+08:00\", \"slot\": \"2026-12-08:18:20\", \"expected_base_date\": \"2026-12-08\", \"run\": true, \"research\": false, \"forecast_postconditions_passed_before_run\": true, \"force\": true, \"schedule_guaranteed\": false, \"slots_taipei\": [\"06:20\", \"16:20\", \"18:20\"]}",
+    "2026-12-08T10:44:14.1101121Z 76 passed in 2.54s",
+    "2026-12-08T10:46:24.8241626Z {\"forecasts\": 12, \"issued\": {\"new_forecasts\": [], \"blocked\": []}, \"coverage\": [{\"symbol\": \"TAIEX\", \"first\": \"2006-01-02\", \"last\": \"2026-12-08\", \"rows\": 5144, \"target_years\": 20, \"observed_years\": 20.93, \"duplicate_dates\": 0, \"null_close\": 0, \"largest_moves_review\": [{\"date\": \"2025-04-07\", \"close\": 19232.35}, {\"date\": \"2025-04-10\", \"close\": 19000.03}, {\"date\": \"2024-08-05\", \"close\": 19830.88}, {\"date\": \"2026-11-24\", \"close\": 40122.35}, {\"date\": \"2026-07-31\", \"close\": 43119.75}], \"historical_publication_time_audit\": false, \"status\": \"exploratory_history; forward snapshots timestamped\"}, {\"symbol\": \"TAIEX_TR\", \"first\": \"2006-01-02\", \"last\": \"2026-12-08\", \"rows\": 5144, \"target_years\": 20, \"observed_years\": 20.93, \"duplicate_dates\": 0, \"null_close\": 0, \"largest_moves_review\": [{\"date\": \"2025-04-07\", \"close\": 42627.45}, {\"date\": \"2025-04-10\", \"close\": 42114.04}, {\"date\": \"2024-08-05\", \"close\": 43565.81}, {\"date\": \"2026-11-24\", \"close\": 92785.74}, {\"date\": \"2026-07-31\", \"close\": 99405.7}], \"historical_publication_time_audit\": false, \"status\": \"exploratory_history; forward snapshots timestamped\"}], \"experiments\": 12, \"integrity\": {\"events\": 13568, \"head\": \"557c7ad9394f3c528d07ce573815e634c63210d888f419f10280ab2778b14e90\", \"integrity\": \"ok\", \"tamper_resistance\": \"local hash chain; privileged operators can rewrite; external checkpoint recommended\"}}",
+    "2026-12-08T10:46:36.2347763Z {\"status\": \"verified\", \"slot\": \"2026-12-08:18:20\", \"forecast_ids\": [\"ca5fa73cd58af83f217b76a054de1ea4609461976390fc315bb615f41eb14559\", \"fec8b7f9ec95029853d87a47b3d1443414047bfb8dcf3d5289dfdd05760910e4\", \"1ede2868a2751aedbc62dd0ada673e1a7c25b033460319f610a28d42d6a06e9e\", \"89d0ccab51f634006eef7c01a668f782b9853cc297dbda7345525df0683a87fe\", \"51ec0d45ff070e639c74e1bc4de7263272aae39b2a62090b61392f823eec0a5d\", \"34fd461f06c0f5832dcb6298b933544236f5b79d497d787664aedea6fbc71846\"]}"
+  ],
+  "independent_cloud_schedule": {
+    "automation_id": "Automation_82ac4817174881918482104d60f95fe2",
+    "site_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41",
+    "enabled": true,
+    "timezone": "Asia/Taipei",
+    "times": [
+      "06:58",
+      "16:58",
+      "18:58",
+      "20:58"
+    ],
+    "first_scheduled_for": "2026-12-08T10:58:00Z",
+    "run_id": "a719a085-2fc8-8330-b564-86a9d9d28833",
+    "status": "scheduled write and triggered workflow verified",
+    "request_commit": {
+      "sha": "0e6103c0867ea9541adc0a4acf1752002104878f",
+      "message": "lab-v3: request one-time cloud scheduler verification",
+      "files": [
+        {
+          "filename": "lab-v3/config/recovery-request.json",
+          "status": "modified"
+        }
+      ],
+      "url": "https://github.com/Acacer22100/taifex/commit/0e6103c0867ea9541adc0a4acf1752002104878f"
+    },
+    "github_run": 48045220223,
+    "write_scope_verified": [
+      "lab-v3/config/recovery-request.json"
+    ],
+    "github_run_conclusion": "success",
+    "github_job": 147404560628,
+    "github_run_url": "https://github.com/Acacer22100/taifex/actions/runs/48045220223",
+    "cloud_workflow_logs": [
+      "2026-12-08T10:59:33.8239216Z {\"version\": 1, \"planned_at\": \"2026-12-08T18:59:31.058395+08:00\", \"slot\": \"2026-12-08:18:20\", \"expected_base_date\": \"2026-12-08\", \"run\": true, \"research\": false, \"forecast_postconditions_passed_before_run\": true, \"force\": true, \"schedule_guaranteed\": false, \"slots_taipei\": [\"06:20\", \"16:20\", \"18:20\"]}",
+      "2026-12-08T10:59:59.6699516Z 76 passed in 2.87s",
+      "2026-12-08T11:02:19.9411337Z {\"status\": \"verified\", \"slot\": \"2026-12-08:18:20\", \"forecast_ids\": [\"ca5fa73cd58af83f217b76a054de1ea4609461976390fc315bb615f41eb14559\", \"fec8b7f9ec95029853d87a47b3d1443414047bfb8dcf3d5289dfdd05760910e4\", \"1ede2868a2751aedbc62dd0ada673e1a7c25b033460319f610a28d42d6a06e9e\", \"89d0ccab51f634006eef7c01a668f782b9853cc297dbda7345525df0683a87fe\", \"51ec0d45ff070e639c74e1bc4de7263272aae39b2a62090b61392f823eec0a5d\", \"34fd461f06c0f5832dcb6298b933544236f5b79d497d787664aedea6fbc71846\"]}"
+    ],
+    "next_run": "2026-12-08T20:58:00+08:00",
+    "initial_probe_removed_after_verification": true
+  },
+  "independent_scheduled_update_verified": true,
+  "public_website": {
+    "http_status": 200,
+    "generated_at": "2026-12-08T19:01:47.871049+08:00",
+    "last_success_at": "2026-12-08T19:02:17.757861+08:00",
+    "pages_run": 48045746932,
+    "pages_conclusion": "success",
+    "formal_forecasts": 12,
+    "today_forecasts": 6,
+    "original_issue_time_preserved": "2026-12-08T18:35:55.570176+08:00"
   }
 }

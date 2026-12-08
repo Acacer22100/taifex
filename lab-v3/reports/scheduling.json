@@ -1,6 +1,6 @@
 {
   "cloud_workflow": "Market Evolution Lab V3",
-  "cloud_status": "catch_up_repair_backfilled_today_awaiting_new_natural_tick",
+  "cloud_status": "independent_scheduled_recovery_triggered_and_published_successfully",
   "cloud_schedule_taipei": [
     "06:20 weekdays",
     "16:20 weekdays",
@@ -28,5 +28,26 @@
   ],
   "repair_source_commit": "5a3409d4c28873768a0e138313fae37931bab8a5",
   "repair_backfill_run": 48040925764,
-  "new_scheduler_natural_trigger_verified": false
+  "new_scheduler_natural_trigger_verified": false,
+  "verified_recovery_run": 48042660179,
+  "idempotence_verified": true,
+  "last_canonical_state_success_at": "2026-12-08T19:02:17.757861+08:00",
+  "supplemental_runner_availability": "Codex desktop scheduler must be available; GitHub cloud checks do not depend on the browser",
+  "independent_cloud_backup": {
+    "id": "Automation_82ac4817174881918482104d60f95fe2",
+    "site": "appgprj_6b16be3291ec8191b7ca04aaef9cac41",
+    "enabled": true,
+    "timezone": "Asia/Taipei",
+    "times": [
+      "06:58",
+      "16:58",
+      "18:58",
+      "20:58"
+    ],
+    "first_actual_request_commit": "0e6103c0867ea9541adc0a4acf1752002104878f",
+    "verified_workflow_run": 48045220223,
+    "verified_workflow_conclusion": "success",
+    "next_run": "2026-12-08T20:58:00+08:00"
+  },
+  "independent_scheduled_update_verified": true
 }

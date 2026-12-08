@@ -13,9 +13,9 @@
   "first_workflow_trigger": "push",
   "first_future_cron_run": "success",
   "private_preview_url": "https://market-evolution-lab-chris-v3.jacky999254.chatgpt.site",
-  "verified_at": "2026-12-08T07:52:42.278Z",
+  "verified_at": "2026-12-08T11:04:20.819Z",
   "upgrade": "extended research, exact settlements, primary Taiwan macro and snapshot-consistent recovery",
-  "automated_tests": 69,
+  "automated_tests": 76,
   "ui_verification": "real-data script rendering and HTTP; native browser minimized",
   "first_scheduled_run_id": 48013449620,
   "private_site": {
@@ -25,5 +25,9 @@
     "status": "succeeded",
     "url": "https://market-evolution-lab-chris-v3.jacky999254.chatgpt.site",
     "audience": "owner-only; preserved"
-  }
+  },
+  "latest_scheduler_fix_commit": "5a3409d4c28873768a0e138313fae37931bab8a5",
+  "independent_scheduled_update_verified": true,
+  "independent_scheduled_run_id": 48045220223,
+  "latest_verified_pages_run": 48045746932
 }
