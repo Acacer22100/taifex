@@ -1,0 +1,122 @@
+{
+  "status": "verified",
+  "verified_at_utc": "2026-12-08 13:35:04 UTC",
+  "scope": "monthly-anchor announced cash-dividend estimates and same-date futures carry scenarios",
+  "source_commit": "2ccd87049b529fa2df9649d9cd9aff41208eb385",
+  "ui_commit": "37055c08e73e992520378841ee034888fd40acac",
+  "canonical_data_commit": "b64be07ef08cbde92337c3bd207ae2dbf4ad477d",
+  "cloud_run": {
+    "id": 48069925727,
+    "job_id": 147489726849,
+    "status": "success",
+    "tests": 101,
+    "failures": 0,
+    "url": "https://github.com/Acacer22100/taifex/actions/runs/48069925727"
+  },
+  "pages_run": {
+    "id": 48070763431,
+    "status": "success"
+  },
+  "private_deployment": {
+    "id": "appgdep_6b18069bbd2c819196f0f25431b1b9af",
+    "project_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41",
+    "title": "Market Evolution Lab V3.0",
+    "version_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41~appgver_0d3546b644d48191ad2e30840f45ac0e",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://market-evolution-lab-chris-v3.jacky999254.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "release---6b16bf01d93c8191858c64527ff5bb46",
+    "failure_message": null,
+    "env_set_revision": 0,
+    "updated_at": "2026-12-08T13:31:21.877255+00:00"
+  },
+  "official_data": {
+    "anchor_date": "2026-11-30",
+    "base_date": "2026-12-08",
+    "members": 999,
+    "priced_members": 995,
+    "published_weight_sum": 0.999491,
+    "renormalized": false,
+    "tx_contract": "202612",
+    "tx_expiry": "2026-12-16",
+    "tx_daily_settlement": 39043,
+    "spot_close": 38976.81,
+    "basis_points": 66.19,
+    "priced_announced_cash_points": 55.65416564884809,
+    "priced_events": 3,
+    "eligible_cash_events": 4,
+    "announced_total_points": null,
+    "unannounced_dividend_points": null,
+    "unmatched_event": {
+      "code": "6994",
+      "reason": "not_in_month_end_constituents"
+    },
+    "rate_2pct": {
+      "carry_points": 17.08947029517795,
+      "dividend_future_value_points": 55.672465505317064,
+      "residual_points": 104.77299521014356
+    },
+    "taiwan_vix": 43.41
+  },
+  "integrity": {
+    "status": "ok",
+    "published_event_count": 13912,
+    "head": "a178d753877736be24d48df1888ab771cdde342771171ee63a5462664e18eca4",
+    "total_forecasts": 12,
+    "current_six_payloads_equal_previous_published_snapshot": true
+  },
+  "browser": {
+    "method": "native Brave through cua_repl; accessibility and screenshot observations",
+    "public_events": {
+      "url": "https://acacer22100.github.io/taifex/lab-v3/#events",
+      "observed": [
+        "55.65 點",
+        "已配價 3/4 件",
+        "995 / 999",
+        "台積電 55.5711",
+        "富威電力不在月末成分表"
+      ]
+    },
+    "public_futures": {
+      "url": "https://acacer22100.github.io/taifex/lab-v3/#futures",
+      "observed": [
+        "66.19",
+        "55.65",
+        "17.09",
+        "104.77",
+        "部分估算 3/4 件"
+      ],
+      "expanded_other_rates": true,
+      "residual_zero_rate": 121.84,
+      "residual_four_pct": 87.69
+    },
+    "private_events_and_futures": {
+      "url": "https://market-evolution-lab-chris-v3.jacky999254.chatgpt.site",
+      "observed_same_values": true,
+      "owner_private_preserved": true
+    },
+    "old_open_private_tab_automatically_loaded_new_canonical_data_before_reload": true
+  },
+  "automation": {
+    "integration": "collect() obtains official anchor each full scheduled collection; run.build recomputes dated estimates and report; site refreshes public data every five minutes",
+    "github_cron": "7,22,37,52 * * * *",
+    "nominal_collection_slots_taipei": [
+      "06:20",
+      "16:20",
+      "18:20"
+    ],
+    "existing_cloud_recovery_enabled": true,
+    "manual_import_required": false,
+    "new_component_natural_future_tick_observed": false,
+    "last_success_at": "2026-12-08T21:28:02.383536+08:00",
+    "provider_schedule_guaranteed": false
+  },
+  "limitations": [
+    "Monthly frozen coefficients are estimates, not current audited index shares/divisor.",
+    "Missing announced event and all unannounced dividends remain unknown; partial cash subset is displayed explicitly.",
+    "Rates are assumed scenarios, not market funding curves.",
+    "No formal model promotion, historical PIT backfill or executable trading enabled."
+  ]
+}
