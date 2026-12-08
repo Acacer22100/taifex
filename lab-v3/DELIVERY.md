@@ -1,12 +1,12 @@
 # Market Evolution Lab V3.0 實際交付紀錄
 
-更新時間：2026-12-08T15:48:47.828981+08:00
+更新時間：2026-12-08T18:37:12.998485+08:00
 
 系統已開始保存真正前瞻預測；現階段 R1。未完成項目公開列出，並未宣稱完整 67 節規格全部驗收。
 
 網站：https://acacer22100.github.io/taifex/lab-v3/。儲存庫：https://github.com/Acacer22100/taifex/tree/main/lab-v3 。
 
-第一期 180 天實驗起始：2026-12-07T21:43:39.178660+08:00；正式預測 6 筆，已到期驗證 2 筆。
+第一期 180 天實驗起始：2026-12-07T21:43:39.178660+08:00；正式預測 12 筆，已到期驗證 2 筆。
 
 ## 歷史資料與研究結果
 
@@ -34,7 +34,7 @@ TXO 行情 6112 筆；有效盤後價差 287 筆；可估算 IV 229 筆。均非
 
 ## 驗收與限制
 
-測試：{'tests': 69, 'failures': 0, 'timestamp': '2026-12-08T15:48:38.955011+08:00'}。
+測試：{'tests': 76, 'failures': 0, 'timestamp': '2026-12-08T18:37:04.630582+08:00'}。
 
 | 驗收條件 | 狀態 | 證據或限制 |
 |---|---|---|
@@ -61,7 +61,7 @@ TXO 行情 6112 筆；有效盤後價差 287 筆；可估算 IV 229 筆。均非
 | 策略模擬測試通過 | partial | timestamp/depth/cost/official-settlement paper engine and calendar quote MTM tested; no licensed prospective execution feed or validated P distribution |
 | 風險管理及壓力測試通過 | pass | risk_gate tests and stress-results.json; hypothetical paper limits |
 | 不交易機制測試通過 | pass | data/edge/quotes/risk failures produce NO_TRADE |
-| 第一筆正式預測成功產生 | pass | 5e5fd55c4e365f1f6a22cf017b0ae6c200363b6a3ba7300cc208cedc2c2739cd |
+| 第一筆正式預測成功產生 | pass | ca5fa73cd58af83f217b76a054de1ea4609461976390fc315bb615f41eb14559 |
 | 到期驗證功能通過測試 | pass | isolated event tests; actual matured formal evaluations: 2 |
 | 自主進化引擎完成至少一次完整實驗循環 | pass | finite hypothesis->train->walk-forward->independent reject->retained baseline; all experiments kept |
 | 新因子組合及候選模型可自動產生 | pass | enumerated feature ablation / Ridge alpha / RF search; no arbitrary generated code |
@@ -104,6 +104,3 @@ TXO 行情 6112 筆；有效盤後價差 287 筆；可估算 IV 229 筆。均非
 沒有連接真實交易帳戶，沒有實際資金授權。若 GitHub 寫入、workflow 或 Pages 權限不足，只需處理對應權限；180 天前瞻驗證、歷史 PIT 稽核與尚缺資料無法提前宣告完成。
 
 來源與授權依據詳見 docs/README.md。資料由 TWSE／TAIFEX 產製，本系統計算不代表原機關認可。
-
-
-持續升級驗收：69 項測試、兩次完整研究、首個自然排程及私人網站部署均成功。完整逐項證據與剩餘條件：reports/continuous-upgrade-verification.json。
