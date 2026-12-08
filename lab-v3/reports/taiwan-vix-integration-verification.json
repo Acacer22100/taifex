@@ -1,0 +1,75 @@
+{
+  "verified_at": "2026-12-08T12:11:10.970Z",
+  "source_commit": "6de4245740522b75bdde36d4fc49ef74d6496d6a",
+  "cloud_run": {
+    "id": 48056251218,
+    "conclusion": "success",
+    "tests": 85,
+    "url": "https://github.com/Acacer22100/taifex/actions/runs/48056251218"
+  },
+  "private_deployment": {
+    "id": "appgdep_6b17f33c1cbc8191a2f6de777373bc15",
+    "project_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41",
+    "title": "Market Evolution Lab V3.0",
+    "version_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41~appgver_e484506f8b408191b132e6eb0eee3760",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://market-evolution-lab-chris-v3.jacky999254.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "release---6b16bf01d93c8191858c64527ff5bb46",
+    "failure_message": null,
+    "env_set_revision": 0,
+    "updated_at": "2026-12-08T12:08:43.838466+00:00"
+  },
+  "private_audience": {
+    "owners": 1,
+    "external_visitors": 0
+  },
+  "cloud_schedule_preserved": true,
+  "vix_source_access": {
+    "status": "authorization_required",
+    "rows": 0,
+    "network_requests": 0,
+    "reasons": [
+      "enabled_not_confirmed",
+      "collection_authorized_not_confirmed",
+      "public_redistribution_authorized_not_confirmed",
+      "authorization_evidence_missing",
+      "authorization_review_time_missing_or_invalid"
+    ],
+    "official_url": "https://www.taifex.com.tw/cht/7/vixDaily3MNew"
+  },
+  "ui": {
+    "verified_at": "2026-12-08T12:04:47.338Z",
+    "checks": {
+      "actual_data_overview_renders": true,
+      "old_placeholder_removed": true,
+      "official_source_link": true,
+      "isolated_local_import": true,
+      "close_and_average_separate": true,
+      "no_network_on_import": true,
+      "published_data_unchanged": true,
+      "clear_import_works": true,
+      "bad_values_dates_times_series_rejected": true
+    },
+    "real_vix_values_published": false
+  },
+  "official_schema_check": {
+    "rows_parsed": 6,
+    "raw_file_saved": false,
+    "real_values_republished": false
+  },
+  "free_workflow": [
+    "official query/download link",
+    "browser memory-only import",
+    "clear on refresh; no localStorage or network upload",
+    "not a cloud model input"
+  ],
+  "server_feed_enabled": false,
+  "pending": "verified permission for public repository and website redistribution",
+  "finmind_vix_tier": "Backer/Sponsor; not Free per current documentation",
+  "external_paid_budget_ntd": 0,
+  "formal_forecast_ids_preserved": true,
+  "visual_qa": "script rendering and HTTP checked; native visual inspection not completed"
+}
