@@ -51,7 +51,7 @@ jobs:
       - name: Collect official data and publish forward forecasts
         if: steps.due.outputs.run == 'true'
         id: collect
-        run: python -m mel.run --collect
+        run: python -m mel.run ${{ steps.due.outputs.vix_only == 'true' && '--vix-only' || '--collect' }}
       - name: Bounded rotating candidate research
         if: steps.due.outputs.research == 'true'
         id: research

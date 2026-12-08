@@ -178,13 +178,21 @@ def compute(ledger,datasets,frames,cal,options=None,cutoff=None):
     if options:
         ivs=[r['iv'] for r in options.get('chain',[]) if r.get('iv') is not None and r.get('session')=='一般']
         add('txo_iv_median_scenario','衍生性商品',med(ivs),'options',formula='unweighted valid Black76 IV median under r=0 scenario',notes='不同到期的市場狀態代理；不是單一期限 RV 或 TAIWAN VIX')
+    vix=None
+    if source('taiwan_vix'):
+        from .taiwan_vix import public_state
+        vix=public_state(source('taiwan_vix'),at=cutoff,cal=cal)
+        if vix['collection_enabled']:
+            add('taiwan_vix_close','市場情緒',vix['value'] if vix['eligible_for_model'] else None,
+                'taiwan_vix',vix['observation_date'],formula='official TAIWAN VIX 13:45 close; index points, annualized volatility = value/100',
+                unit='index_points',max_age_days=4,notes='收盤前一分鐘平均另存；首次取得前不可回填成歷史已知因子')
     domains=[]
     gaps={
       '新聞事件':['一般新聞授權與歷史新聞版本','事件／情緒預測價值尚未驗證'],
       '國際市場':['海外現貨與更多商品歷史','跨時區前瞻增量驗證'],
       '法人籌碼':['完整歷史 PIT 部位','籌碼因子前瞻效果'],
       '技術分析':['所有來源日期與品質稽核','新指標的增量與前瞻驗證'],
-      '市場情緒':['TAIWAN VIX 授權及接入','融資修訂與歷史發布版本','情緒因子前瞻驗證'],
+      '市場情緒':['TAIWAN VIX 前瞻增量驗證' if vix and vix['value'] is not None else 'TAIWAN VIX 官方資料接入','融資修訂與歷史發布版本','情緒因子前瞻驗證'],
       '資金流向':['真實 ETF 申贖及資金淨流量','類股資金流向','代理因子的前瞻驗證'],
       '總體經濟':['更多景氣與政策因子','歷史發布時間／修訂版本稽核','宏觀因子前瞻驗證'],
       '企業基本面':['歷史 PIT 財報與權重','完整產業財報比較','基本面增量驗證'],

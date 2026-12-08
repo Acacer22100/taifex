@@ -325,7 +325,17 @@ def build(run_research=False):
     return data
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--collect',action='store_true');parser.add_argument('--research',action='store_true');a=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--collect',action='store_true');parser.add_argument('--research',action='store_true');parser.add_argument('--vix-only',action='store_true');a=parser.parse_args()
+    if a.vix_only:
+        if a.collect or a.research:parser.error('--vix-only is a separate bounded refresh')
+        from .taiwan_vix import collect as collect_vix
+        from .core import Fetcher
+        from .operations import resource_check
+        vix_ledger=Ledger()
+        if resource_check(vix_ledger,policy())['status']!='ok':raise RuntimeError('resource stop before VIX acquisition')
+        collect_vix(vix_ledger,Fetcher(vix_ledger,4))
+        vix_ledger.db.close()
+        build(False);return
     if a.collect:
         from .operations import resource_check
         resources=resource_check(Ledger(),policy())

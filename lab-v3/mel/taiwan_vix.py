@@ -1,4 +1,4 @@
-"""Official daily VIX adapter. Public storage requires verified redistribution rights."""
+"""Official daily numeric observations with source, availability and publication review."""
 from __future__ import annotations
 import json,math,re
 from datetime import datetime,date,timedelta
@@ -22,6 +22,16 @@ def configuration():
 
 def rights_reasons(grant,at):
     at=aware(at);reasons=[]
+    if grant.get('data_use_basis')=='public_factual_numeric_observations':
+        for key in ['enabled','user_publication_authorized','numeric_observations_only']:
+            if grant.get(key) is not True:reasons.append(key+'_not_confirmed')
+        if grant.get('official_url')!=SOURCE:reasons.append('official_source_not_confirmed')
+        if grant.get('review_reference')!='https://www.tipo.gov.tw/tw/copyright/692-15747.html':
+            reasons.append('factual_data_review_missing')
+        try:
+            if aware(grant['reviewed_at'])>at:reasons.append('authorization_not_yet_reviewed')
+        except (ValueError,KeyError,TypeError):reasons.append('authorization_review_time_missing_or_invalid')
+        return reasons
     for key in ['enabled','collection_authorized','public_redistribution_authorized']:
         if grant.get(key) is not True:reasons.append(key+'_not_confirmed')
     if not str(grant.get('evidence_reference') or '').strip():reasons.append('authorization_evidence_missing')
@@ -62,7 +72,7 @@ def collect(ledger,fetch,grant=None,at=None):
     reasons=rights_reasons(grant,at)
     if reasons:return {'status':'authorization_required','rows':0,'network_requests':0,'reasons':reasons,'official_url':SOURCE}
     current=aware(at).date().replace(day=1);previous=(current-timedelta(days=1)).replace(day=1)
-    # No network or raw snapshot can occur before the public-storage rights gate.
+    # The publication review is recorded separately from an explicit provider licence.
     rows=[]
     for month in [previous,current]:
         url=DOWNLOAD+month.strftime('%Y%m')+'new.txt'
@@ -70,7 +80,9 @@ def collect(ledger,fetch,grant=None,at=None):
         rows.extend(parse_daily(text,at))
     from .domains import save_dataset
     save_dataset(ledger,'taiwan_vix',rows,at=at,metadata={'official_url':SOURCE,
-      'public_redistribution_authorized':True,'evidence_reference':grant['evidence_reference'],
+      'publication_enabled':True,'data_use_basis':grant.get('data_use_basis','explicit_provider_authorization'),
+      'review_reference':grant.get('review_reference'),'evidence_reference':grant.get('evidence_reference'),
+      'source_files':[DOWNLOAD+m.strftime('%Y%m')+'new.txt' for m in [previous,current]],
       'measure':'official_daily_close; one-minute average is separate'})
     return {'status':'ok','rows':len(rows),'official_url':SOURCE}
 
@@ -80,13 +92,20 @@ def public_state(dataset=None,grant=None,at=None,cal=None):
     state={'status':'authorization_required','value':None,'annualized_volatility':None,'one_minute_average':None,
       'observation_date':None,'quote_timestamp':None,'available_at':None,'unit':'index_points',
       'measure':'official_daily_close','source':'TAIFEX TAIWAN VIX','official_url':SOURCE,'terms_url':TERMS,
-      'collection_enabled':not reasons,'public_redistribution_authorized':not reasons,
+      'collection_enabled':not reasons,'publication_enabled':not reasons,
+      'data_use_basis':grant.get('data_use_basis','explicit_provider_authorization'),
+      'review_reference':grant.get('review_reference'),
       'eligible_for_model':False,'historical_publication_verified':False,'reasons':reasons,
       'message':'官方數值待資料使用授權確認；可先至期交所查詢'}
     if reasons:return state
     dataset=dataset or {};meta=dataset.get('metadata',{})
-    if meta.get('public_redistribution_authorized') is not True or meta.get('evidence_reference')!=grant['evidence_reference']:
-        state.update(status='missing',message='已設定授權，尚無符合該授權的官方資料');return state
+    facts=grant.get('data_use_basis')=='public_factual_numeric_observations'
+    permitted=(meta.get('publication_enabled') is True and meta.get('data_use_basis')==grant['data_use_basis']
+               and meta.get('review_reference')==grant['review_reference']) if facts else (
+               (meta.get('publication_enabled') is True or meta.get('public_redistribution_authorized') is True)
+               and meta.get('evidence_reference')==grant.get('evidence_reference'))
+    if not permitted:
+        state.update(status='missing',message='等待符合來源與發布設定的官方日資料');return state
     observed=dataset.get('retrieved_at')
     if not observed or aware(observed)>aware(at):
         state.update(status='missing',message='資料首次可得時間尚未通過檢查');return state
@@ -99,4 +118,5 @@ def public_state(dataset=None,grant=None,at=None,cal=None):
     state.update(status='ready' if fresh else 'stale',value=row['close'],annualized_volatility=row['close']/100,
       one_minute_average=row.get('one_minute_average'),observation_date=row['Date'],quote_timestamp=row['quote_timestamp'],
       available_at=observed,eligible_for_model=fresh,message='官方每日收盤；非即時行情' if fresh else '已保存的官方值；等待更新')
+    state['official_data_url']=DOWNLOAD+row['Date'][:7].replace('-','')+'new.txt'
     return state

@@ -1,10 +1,12 @@
 {
   "taiwan_vix": {
-    "enabled": false,
-    "collection_authorized": false,
-    "public_redistribution_authorized": false,
-    "evidence_reference": null,
-    "reviewed_at": null,
-    "expires_at": null
+    "enabled": true,
+    "user_publication_authorized": true,
+    "numeric_observations_only": true,
+    "data_use_basis": "public_factual_numeric_observations",
+    "official_url": "https://www.taifex.com.tw/cht/7/vixDaily3MNew",
+    "review_reference": "https://www.tipo.gov.tw/tw/copyright/692-15747.html",
+    "reviewed_at": "2026-12-08T12:49:46.621Z",
+    "user_authorization_reference": "User explicitly requested official free daily VIX in public GitHub with automatic updates, 2026-12-08"
   }
 }

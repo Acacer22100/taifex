@@ -43,7 +43,14 @@ def validate_public(data,base,cal):
     return found
 
 
-def plan(at,state,data,cal,force=False):
+def vix_healthy(data,base):
+    import math
+    v=(data or {}).get('taiwan_vix') or {}
+    return (v.get('status')=='ready' and v.get('observation_date')==base
+            and isinstance(v.get('value'),(int,float)) and math.isfinite(v['value']) and v['value']>0)
+
+
+def plan(at,state,data,cal,force=False,vix_required=False):
     at=aware(at);slot=latest_slot(at);key=slot.strftime('%Y-%m-%d:%H:%M')
     base=cal.expected_close_date(at)
     try:validate_public(data,base,cal);healthy=True
@@ -51,14 +58,19 @@ def plan(at,state,data,cal,force=False):
     completed=any(r.get('slot')==key for r in state.get('collections',[]))
     # A missed close research cycle is also caught up by an evening retry.
     research=cal.is_open(at.date()) and at.hour>=16 and base not in state.get('research_dates',[])
+    vix_ok=not vix_required or vix_healthy(data,base)
     return {'version':1,'planned_at':at.isoformat(),'slot':key,'expected_base_date':base,
-            'run':bool(force or not completed or not healthy or research),'research':research,
+            'run':bool(force or not completed or not healthy or research or not vix_ok),'research':research,
+            'vix_required':vix_required,'vix_postconditions_passed_before_run':vix_ok,
+            'vix_only':bool(not force and completed and healthy and not research and not vix_ok),
             'forecast_postconditions_passed_before_run':healthy,'force':force,
             'schedule_guaranteed':False,'slots_taipei':['06:20','16:20','18:20']}
 
 
 def finish(state,p,data,cal,at,research_success=False):
     at=aware(at);ids=validate_public(data,p['expected_base_date'],cal)
+    if p.get('vix_required') and not vix_healthy(data,p['expected_base_date']):
+        raise ValueError('official VIX missing or stale; retry on next scheduled check')
     generated=aware(datetime.fromisoformat(data['generated_at']))
     if generated<aware(datetime.fromisoformat(p['planned_at'])):
         raise ValueError('public output generated before this attempt')
@@ -85,11 +97,13 @@ def main():
     state=read(ROOT/'reports/scheduler-state.json',{});data=read(ROOT/'data/public.json',None)
     ledger=Ledger();cal=Calendar(ledger.records('calendar'))
     if args.command=='plan':
-        p=plan(at,state,data,cal,force=args.event in ['push','workflow_dispatch'])
+        from .taiwan_vix import configuration,rights_reasons
+        grant=configuration();vix_required=grant.get('enabled') is True and not rights_reasons(grant,at.isoformat())
+        p=plan(at,state,data,cal,force=args.event in ['push','workflow_dispatch'],vix_required=vix_required)
         write_json(ROOT/'reports/scheduler-plan.json',p)
         if output:=os.environ.get('GITHUB_OUTPUT'):
             with open(output,'a',encoding='utf8') as handle:
-                handle.write(f"run={str(p['run']).lower()}\nresearch={str(p['research']).lower()}\n")
+                handle.write(f"run={str(p['run']).lower()}\nresearch={str(p['research']).lower()}\nvix_only={str(p['vix_only']).lower()}\n")
         print(json.dumps(p));return
     p=read(ROOT/'reports/scheduler-plan.json',{})
     verified=ledger.verify()

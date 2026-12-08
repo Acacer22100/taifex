@@ -11,6 +11,28 @@ def grant():
     return {'enabled':True,'collection_authorized':True,'public_redistribution_authorized':True,
             'evidence_reference':'isolated test grant, not real permission','reviewed_at':'2026-12-08T16:00:00+08:00','expires_at':None}
 
+def facts():
+    return {'enabled':True,'user_publication_authorized':True,'numeric_observations_only':True,
+      'official_url':'https://www.taifex.com.tw/cht/7/vixDaily3MNew',
+      'data_use_basis':'public_factual_numeric_observations',
+      'review_reference':'https://www.tipo.gov.tw/tw/copyright/692-15747.html','reviewed_at':'2026-12-08T16:00:00+08:00'}
+
+
+def test_public_numeric_review_is_not_misrepresented_as_provider_licence():
+    g=facts();assert not rights_reasons(g,AT)
+    ds={'rows':parse_daily(TEXT,AT),'retrieved_at':AT,'metadata':{
+      'publication_enabled':True,'data_use_basis':g['data_use_basis'],'review_reference':g['review_reference']}}
+    state=public_state(ds,g,AT)
+    assert state['value']==20.1 and state['publication_enabled']
+    assert 'public_redistribution_authorized' not in state
+    g['user_publication_authorized']=False
+    assert rights_reasons(g,AT)
+
+
+def test_factual_review_does_not_accept_an_unverified_source():
+    g=facts();g['official_url']='https://example.invalid/unverified'
+    assert 'official_source_not_confirmed' in rights_reasons(g,AT)
+
 
 def test_actual_daily_schema_separates_close_and_average():
     r=parse_daily(TEXT,AT)[0]

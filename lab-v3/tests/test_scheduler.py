@@ -76,3 +76,15 @@ def test_stale_output_does_not_complete_and_integrity_failure_rejected():
     p['planned_at']='2026-12-08T18:35:00+08:00'
     with pytest.raises(ValueError,match='before'):
         finish({},p,public(),cal(),at)
+
+
+def test_stale_vix_retries_even_when_formal_forecasts_complete():
+    at=datetime.fromisoformat('2026-12-08T19:00:00+08:00')
+    state={'collections':[{'slot':'2026-12-08:18:20'}],'research_dates':['2026-12-08']}
+    data=public();data['generated_at']=at.isoformat()
+    p=plan(at,state,data,cal(),vix_required=True)
+    assert p['run'] and p['vix_only'] and not p['research']
+    with pytest.raises(ValueError,match='VIX'):
+        finish(state,p,data,cal(),at)
+    data['taiwan_vix']={'status':'ready','value':20.1,'observation_date':'2026-12-08'}
+    assert not plan(at,state,data,cal(),vix_required=True)['run']
