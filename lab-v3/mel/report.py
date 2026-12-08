@@ -21,7 +21,7 @@ def generate():
       'T+1、T+5、T+20預測可運作':('pass','forecast events and public JSON'),
       '股價指數及報酬指數研究可運作':('pass','two index histories and independent predictions'),
       '三條指數預測路線可運作':('partial','A/B formal; C seasonal adjustment uncertainty shadow implemented; issuer weights/PIT audit and forward qualification pending'),
-      '除權息資料處理正確':('partial','cash/other actions and ETF separation; missing PIT weights and unannounced-dividend model'),
+      '除權息資料處理正確':('partial','monthly same-date weight/price/index cash-point estimates and explicit-rate carry scenarios; daily shares/divisor, unannounced dividends and full PIT audit pending'),
       '點位及報酬預測可運作':('pass','empirical mean/median/return/point forecasts'),
       '波動率預測可運作':('pass','EWMA and historical-volatility low-frequency proxy comparison'),
       '價格分位數及預測區間可運作':('pass','9 quantiles and 50/80/90/98 intervals; consistent empirical samples'),
@@ -67,7 +67,7 @@ def generate():
     write_json(ROOT/'reports/domain-coverage.json',d['domains'])
     if 'factor_research' in d:write_json(ROOT/'reports/ten-domain-factors.json',d['factor_research'])
     if 'domain_models' in d:write_json(ROOT/'reports/domain-model-readiness.json',d['domain_models'])
-    for key in ['event_routes','path_research','volatility_research','surface_research','forward_diagnostics','paper_research','operations','futures_models','adaptive_research','settlement_research']:
+    for key in ['event_routes','path_research','volatility_research','surface_research','forward_diagnostics','paper_research','operations','futures_models','adaptive_research','settlement_research','dividend_basis']:
         if key in d:write_json(ROOT/f'reports/{key.replace("_","-")}.json',d[key])
     sections=re.findall(r'^### (\d+)\. (.+)$',source,re.M)
     blocked={8:'complete sources and forward validation',10:'licensed intraday streaming; daily collection operational',11:'complete historical specifications and settlement P samples',12:'historical release-time vintages',

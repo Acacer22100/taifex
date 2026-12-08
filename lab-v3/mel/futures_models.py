@@ -57,7 +57,7 @@ def run(ledger,calendar):
         ledger.append('futures_shadow_evaluation',f['_id'],{'forecast_id':f['_id'],'product':f['product'],'contract':f['contract'],'horizon':f['horizon'],
           'target_type':f['target_type'],'target_date':f['target_date'],'actual_daily_settlement':v,'source_record_id':actual.source_record_id,
           'absolute_error_points':abs(f['expected_price']-v),'crps_points':crps(f['endpoint_samples'],v),'verified_at':now()})
-    # Carry decomposition remains unavailable until observed rates/dividends/basis uncertainty are aligned.
+    # Monthly-anchor carry scenarios live separately in dividend_basis; no formal carry forecast.
     return {'version':VERSION,'states':states,'forecasts':ledger.records('futures_shadow')[-36:],'evaluations':ledger.records('futures_shadow_evaluation'),
-      'adjusted_price_execution_enabled':False,'final_settlement_model_enabled':False,'carry_decomposition_status':'missing matched rates, expected dividends and validated basis model',
+      'adjusted_price_execution_enabled':False,'final_settlement_model_enabled':False,'carry_decomposition_status':'monthly-anchor assumed-rate scenarios in dividend_basis; formal carry model missing matched market rates, complete expected dividends and validation',
       'history_by_product':[{'product':p,'rows':len(g),'first':g.date.min(),'last':g.date.max(),'contracts':int(g.contract.nunique())} for p,g in frame.groupby('product')]}

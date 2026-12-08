@@ -79,6 +79,11 @@ def collect(start_year=None,only_history=False):
     if not only_history:
         from .domains import collect_extra
         status.update(collect_extra(ledger,fetch))
+        from .dividend_basis import collect as collect_dividend_anchor
+        try:status['index_dividend_anchor']=collect_dividend_anchor(ledger,fetch)
+        except Exception as e:
+            status['index_dividend_anchor']={'status':'failed','error':str(e)}
+            ledger.append('source_failure','index_dividend_anchor',dict(status['index_dividend_anchor'],at=now()))
         from .taiwan_vix import collect as collect_vix
         try:status['taiwan_vix']=collect_vix(ledger,fetch)
         except Exception as e:

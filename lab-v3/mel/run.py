@@ -148,7 +148,7 @@ def option_research(datasets,cal,spot):
       'iv_rows':sum(r['iv'] is not None for r in rows),'Q_diagnostics':qdiag,'executable_expected_values_enabled':False,
       'missing':['quote timestamps','execution evidence','validated contract-settlement P distributions','official rate history','historical specification audit']}
 
-def futures_research(datasets,cal,frames):
+def futures_research(datasets,cal,frames,ledger=None):
     spotmap=dict(zip(frames.get('TAIEX',pd.DataFrame(columns=['date','close'])).date,frames.get('TAIEX',pd.DataFrame(columns=['date','close'])).close))
     out=[]
     for r in datasets.get('futures',{}).get('rows',[]):
@@ -160,7 +160,29 @@ def futures_research(datasets,cal,frames):
           'session':r['TradingSession'],'last':num(r.get('Last')),'settlement':settle,
           'basis_points':float(settle-s) if settle is not None and s is not None and r['TradingSession']=='一般' else None,
           'volume':num(r['Volume']),'open_interest':num(r['OpenInterest']),'bid':num(r.get('BestBid')),'ask':num(r.get('BestAsk')),
-          'executable':False,'prediction':None,'dividend_points':None})
+          'executable':False,'prediction':None,'dividend_points':None,
+          'data_source':'DailyMarketReportFut','source_record_id':datasets.get('futures',{}).get('_id')})
+    # OpenAPI may lag a session. Prefer same-date official CSV rows already
+    # acquired by the bounded real-contract history collector, without inventing quotes.
+    base=max(spotmap,default=None)
+    if ledger is not None and base:
+        months={}
+        for record in ledger.records('futures_history_month'):
+            if (record['year'],record['month'])==(int(base[:4]),int(base[5:7])) and record['retrieved_at']<=now():months[record['product']]=record
+        for product,record in months.items():
+            current=[r for r in record['rows'] if r['date']==base and r['product']==product and r['session']=='一般']
+            if not current:continue
+            out=[r for r in out if not(r['product']==product and r['session']=='一般' and r['date']<=base)]
+            for r in current:
+                try:expiry=cal.expiry(r['contract'])
+                except ValueError:expiry=None
+                settle=num(r.get('settlement'));s=spotmap[base]
+                out.append({'date':base,'product':product,'contract':r['contract'],'expiry':expiry,'session':'一般',
+                  'last':num(r.get('close')),'settlement':settle,'basis_points':float(settle-s) if settle is not None else None,
+                  'volume':num(r.get('volume')),'open_interest':num(r.get('open_interest')),'bid':num(r.get('bid')),'ask':num(r.get('ask')),
+                  'executable':False,'prediction':None,'dividend_points':None,'data_source':'TAIFEX futDataDown',
+                  'source_record_id':record['_id'],'first_observed_at':record['retrieved_at']})
+    out.sort(key=lambda r:(r['product'],r['contract'],r['session'],r['date']))
     for group in {(r['product'],r['session'],r['date']) for r in out}:
         monthly=sorted([r for r in out if (r['product'],r['session'],r['date'])==group and len(r['contract'])==6],key=lambda r:r['contract'])
         for first,second in zip(monthly,monthly[1:]):
@@ -219,7 +241,11 @@ def build(run_research=False):
     forecast_all=ledger.records('forecast');forecasts={}
     for row in forecast_all:forecasts[f"{row['symbol']}:T{row['horizon']}"]=row
     spot=float(frames['TAIEX'].iloc[-1]['close']) if 'TAIEX' in frames else None
-    options=option_research(datasets,cal,spot);futures=futures_research(datasets,cal,frames)
+    options=option_research(datasets,cal,spot);futures=futures_research(datasets,cal,frames,ledger)
+    from .dividend_basis import build as build_dividend_basis
+    source_checks={r['source']:r['retrieved_at'] for r in ledger.records('snapshot')}
+    dividend_basis=build_dividend_basis(datasets,frames,futures,source_checks=source_checks,
+      expected_date=cal.expected_close_date(datetime.now(TPE)))
     divs=[]
     for r in datasets.get('dividends',{}).get('rows',[]):
         try:d=day(r['Date'])
@@ -293,6 +319,7 @@ def build(run_research=False):
       'settlement_research':settlement_research,
       'sources':sources,'source_failures':ledger.records('source_failure')[-20:],'integrity':ledger.verify(),'guard_hashes':guards,
       'futures':futures,'futures_history':futures_history,'options':options,'dividends':divs,'dividend_total':None,
+      'dividend_basis':dividend_basis,
       'routes':{'A':'direct price-index empirical forecast active','B':'direct total-return empirical forecast active','C':'seasonal index-adjustment shadow pipeline active; formal constituent decomposition unvalidated'},
       'backtests':bt,'evaluations':ledger.records('evaluation'),'shadow_forecasts':ledger.records('shadow_forecast'),
       'shadow_evaluations':ledger.records('shadow_evaluation'),'experiments':experiments,'champion':p['initial_champion'],
