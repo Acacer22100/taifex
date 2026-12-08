@@ -1,0 +1,137 @@
+{
+  "verified_at": "2026-12-08T13:02:50.863Z",
+  "source_commit": "235c8db76a9f004d07423773b01f9c9164d03629",
+  "canonical_data_commit": "d8528c2bcd0a09b8962cea4c0dd003389c64a58f",
+  "official_reference": {
+    "checked_at": "2026-12-08T20:51:46.097335+08:00",
+    "source": "https://www.taifex.com.tw/file/taifex/Dailydownload/vix/log2data/202612new.txt",
+    "sha256": "ecbe35633cce03ba8dedf479c43072eaa6ef99fc26030f015106a9c7d7b20285",
+    "rows": 6,
+    "latest": {
+      "Date": "2026-12-08",
+      "quote_timestamp": "2026-12-08T13:45:00+08:00",
+      "close": 43.41,
+      "one_minute_average": 43.41,
+      "unit": "index_points",
+      "historical_publication_verified": false
+    }
+  },
+  "published_vix": {
+    "annualized_volatility": 0.4341,
+    "available_at": "2026-12-08T20:54:12.352233+08:00",
+    "collection_enabled": true,
+    "data_use_basis": "public_factual_numeric_observations",
+    "eligible_for_model": true,
+    "historical_publication_verified": false,
+    "measure": "official_daily_close",
+    "message": "官方每日收盤；非即時行情",
+    "observation_date": "2026-12-08",
+    "official_data_url": "https://www.taifex.com.tw/file/taifex/Dailydownload/vix/log2data/202612new.txt",
+    "official_url": "https://www.taifex.com.tw/cht/7/vixDaily3MNew",
+    "one_minute_average": 43.41,
+    "publication_enabled": true,
+    "quote_timestamp": "2026-12-08T13:45:00+08:00",
+    "reasons": [],
+    "review_reference": "https://www.tipo.gov.tw/tw/copyright/692-15747.html",
+    "source": "TAIFEX TAIWAN VIX",
+    "status": "ready",
+    "terms_url": "https://www.taifex.com.tw/cht/edu/userTerms",
+    "unit": "index_points",
+    "value": 43.41
+  },
+  "official_value_matches_public_github": true,
+  "official_value_matches_public_website": true,
+  "public_pages_run": {
+    "id": 48064598945,
+    "conclusion": "success"
+  },
+  "cloud_run": {
+    "id": 48064159501,
+    "job": 147469678343,
+    "conclusion": "success",
+    "tests": 88,
+    "log_evidence": [
+      "2026-12-08T12:53:09.1324809Z 88 passed in 1.83s",
+      "2026-12-08T12:55:08.2547675Z {\"status\": \"verified\", \"slot\": \"2026-12-08:18:20\", \"forecast_ids\": [\"ca5fa73cd58af83f217b76a054de1ea4609461976390fc315bb615f41eb14559\", \"fec8b7f9ec95029853d87a47b3d1443414047bfb8dcf3d5289dfdd05760910e4\", \"1ede2868a2751aedbc62dd0ada673e1a7c25b033460319f610a28d42d6a06e9e\", \"89d0ccab51f634006eef7c01a668f782b9853cc297dbda7345525df0683a87fe\", \"51ec0d45ff070e639c74e1bc4de7263272aae39b2a62090b61392f823eec0a5d\", \"34fd461f06c0f5832dcb6298b933544236f5b79d497d787664aedea6fbc71846\"]}"
+    ]
+  },
+  "private_site_deployment": {
+    "id": "appgdep_6b17ff2614b8819196c3c8a1a1df8c0b",
+    "project_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41",
+    "title": "Market Evolution Lab V3.0",
+    "version_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41~appgver_7bce9ac5da388191855562309bc30811",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://market-evolution-lab-chris-v3.jacky999254.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "release---6b16bf01d93c8191858c64527ff5bb46",
+    "failure_message": null,
+    "env_set_revision": 0,
+    "updated_at": "2026-12-08T12:59:33.394786+00:00"
+  },
+  "native_browser_verification": {
+    "public_url": "https://acacer22100.github.io/taifex/lab-v3/#overview",
+    "private_url": "https://market-evolution-lab-chris-v3.jacky999254.chatgpt.site/#overview",
+    "both_visibly_show": {
+      "value": "43.41",
+      "date": "2026-12-08",
+      "label": "官方日收盤 · 自動更新",
+      "one_minute_average": "43.41",
+      "retrieved_at_taipei": "2026/12/8 20:54:12"
+    },
+    "method": "Brave accessibility tree and screenshot inspected; no manual VIX import"
+  },
+  "model_factor": {
+    "available_at": "2026-12-08T20:54:12.352233+08:00",
+    "domain": "市場情緒",
+    "eligible_for_model": true,
+    "factor_id": "taiwan_vix_close",
+    "historical_publication_verified": false,
+    "method": "official TAIWAN VIX 13:45 close; index points, annualized volatility = value/100",
+    "name": "taiwan_vix_close",
+    "notes": "收盤前一分鐘平均另存；首次取得前不可回填成歷史已知因子",
+    "observation_date": "2026-12-08",
+    "quality_reasons": [],
+    "source": "taiwan_vix",
+    "source_record_id": "734f76b257334fc0d73af7f982d1831c2a555cabaa6a7fadd52f5e2a5b6070a6",
+    "unit": "index_points",
+    "value": 43.41,
+    "variable_class": "U",
+    "version": "ten-domains-v2"
+  },
+  "published_dataset_rows": 27,
+  "formal_forecasts": 12,
+  "formal_ids": [
+    "ca5fa73cd58af83f217b76a054de1ea4609461976390fc315bb615f41eb14559",
+    "fec8b7f9ec95029853d87a47b3d1443414047bfb8dcf3d5289dfdd05760910e4",
+    "1ede2868a2751aedbc62dd0ada673e1a7c25b033460319f610a28d42d6a06e9e",
+    "89d0ccab51f634006eef7c01a668f782b9853cc297dbda7345525df0683a87fe",
+    "51ec0d45ff070e639c74e1bc4de7263272aae39b2a62090b61392f823eec0a5d",
+    "34fd461f06c0f5832dcb6298b933544236f5b79d497d787664aedea6fbc71846"
+  ],
+  "integrity": {
+    "events": 13822,
+    "head": "a433aec03bca3b144034286ce9d605ff9bb439a918bc878266ee14f8ef4013e4",
+    "integrity": "ok",
+    "tamper_resistance": "local hash chain; privileged operators can rewrite; external checkpoint recommended"
+  },
+  "automatic_update": {
+    "normal_slots_taipei": [
+      "06:20",
+      "16:20",
+      "18:20"
+    ],
+    "missed_slot_check": "15-minute GitHub cron; provider delays remain possible",
+    "stale_vix_only_retry": true,
+    "independent_cloud_backup": {
+      "id": "Automation_82ac4817174881918482104d60f95fe2",
+      "enabled": true,
+      "vix_freshness_check": true
+    },
+    "desktop_backup_vix_check": true,
+    "frontend_poll_minutes": 5
+  },
+  "external_paid_budget_ntd": 0,
+  "publication_basis": "public factual numeric observations plus explicit user publication decision; no claim of separate written TAIFEX licence"
+}
