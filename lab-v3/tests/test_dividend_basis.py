@@ -80,6 +80,19 @@ def test_weights_schema_and_no_renormalization():
     with pytest.raises(ValueError):parse_weights(html.replace('60%','30%'),'2026-11-30',minimum_rows=2)
     with pytest.raises(ValueError):parse_weights(html.replace('2317','2330'),'2026-11-30',minimum_rows=2)
 
+def test_thousand_separated_ranks_preserve_every_constituent():
+    html='<table><tr><th>市值佔大盤比重</th></tr>'+''.join(
+      f'<tr><td>{rank:,}</td><td>{1000+rank}</td><td>fixture</td><td>{100/1003}%</td></tr>'
+      for rank in range(1,1004))+'</table>'
+    rows=parse_weights(html,'2026-11-30')
+    assert len(rows)==1003 and rows[-1]['Code']=='2003'
+    assert sum(r['weight'] for r in rows)==pytest.approx(1)
+
+def test_weight_rank_gaps_and_duplicates_fail_even_when_weight_sum_looks_complete():
+    html='<table><tr><th>市值佔大盤比重</th></tr><tr><td>1</td><td>2330</td><td>甲</td><td>40%</td><td>{rank}</td><td>2317</td><td>乙</td><td>60%</td></tr></table>'
+    for rank in ['3','1','1,00']:
+        with pytest.raises(ValueError):parse_weights(html.replace('{rank}',rank),'2026-11-30',minimum_rows=2)
+
 def test_prices_select_named_table_fields_and_exact_date():
     j={'stat':'OK','date':'20261130','tables':[
       {'fields':['指數','收盤指數'],'data':[['發行量加權股價指數','1,000.00']]},

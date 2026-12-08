@@ -43,15 +43,22 @@ def parse_weight_date(html):
 def parse_weights(html,anchor_date,minimum_rows=500):
     if '市值佔' not in re.sub(r'\s+','',html) or '大盤比重' not in re.sub(r'\s+','',html):
         raise ValueError('official constituent weight headers missing')
-    parser=Rows();parser.feed(html);out={}
+    parser=Rows();parser.feed(html);out={};ranks=set()
     for cells in parser.rows:
         for i in range(0,len(cells)-3,4):
             rank,code,name,weight=cells[i:i+4]
-            if not rank.isdigit() or not re.fullmatch(r'[1-9]\d{3}',code) or not weight.endswith('%'):continue
+            if not re.fullmatch(r'[1-9]\d{3}',code) or not weight.endswith('%'):continue
+            if not re.fullmatch(r'(?:[1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+)',rank):
+                raise ValueError('invalid constituent rank')
+            ordinal=int(rank.replace(',',''))
+            if ordinal in ranks:raise ValueError('duplicate constituent rank')
+            ranks.add(ordinal)
             value=num(weight)
             if code in out:raise ValueError('duplicate constituent code')
             if value is None or not 0<=value<=100:raise ValueError('invalid constituent weight')
             out[code]={'Code':code,'Name':name,'Date':anchor_date,'weight':value/100}
+    if ranks!=set(range(1,len(out)+1)):
+        raise ValueError('incomplete constituent rank sequence')
     if len(out)<minimum_rows or not .995<=sum(r['weight'] for r in out.values())<=1.005:
         raise ValueError('incomplete constituent weights; never renormalize missing members')
     return sorted(out.values(),key=lambda r:r['Code'])
