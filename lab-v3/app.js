@@ -107,7 +107,7 @@ function dividendEventsPanel(){
 function carryPanel(){
  const r=D.dividend_basis;if(!r)return '';
  const daily=r.contracts.filter(c=>c.session==='一般');
- const rows=rate=>daily.map(c=>{const s=c.rate_scenarios.find(x=>x.annual_rate===rate);return [esc(c.product+' / '+c.contract),esc(c.expiry),n(c.basis_points),n(c.announced_cash_points_estimate),n(s?.carry_points),n(s?.dividend_future_value_points),n(s?.residual_points),s?(c.status==='partial_estimate'?'部分估算 '+c.priced_events+'/'+c.eligible_events+' 件':'條件估算'):esc(dividendQuality(c.quality_reasons))];});
+ const rows=rate=>daily.map(c=>{const s=c.rate_scenarios.find(x=>x.annual_rate===rate);return [esc(c.product+' / '+c.contract),esc(c.expiry),n(c.basis_points),n(c.priced_component_points),n(s?.carry_points),n(s?.dividend_future_value_points),n(s?.residual_points),s?(c.status==='partial_estimate'?'部分估算 '+c.priced_events+'/'+c.eligible_events+' 件':'條件估算'):esc(dividendQuality(c.quality_reasons))];});
  const headers=['商品／契約','到期日','觀察基差','已配價除息部分估算','利率持有成本','除息至到期終值','剩餘差額','狀態'];
  return `<div class="section-head"><h2>期貨基差拆解</h2><span>基準日 ${esc(r.base_date)} · 月末係數 ${esc(r.anchor_date)}</span></div>`+
  notice('下表採假設年率 2%（連續複利、ACT/365）：觀察基差＝利率持有成本－已配價除息終值＋剩餘差額。除息按各除息日至到期日計息；部分估算會把缺值公告留在剩餘差額；剩餘差額也含未公告股利、非同步時間及估算誤差，不是套利訊號。',true)+
