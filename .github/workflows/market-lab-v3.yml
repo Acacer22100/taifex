@@ -1,9 +1,8 @@
 name: Market Evolution Lab V3
 on:
   schedule:
-    - cron: '20 8 * * 1-5'
-    - cron: '20 10 * * 1-5'
-    - cron: '20 22 * * 0-4'
+    # Multiple chances to catch missed slots; stdlib guard skips completed work.
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
   push:
     paths:
@@ -31,27 +30,42 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Delayed/queued triggers must restore the latest canonical ledger.
+          ref: main
           fetch-depth: 1
+      - name: Decide due collection and missed research
+        id: due
+        run: python -m mel.scheduler plan --event "${{ github.event_name }}"
       - uses: actions/setup-python@v5
+        if: steps.due.outputs.run == 'true'
         with:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: lab-v3/requirements-lock.txt
       - name: Install free dependencies
+        if: steps.due.outputs.run == 'true'
         run: pip install -r requirements-lock.txt
       - name: Financial and integrity tests
+        if: steps.due.outputs.run == 'true'
         run: python -m pytest tests -q --junitxml=reports/tests.xml
       - name: Collect official data and publish forward forecasts
+        if: steps.due.outputs.run == 'true'
+        id: collect
         run: python -m mel.run --collect
       - name: Bounded rotating candidate research
-        if: github.event_name != 'schedule' || github.event.schedule == '20 8 * * 1-5'
+        if: steps.due.outputs.research == 'true'
+        id: research
         run: |
           python -m mel.run --research
       - name: Generate acceptance and operating reports
-        if: always()
+        if: always() && steps.due.outputs.run == 'true'
+        id: report
         run: python -m mel.report
+      - name: Verify six formal forecasts and mark successful slot
+        if: always() && steps.collect.outcome == 'success' && steps.report.outcome == 'success'
+        run: python -m mel.scheduler finish ${{ steps.research.outcome == 'success' && '--research-success' || '' }}
       - name: Persist ledger partitions and reports
-        if: always()
+        if: always() && steps.due.outputs.run == 'true'
         working-directory: .
         run: |
           git config user.name 'market-evolution-lab'
