@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "request_id": "recovery-entry-verification-20261208",
+  "requested_at": "2026-12-08T10:43:13.434Z",
+  "reason": "recovery_entry_verification",
+  "expected_slot": "2026-12-08:18:20"
+}

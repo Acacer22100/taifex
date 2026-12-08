@@ -1,0 +1,130 @@
+{
+  "verified_at": "2026-12-08T10:39:12.037419+00:00",
+  "source_commit": "df78fa7d20202a49549f2a2fb987c6087cd8fd56",
+  "archive": "MarketEvolutionLab-V3.2.1-scheduler.zip",
+  "bytes": 40504488,
+  "sha256": "1caca6f1aaba771898ba8b0e58de43b80be789553161eb85d0a97e33371bea2a",
+  "zip_crc": "passed",
+  "chain_events": 13490,
+  "chain_head": "12b2bdfb88d39f059ccedfc738e0d87e155deb04db53b51eee9026b1ef164638",
+  "old_checkpoint_13378_unchanged": true,
+  "original_six_forecast_ids_preserved": [
+    "5e5fd55c4e365f1f6a22cf017b0ae6c200363b6a3ba7300cc208cedc2c2739cd",
+    "157024d1194539a5a6b079f550f3e783217e43db80c9e0a3cae08cf4f665d729",
+    "f2f0d4554e4adfddf91df1e8233d313e7c2992371bb87add496351813c6ae792",
+    "1ef98103c557efa200e0139e068ec431b6c87a327f1eb1d902b416efe3eb76fc",
+    "e4f790a26de546441c7a3cd38034cde8ac4c975089fe3606397777b8d7103c28",
+    "29de518a5e012969adfae902bbb98b1caf219187b417d284ba5e6aa7bdcc07a7"
+  ],
+  "new_formal_forecasts": [
+    {
+      "symbol": "TAIEX",
+      "horizon": 1,
+      "base_date": "2026-12-08",
+      "target_date": "2026-12-09",
+      "issued_at": "2026-12-08T18:35:55.570176+08:00"
+    },
+    {
+      "symbol": "TAIEX",
+      "horizon": 5,
+      "base_date": "2026-12-08",
+      "target_date": "2026-12-15",
+      "issued_at": "2026-12-08T18:35:55.570176+08:00"
+    },
+    {
+      "symbol": "TAIEX",
+      "horizon": 20,
+      "base_date": "2026-12-08",
+      "target_date": "2027-01-07",
+      "issued_at": "2026-12-08T18:35:55.570176+08:00"
+    },
+    {
+      "symbol": "TAIEX_TR",
+      "horizon": 1,
+      "base_date": "2026-12-08",
+      "target_date": "2026-12-09",
+      "issued_at": "2026-12-08T18:35:55.570176+08:00"
+    },
+    {
+      "symbol": "TAIEX_TR",
+      "horizon": 5,
+      "base_date": "2026-12-08",
+      "target_date": "2026-12-15",
+      "issued_at": "2026-12-08T18:35:55.570176+08:00"
+    },
+    {
+      "symbol": "TAIEX_TR",
+      "horizon": 20,
+      "base_date": "2026-12-08",
+      "target_date": "2027-01-07",
+      "issued_at": "2026-12-08T18:35:55.570176+08:00"
+    }
+  ],
+  "formal_forecast_total": 12,
+  "public_generated_at": "2026-12-08T18:36:40.179759+08:00",
+  "scheduler_state": {
+    "collections": [
+      {
+        "base_date": "2026-12-08",
+        "completed_at": "2026-12-08T18:37:13.229765+08:00",
+        "forecast_ids": [
+          "ca5fa73cd58af83f217b76a054de1ea4609461976390fc315bb615f41eb14559",
+          "fec8b7f9ec95029853d87a47b3d1443414047bfb8dcf3d5289dfdd05760910e4",
+          "1ede2868a2751aedbc62dd0ada673e1a7c25b033460319f610a28d42d6a06e9e",
+          "89d0ccab51f634006eef7c01a668f782b9853cc297dbda7345525df0683a87fe",
+          "51ec0d45ff070e639c74e1bc4de7263272aae39b2a62090b61392f823eec0a5d",
+          "34fd461f06c0f5832dcb6298b933544236f5b79d497d787664aedea6fbc71846"
+        ],
+        "ledger_head": "60150b50a62c6663ec8b44ad6e199acabad8aa339a9cbd2b31242255418a1a97",
+        "public_generated_at": "2026-12-08T18:36:40.179759+08:00",
+        "slot": "2026-12-08:18:20"
+      }
+    ],
+    "last_success_at": "2026-12-08T18:37:13.229765+08:00",
+    "research_dates": [
+      "2026-12-08"
+    ],
+    "version": 1
+  },
+  "decision": "NO_TRADE",
+  "long_term_reliability_guaranteed": false,
+  "source_fix_commit": "5a3409d4c28873768a0e138313fae37931bab8a5",
+  "backfill_run": {
+    "id": 48040925764,
+    "conclusion": "success",
+    "url": "https://github.com/Acacer22100/taifex/actions/runs/48040925764"
+  },
+  "tests": {
+    "passed": 76,
+    "failed": 0
+  },
+  "pages_run": {
+    "id": 48041592841,
+    "conclusion": "success"
+  },
+  "website_verified": true,
+  "new_scheduler_natural_trigger_verified": false,
+  "automatic_recovery": {
+    "automation_id": "73d2b34b-cf2d-46a4-9cec-6637747f3610",
+    "status": "ACTIVE",
+    "times_taipei": [
+      "06:50",
+      "16:50",
+      "18:50",
+      "20:50"
+    ],
+    "runner": "Codex desktop heartbeat; requires scheduler availability",
+    "write_scope": "lab-v3/config/recovery-request.json only; lease-checked normal commit"
+  },
+  "cloud_schedule": {
+    "cron": "7,22,37,52 * * * *",
+    "due_slots_taipei": [
+      "06:20",
+      "16:20",
+      "18:20"
+    ],
+    "completed_slot_skip": true,
+    "missing_forecast_retry": true,
+    "research_once_after_close": true
+  }
+}
