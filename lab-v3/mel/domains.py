@@ -124,6 +124,8 @@ def collect_extra(ledger,fetch,start_year=2006):
         status['bls_macro']={'status':'failed','error':str(e)}
         ledger.append('source_failure','bls_macro',dict(status['bls_macro'],at=now()))
     ledger.append('source_policy','official-domains-v1',SOURCE_POLICY)
+    from .taiwan_macro import collect as collect_taiwan_macro
+    status.update(collect_taiwan_macro(ledger,fetch))
     return status
 
 def parse_dated_market(j,key):

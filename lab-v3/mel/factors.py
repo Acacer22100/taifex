@@ -128,6 +128,21 @@ def compute(ledger,datasets,frames,cal,options=None,cutoff=None):
     add('us_yield_curve_10y_2y','總體經濟',a-b if a is not None and b is not None else None,'treasury_yields',yr.get('Date'),formula='10-year minus 2-year par yield',unit='percentage points')
     cbc=data('cbc_policy_rate');rate=cbc[-1] if cbc else {}
     add('tw_cbc_rediscount_rate','總體經濟',rate.get('rediscount_rate'),'cbc_policy_rate',rate.get('Date'),formula='official latest policy-state observation; effective change date kept separately',unit='percent',known_class='K',notes='臺灣央行重貼現率；生效日 '+str(rate.get('effective_date'))+'；不是選擇權定價用的配對無風險利率')
+    money=sorted(data('tw_money'),key=lambda r:r['Date']);m=money[-1] if money else {}
+    for fid,field,unit in [('tw_m2','M2','million TWD'),('tw_m2_yoy','M2_yoy','percent'),('tw_m1b_yoy','M1B_yoy','percent')]:
+        add(fid,'總體經濟',m.get(field),'tw_money',m.get('Date'),formula='CBC monthly daily-average monetary aggregate / published YoY',unit=unit,max_age_days=100,notes='當前修訂版；不是當月即時已知數字')
+    for measure,fid in [('level','tw_cpi'),('yoy_percent','tw_cpi_yoy')]:
+        values=sorted([r for r in data('tw_cpi') if r['measure']==measure and r['value'] is not None],key=lambda r:r['Date']);last=values[-1] if values else {}
+        add(fid,'總體經濟',last.get('value'),'tw_cpi',last.get('Date'),formula='DGBAS official monthly total CPI; published base and YoY retained',unit='percent' if measure=='yoy_percent' else 'index',max_age_days=100)
+    for field,fid in [('reported_growth_percent','tw_reported_economic_growth'),('unemployment_percent','tw_unemployment')]:
+        values=sorted([r for r in data('tw_macro_summary') if r.get(field) is not None],key=lambda r:r['Date']);last=values[-1] if values else {}
+        if field=='reported_growth_percent' and data('tw_gdp'):
+            values=sorted([r for r in data('tw_gdp') if r.get('growth_percent') is not None],key=lambda r:r['Date']);last=values[-1] if values else {}
+            add(fid,'總體經濟',last.get('growth_percent'),'tw_gdp',last.get('Date'),formula='DGBAS official quarterly economic growth; quarter-end date, not publication timestamp',unit='percent',max_age_days=180,notes='季度 '+str(last.get('period'))+'；當前修訂版；非單月成長；首次取得前不可回填')
+        elif field=='unemployment_percent' and data('tw_unemployment'):
+            values=sorted([r for r in data('tw_unemployment') if r.get('unemployment_percent') is not None],key=lambda r:r['Date']);last=values[-1] if values else {}
+            add(fid,'總體經濟',last.get('unemployment_percent'),'tw_unemployment',last.get('Date'),formula='DGBAS monthly total unemployment, unadjusted',unit='percent',max_age_days=100,notes='月資料與全年平均分開；當前修訂版，不回填歷史發布時間')
+        else:add(fid,'總體經濟',last.get(field),'tw_macro_summary',last.get('Date'),formula='official government macro summary; original period retained',unit='percent',max_age_days=150,notes='經濟成長率為官方彙整值，非單月成長率；發布修訂時間未回溯稽核')
     bls=data('bls_macro')
     for sid,name,unit in [('LNS14000000','us_unemployment','percent'),('CUSR0000SA0','us_cpi','index'),('CES0000000001','us_payroll','thousand persons')]:
         values=sorted([r for r in bls if r['series']==sid and r['value'] is not None],key=lambda r:r['Date']);last=values[-1] if values else {}

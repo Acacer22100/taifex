@@ -124,3 +124,29 @@ def test_settlement_labels_keep_monthly_wednesday_friday_separate():
     r=training_labels(f,s,1,'option')[0]
     assert r['return']==pytest.approx(102/101-1) and r['actual_final_settlement']==102
     assert contract_class('202612')=='monthly' and contract_class('202612W1')=='wednesday_weekly' and contract_class('202612F1')=='friday_weekly'
+
+def test_svi_density_condition_and_fit_never_certify_unknown_tails():
+    from mel.surface import svi_values,fit_svi
+    k=np.linspace(-.2,.2,21);p=[.02,.03,-.1,0,.2];w,g=svi_values(k,p)
+    assert np.all(w>0) and np.all(g>0)
+    fit=fit_svi(k,w);assert fit['rmse_total_variance']<1e-4
+    assert not fit['global_arbitrage_free_certified'] and not fit['model_quotes_are_market_quotes'] and not fit['tails_accepted_as_truth']
+
+def test_calendar_diagnostic_rejects_decreasing_total_variance():
+    from mel.surface import calendar_diagnostics
+    def s(expiry,w):return {'date':'2026-12-07','session':'一般','contract':expiry,'expiry':expiry,'observed_iv_nodes':[{'log_moneyness':k,'total_variance':w} for k in [-.1,0,.1]]}
+    r=calendar_diagnostics([s('2026-12-16',.04),s('2027-01-20',.02)])[0]
+    assert r['decreasing_total_variance_nodes']==21 and not r['global_arbitrage_free_certified']
+
+def test_history_source_circuit_breaker_preserves_failure_records(tmp_path,monkeypatch):
+    import requests
+    from mel import futures_history,core
+    ledger=core.Ledger(tmp_path/'fixture.sqlite');calls=[]
+    def failed(*args,**kwargs):calls.append(args);raise requests.Timeout('isolated fixture source outage')
+    monkeypatch.setattr(requests,'get',failed);monkeypatch.setattr(futures_history,'Ledger',lambda:ledger)
+    monkeypatch.setattr(futures_history,'ROOT',tmp_path);monkeypatch.setattr(futures_history.time,'sleep',lambda _:None)
+    monkeypatch.setattr(core,'archive_raw',lambda:None)
+    assert futures_history.collect(2006,'TX',max_requests=600)==3
+    assert len(calls)==3 and len(ledger.records('source_failure'))==3
+    assert ledger.records('resource_stop')[-1]['reason']=='three_consecutive_source_failures'
+    assert (tmp_path/'data/ledger-parts/manifest.json').exists()

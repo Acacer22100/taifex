@@ -22,16 +22,16 @@ def parse_csv(text):
           'bid':num(r['最後最佳買價']),'ask':num(r['最後最佳賣價']),'historical_publication_verified':False})
     return records
 
-def collect(start_year=2006,product='MTX',max_requests=600):
+def collect(start_year=2006,product='MTX',max_requests=600,deadline=None):
     import requests,hashlib,gzip
-    ledger=Ledger();today=date.today();total=0;request_count=0;new_months=0
+    ledger=Ledger();today=date.today();total=0;request_count=0;new_months=0;consecutive_failures=0
     months=[(y,m) for y in range(start_year,today.year+1) for m in range(1,13) if (y,m)<=(today.year,today.month)]
     if product=='TMF':months=[(y,m) for y,m in months if (y,m)>=(2024,7)]
     for y,m in reversed(months):
         key=f'{product}:{y}{m:02d}'
         if ledger.has_key('futures_history_month',key) and (y,m)!=(today.year,today.month):continue
-        if request_count>=max_requests:
-            ledger.append('resource_stop','futures_backfill:'+product,{'at':now(),'reason':'shared_request_budget','requests':request_count});break
+        if request_count>=max_requests or deadline is not None and time.monotonic()>=deadline:
+            ledger.append('resource_stop','futures_backfill:'+product,{'at':now(),'reason':'bounded_acquisition_checkpoint','requests':request_count});break
         url='https://www.taifex.com.tw/cht/3/futDataDown';end=min(date(y,m,calendar.monthrange(y,m)[1]),today)
         params={'down_type':'1','commodity_id':product,'queryStartDate':f'{y}/{m:02d}/01','queryEndDate':end.strftime('%Y/%m/%d')}
         try:
@@ -45,12 +45,16 @@ def collect(start_year=2006,product='MTX',max_requests=600):
             ledger.append('snapshot','futures_history:'+key,{'source':'TAIFEX futDataDown','url':r.url,'retrieved_at':now(),'sha256':sha,'path':str(path.relative_to(ROOT)).replace('\\','/'),'bytes':len(raw),'status':'ok'})
             ledger.append('futures_history_month',key,{'product':product,'year':y,'month':m,'rows':rows,'retrieved_at':now(),'snapshot_sha256':sha})
             new_months+=1
+            consecutive_failures=0
             total+=len(rows);print(key,len(rows),flush=True)
             if new_months%12==0:
                 from .core import archive_raw
                 archive_raw();ledger.export_archives(ROOT/'data/ledger-parts')
         except Exception as e:
-            ledger.append('source_failure','futures_history:'+key,{'at':now(),'error':str(e),'url':url});print(key,str(e),flush=True)
+            consecutive_failures+=1
+            ledger.append('source_failure','futures_history:'+key,{'source':'futures_history:'+product,'month':key,'at':now(),'error':str(e),'url':url});print(key,str(e),flush=True)
+            if consecutive_failures>=3:
+                ledger.append('resource_stop','futures_backfill:'+product,{'at':now(),'reason':'three_consecutive_source_failures','requests':request_count});break
         time.sleep(1.5)
     print('stored actual-contract rows',total,flush=True)
     from .core import archive_raw

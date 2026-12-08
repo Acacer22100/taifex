@@ -2,14 +2,14 @@ from __future__ import annotations
 import json,re,sys
 from pathlib import Path
 from datetime import datetime
-from .core import ROOT,Ledger,now,write_json,canonical
+from .core import ROOT,Ledger,now,write_json,canonical,archive_raw
 from .registry import register
 from .run import latest_datasets
 from .validation import promotion
 from .stress import stress_portfolio
 
 def generate():
-    db=Ledger();d=json.loads((ROOT/'data/public.json').read_text('utf8'));register(db,latest_datasets(db))
+    db=Ledger();archive_raw();d=json.loads((ROOT/'data/public.json').read_text('utf8'));register(db,latest_datasets(db))
     source=(ROOT/'docs/USER_REQUIREMENTS.txt').read_text('utf8');section=source.split('### 65.')[1].split('### 66.')[0]
     criteria=[x[2:].strip().rstrip('。') for x in section.splitlines() if x.startswith('- ')]
     evidence={

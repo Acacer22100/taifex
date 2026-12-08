@@ -113,7 +113,7 @@ class Ledger:
 
 class Fetcher:
     def __init__(self,ledger,max_requests=300):self.ledger=ledger;self.count=0;self.max_requests=max_requests
-    def get(self,url,key,cache=False,json_data=True,method='GET',body=None,max_attempts=3):
+    def get(self,url,key,cache=False,json_data=True,method='GET',body=None,max_attempts=3,encoding=None):
         import requests,time
         cachekey=url if method=='GET' else canonical([url,body])
         cachefile=ROOT/'data/cache'/f'{hashlib.sha256(cachekey.encode()).hexdigest()}.json'
@@ -126,6 +126,7 @@ class Fetcher:
                 self.count+=1
                 r=requests.request(method,url,json=body,timeout=(10,35),headers={'User-Agent':'MarketEvolutionLab/3.1 public-data research; limited requests'})
                 r.raise_for_status(); b=r.content
+                if encoding:r.encoding=encoding
                 if len(b)>30_000_000:raise ValueError('response size exceeds 30MB')
                 value=r.json() if json_data else r.text
                 sha=hashlib.sha256(b).hexdigest(); raw=ROOT/'data/raw'/f'{sha}.gz';raw.parent.mkdir(parents=True,exist_ok=True)

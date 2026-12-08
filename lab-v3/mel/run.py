@@ -326,12 +326,13 @@ def main():
         resources=resource_check(Ledger(),policy())
         if resources['status']!='ok':raise RuntimeError('resource stop before network acquisition')
         from .collect import collect
+        acquisition_deadline=time.monotonic()+policy()['research']['max_cycle_seconds']
         used=collect()
         from .futures_history import collect as collect_futures
         remaining=policy()['research']['max_requests']-used
-        for product,start in [('MTX',date.today().year),('TX',2006),('TMF',2024)]:
-            if remaining<=0:break
-            remaining-=collect_futures(start,product,max_requests=remaining)
+        for product,start in [('MTX',date.today().year),('TMF',2024),('TX',2006)]:
+            if remaining<=0 or time.monotonic()>=acquisition_deadline:break
+            remaining-=collect_futures(start,product,max_requests=remaining,deadline=acquisition_deadline)
     build(a.research)
 
 if __name__=='__main__':main()
