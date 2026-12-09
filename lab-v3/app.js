@@ -24,8 +24,8 @@ function publicdata(){
  `<p class="small">已保存年度行事曆：${(s.calendar_coverage||[]).map(r=>r.year).join('、')||'尚無'}；歷史規格生效日、較早特殊休市與本人券商費用仍待核對。</p>`+
  notice([...(s.limitations||[]),...(i.limitations||[])].map(esc).join('；'))+
  `<div class="section-head"><h2>可重現檔案</h2><span>原始檔雜湊與補檔狀態保留</span></div>`+
- `<p><a href="reports/public-sources.json">來源與利率報告</a> · <a href="reports/intraday-research.json">逐筆研究與差異報告</a> · <a href="reports/issuer-dividends.json">股利影子候選</a> · <a href="docs/COMPLETION_CHECKLIST.md">固定勾選清單</a></p>`+
- table(['交易日','種類','原始成交列','分鐘列','資料'],coverage.slice().reverse().map(r=>[r.trade_date,r.family,n(r.raw_selected_rows,0),n(r.minute_rows,0),`<a href="${esc(r.minute_path)}">Parquet</a>`]));
+ `<p><a href="https://acacer22100.github.io/taifex/lab-v3/reports/public-sources.json">來源與利率報告</a> · <a href="https://acacer22100.github.io/taifex/lab-v3/reports/intraday-research.json">逐筆研究與差異報告</a> · <a href="https://acacer22100.github.io/taifex/lab-v3/reports/issuer-dividends.json">股利影子候選</a> · <a href="https://github.com/Acacer22100/taifex/blob/main/lab-v3/docs/COMPLETION_CHECKLIST.md">固定勾選清單</a></p>`+
+ table(['交易日','種類','原始成交列','分鐘列','資料'],coverage.slice().reverse().map(r=>[r.trade_date,r.family,n(r.raw_selected_rows,0),n(r.minute_rows,0),`<a href="https://acacer22100.github.io/taifex/lab-v3/${esc(r.minute_path)}">Parquet</a>`]));
 }
 let D=window.MEL_DATA;
 let pendingData=null;

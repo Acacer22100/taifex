@@ -227,10 +227,11 @@ def collect(ledger,fetch,cal,deadline):
     except Exception as e:status['taibor_rates']={'status':'failed','error':str(e)}
     for year in range(2019,int(base[:4])+1):
         key=f'exdiv_history_{year}';prior=latest(ledger,key)
-        if prior and (year<int(base[:4]) or prior['retrieved_at'][:10]==today):continue
+        required_end=base if year==int(base[:4]) else f'{year}-12-31'
+        if prior and prior.get('metadata',{}).get('coverage_end','')>=required_end:continue
         end=base.replace('-','') if year==int(base[:4]) else f'{year}1231'
         url=f'https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate={year}0101&endDate={end}&response=json'
-        acquire(key,url,lambda j,y=year:parse_exdiv_history(j,y))
+        acquire(key,url,lambda j,y=year:parse_exdiv_history(j,y),metadata={'coverage_start':f'{year}-01-01','coverage_end':base if year==int(base[:4]) else f'{year}-12-31'})
     # Annual calendars and public fee/rule sources are preserved as observed vintages.
     calendar_failures=0
     for year in reversed(range(2006,int(today[:4])+2)):

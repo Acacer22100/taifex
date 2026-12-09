@@ -20,3 +20,13 @@ def test_known_exdate_is_not_double_counted_and_mixed_cash_is_not_imputed_zero()
     h=[dict(x,cash=None,action='權息') for x in h]
     r=issuer_scenarios(h,c,{'2330':2.},'2026-12-09','2026-12-16',[])
     assert r['modeled_issuers']==0
+
+def test_evaluation_requires_end_of_window_coverage_and_known_actual_cash():
+    from mel.issuer_dividends import evaluation_ready
+    pred={'start_date':'2026-12-09','target_date':'2026-12-16','issuer_coefficients':{'2330':2.}}
+    ds={'exdiv_history_2026':{'metadata':{'coverage_end':'2026-12-15'}}}
+    assert evaluation_ready(pred,ds,[])[0] is False
+    ds['exdiv_history_2026']['metadata']['coverage_end']='2026-12-16'
+    assert evaluation_ready(pred,ds,[])[0] is True
+    mixed=[{'Date':'2026-12-16','code':'2330','action':'權息','cash':None}]
+    assert evaluation_ready(pred,ds,mixed)[0] is False

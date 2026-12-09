@@ -11,6 +11,17 @@ def move_year(d,year):
     value=date.fromisoformat(d)
     return date(year,value.month,min(value.day,calendar.monthrange(year,value.month)[1]))
 
+def evaluation_ready(pred,datasets,history):
+    """A morning snapshot cannot prove the final target day's cash events."""
+    start=date.fromisoformat(pred['start_date']);end=date.fromisoformat(pred['target_date'])
+    for year in range(start.year,end.year+1):
+        ds=datasets.get(f'exdiv_history_{year}',{});needed=min(end,date(year,12,31)).isoformat()
+        if ds.get('metadata',{}).get('coverage_end','')<needed:return False,'history_not_queried_through_target'
+    for event in history:
+        if event['code'] not in pred['issuer_coefficients'] or not pred['start_date']<event['Date']<=pred['target_date']:continue
+        if event.get('cash') is None and '息' in event.get('action',''):return False,'actual_mixed_action_cash_unknown'
+    return True,None
+
 def issuer_scenarios(history,companies,coefficients,start,end,announced,min_years=3):
     start=date.fromisoformat(start);end=date.fromisoformat(end);years=sorted({int(r['Date'][:4]) for r in history})
     index={}
@@ -82,6 +93,9 @@ def run(ledger,datasets,frames,futures,dividend_basis,at=None):
     base=str(frames['TAIEX'].iloc[-1]['date']) if 'TAIEX' in frames else None
     for pred in ledger.records('issuer_dividend_shadow'):
         if not base or pred['target_date']>base or ledger.has_key('issuer_dividend_evaluation',pred['_id']):continue
+        ready,reason=evaluation_ready(pred,datasets,history)
+        if not ready:
+            ledger.append('issuer_dividend_evaluation_block',pred['_id'],{'forecast_id':pred['_id'],'at':at,'reason':reason});continue
         coeff=pred['issuer_coefficients'];actual=0.
         for event in history:
             if event['code'] not in coeff or event.get('cash') is None or not pred['start_date']<event['Date']<=pred['target_date']:continue
