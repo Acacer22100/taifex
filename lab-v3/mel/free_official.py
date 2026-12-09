@@ -149,6 +149,22 @@ def parse_options_daily(text,base):
     if not out:raise ValueError('no TXO dated daily rows')
     return out
 
+def parse_block_daily(text,base):
+    reader=csv.DictReader(io.StringIO(text.lstrip('\ufeff')))
+    if not {'交易日期','契約','到期月份(週別)','成交數量','交易時段'}.issubset(reader.fieldnames or []):raise ValueError('block trade schema mismatch')
+    out=[]
+    for raw in reader:
+        raw={str(k).strip():str(v or '').strip() for k,v in raw.items()}
+        if raw['契約'] not in ['TX','MTX','TMF','TXO']:continue
+        d=clean_date(raw['交易日期']);volume=num(raw['成交數量'])
+        if d!=base or volume is None or volume<0:raise ValueError('block trade date or volume mismatch')
+        if raw['交易時段'] not in ['一般','盤後']:raise ValueError('unknown block session')
+        out.append({'Date':d,'product':raw['契約'],'contract':raw['到期月份(週別)'],
+          'strike':num(raw.get('履約價格')) if raw['契約']=='TXO' else 0.,
+          'kind':raw.get('買/賣權') if raw['契約']=='TXO' else '',
+          'volume':volume,'session':raw['交易時段'],'executable':False})
+    return out
+
 def reference_rate(dataset,base,expiry,at):
     result={'annual_rate':None,'status':'unavailable','reason':'rate_source_missing','risk_free':False,
       'interpretation':'unsecured interbank reference, not account funding cost','interpolation':None}
@@ -171,11 +187,11 @@ def reference_rate(dataset,base,expiry,at):
 
 def collect(ledger,fetch,cal,deadline):
     status={};base=cal.expected_close_date(aware(now()));today=now()[:10]
-    def acquire(key,url,parse,**options):
+    def acquire(key,url,parse,metadata=None,**options):
         if time.monotonic()>=deadline:status[key]={'status':'deferred','reason':'acquisition_deadline'};return
         try:
             values=fetch.get(url,key,max_attempts=2,**options);rows=parse(values)
-            identity=save_dataset(ledger,key,rows,metadata={'url':url,'first_observed_only':True})
+            identity=save_dataset(ledger,key,rows,metadata=dict({'url':url,'first_observed_only':True},**(metadata or {})))
             status[key]={'status':'ok','rows':len(rows),'record_id':identity}
         except Exception as e:status[key]={'status':'failed','error':str(e)}
     acquire('company_shares',SHARES,parse_shares)
@@ -185,6 +201,8 @@ def collect(ledger,fetch,cal,deadline):
     acquire('market_halts','https://openapi.twse.com.tw/v1/exchangeReport/TWTAWU',lambda x:x)
     d=base.replace('-','/')
     acquire('options_dated',f'https://www.taifex.com.tw/cht/3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate={d}&queryEndDate={d}',lambda x:parse_options_daily(x,base),json_data=False,encoding='cp950')
+    acquire('block_trades_dated',f'https://www.taifex.com.tw/cht/3/dlProductOrderDown?queryStartDate={d}&queryEndDate={d}',lambda x:parse_block_daily(x,base),
+      metadata={'base_date':base,'quantity_convention':'official one-sided contracts; no division by two'},json_data=False,encoding='cp950')
     rate_issues=[]
     acquire('money_market_rates',CBC_CSV,lambda text:parse_money_rates(text,rate_issues),json_data=False,encoding='utf-8-sig')
     if rate_issues:
@@ -260,7 +278,7 @@ def report(ledger,datasets,frames,futures,at=None):
         if chosen['annual_rate'] is not None:
             spot=float(frames['TAIEX'].iloc[-1]['close']);chosen['simple_carry_reference_points']=spot*chosen['annual_rate']*chosen['days']/365
         rates.append(chosen)
-    keys=['company_shares','dividend_decisions','capital_reductions','market_halts','stock_daily_prices','options_dated','money_market_rates','overnight_rates','taibor_rates','official_fees']
+    keys=['company_shares','dividend_decisions','capital_reductions','market_halts','stock_daily_prices','options_dated','block_trades_dated','money_market_rates','overnight_rates','taibor_rates','official_fees']
     coverage=[]
     for key in keys:
         ds=datasets.get(key,{})

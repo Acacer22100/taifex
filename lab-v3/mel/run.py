@@ -254,7 +254,7 @@ def build(run_research=False):
     from .issuer_dividends import run as issuer_report
     public_sources=free_report(ledger,datasets,frames,futures)
     intraday=intraday_report(ledger)
-    intraday['daily_reconciliation']=reconcile(intraday,futures,options)
+    intraday['daily_reconciliation']=reconcile(intraday,futures,options,datasets.get('block_trades_dated'))
     issuer_dividends=issuer_report(ledger,datasets,frames,futures,dividend_basis)
     divs=[]
     for r in datasets.get('dividends',{}).get('rows',[]):

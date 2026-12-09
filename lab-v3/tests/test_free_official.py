@@ -42,6 +42,18 @@ def test_cbc_month_markers_are_quarantined_and_stale_references_are_blocked():
     result=reference_rate({'rows':rows,'retrieved_at':'2026-12-09T10:00:00+08:00'},'2026-12-08','2026-12-09','2026-12-09T11:00:00+08:00')
     assert result['annual_rate'] is None and result['reason']=='stale_rate'
 
+def test_empty_block_report_date_remains_distinct_and_block_volume_is_one_sided(tmp_path):
+    from mel.core import Ledger
+    from mel.domains import save_dataset
+    from mel.free_official import parse_block_daily
+    header='交易日期,契約,到期月份(週別),履約價格,買/賣權,成交數量,最高成交價,最低成交價,交易時段\n'
+    rows=parse_block_daily(header+'2026/12/09,TX,202612,-,-,1200,38602,38500,一般\n','2026-12-09')
+    assert rows[0]['volume']==1200
+    db=Ledger(tmp_path/'blocks.sqlite')
+    a=save_dataset(db,'block_trades_dated',[],metadata={'base_date':'2026-12-08'})
+    b=save_dataset(db,'block_trades_dated',[],metadata={'base_date':'2026-12-09'})
+    assert a!=b
+
 def test_large_raw_backfill_is_partitioned_and_manifest_remains_verifiable(tmp_path,monkeypatch):
     import gzip,hashlib,json,os,zipfile
     import mel.core as core

@@ -50,3 +50,15 @@ def test_options_listing_uses_24_hour_release_clock():
     def listing(clock):return f'<tr><td>2026/12/09 {clock}</td><td>{url}</td></tr>'
     assert discover_files(listing('16:39:37'),'options','2026-12-09')[0]['final_day_file']
     assert not discover_files(listing('05:15:00'),'options','2026-12-09')[0]['final_day_file']
+
+def test_independent_block_volume_explains_daily_difference_without_altering_ticks():
+    from mel.intraday import reconcile
+    bar={'family':'futures','trade_date':'2026-12-09','product':'TX','contract':'202612','kind':'','strike':0.,'session':'一般','volume':60900}
+    daily=dict(bar,date='2026-12-09',volume=62100)
+    blocks={'_id':'fixture','metadata':{'base_date':'2026-12-09'},'rows':[dict(bar,Date='2026-12-09',volume=1200)]}
+    r=reconcile({'latest_futures':[bar],'latest_options_active_sample':[]},[daily],{},blocks)
+    assert r['matched']==1 and r['differences']==0
+    assert r['comparisons'][0]['raw_difference']==-1200 and bar['volume']==60900
+    blocks['metadata']['base_date']='2026-12-08'
+    r=reconcile({'latest_futures':[bar],'latest_options_active_sample':[]},[daily],{},blocks)
+    assert r['differences']==1 and r['comparisons'][0]['block_volume'] is None

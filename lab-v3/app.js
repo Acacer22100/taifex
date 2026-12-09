@@ -1,7 +1,7 @@
 'use strict';
 function publicdata(){
  const s=D.public_sources||{}, i=D.intraday_research||{}, c=i.collection||{}, issuer=D.issuer_dividends||{}, coverage=i.coverage||[];
- const labels={company_shares:'上市公司股數',dividend_decisions:'股利決議',capital_reductions:'減資／換股',market_halts:'停止／恢復買賣',stock_daily_prices:'個股日收盤',options_dated:'指定日期選擇權日行情',money_market_rates:'央行拆款歷史',overnight_rates:'央行近期隔夜拆款',taibor_rates:'銀行公會 TAIBOR',official_fees:'期交所費率'};
+ const labels={company_shares:'上市公司股數',dividend_decisions:'股利決議',capital_reductions:'減資／換股',market_halts:'停止／恢復買賣',stock_daily_prices:'個股日收盤',block_trades_dated:'指定日期鉅額成交',options_dated:'指定日期選擇權日行情',money_market_rates:'央行拆款歷史',overnight_rates:'央行近期隔夜拆款',taibor_rates:'銀行公會 TAIBOR',official_fees:'期交所費率'};
  return title('FREE OFFICIAL DATA','免費官方資料與盤後逐筆','自動保存原始來源及首次取得時間。成交研究、期限利率參考與未驗證的股利候選各自標明資料界線。')+
  `<div class="grid four">${metric('公司股數觀測',n(s.share_count,0),esc(s.share_observation_date))}${metric('已保存逐筆日檔',n(coverage.length,0),'期貨／選擇權各自計數')}${metric('分鐘成交 K 線',n(i.minute_rows,0),'日夜盤分開；無成交分鐘不補值')}${metric('補檔待處理',n(c.backfill_pending_files,0),esc(c.status||'尚未蒐集'))}</div>`+
  notice(`最近完整成交日：期貨 ${esc(i.latest_dates?.futures)}／選擇權 ${esc(i.latest_dates?.options)}。${c.backfill_pending_files?'排程將續跑補檔；':'已完成目前列出的完整日檔；'}盤後逐筆不含即時雙邊報價與委託簿，紙上成交維持未啟用。`)+
@@ -12,7 +12,7 @@ function publicdata(){
  `<div class="section-head"><h2>最新期貨分鐘成交摘要</h2><span>成交價路徑；同秒依原檔順序</span></div>`+
  table(['交易日','商品','契約','時段','開','高','低','收','口數','有成交分鐘','最大無成交間隔（分）','相鄰分鐘 RV'],(i.latest_futures||[]).map(r=>[r.trade_date,r.product,r.contract,r.session,n(r.open),n(r.high),n(r.low),n(r.close),n(r.volume,0),n(r.minute_rows,0),n(r.max_no_trade_gap_minutes,0),n(r.adjacent_minute_rv,8)]))+
  `<div class="section-head"><h2>與官方日行情核對</h2><span>${n(i.daily_reconciliation?.matched,0)} 筆相符／${n(i.daily_reconciliation?.differences,0)} 筆差異</span></div>`+
- table(['商品／契約','時段','履約價／類型','逐筆口數','官方日口數','差額'],(i.daily_reconciliation?.comparisons||[]).map(r=>[esc(r.product+' '+r.contract),r.session,r.kind?n(r.strike,0)+' '+r.kind:'—',n(r.tick_volume,0),n(r.official_daily_volume,0),n(r.difference,0)]))+
+ table(['商品／契約','時段','履約價／類型','逐筆口數','官方日口數','官方鉅額口數','扣除鉅額後差額'],(i.daily_reconciliation?.comparisons||[]).map(r=>[esc(r.product+' '+r.contract),r.session,r.kind?n(r.strike,0)+' '+r.kind:'—',n(r.tick_volume,0),n(r.official_daily_volume,0),n(r.block_volume,0),n(r.difference,0)]))+
  `<div class="section-head"><h2>歷史成交觸價診斷</h2><span>以每日近月開盤價為基準；非前瞻機率</span></div>`+
  table(['商品','歷史日盤數','曾高於開盤 1% 的樣本比例','曾低於開盤 1% 的樣本比例'],(i.historical_touch_diagnostics||[]).map(r=>[r.product,r.sessions,pct(r.observed_above_1pct_frequency),pct(r.observed_below_1pct_frequency)]))+
  `<div class="section-head"><h2>逐公司未公告股利影子候選</h2><span>完整未來股利總額：未知</span></div>`+

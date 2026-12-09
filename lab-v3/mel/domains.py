@@ -53,7 +53,7 @@ def latest(ledger,source):
 def save_dataset(ledger,source,rows,at=None,metadata=None):
     # Unchanged large datasets are not duplicated; each HTTP acquisition still has a snapshot.
     prior=latest(ledger,source)
-    if prior and digest(prior['rows'])==digest(rows):return prior['_id']
+    if prior and digest(prior['rows'])==digest(rows) and prior.get('metadata',{})==(metadata or {}):return prior['_id']
     return ledger.append('dataset',source,{'source':source,'rows':rows,'retrieved_at':at or now(),
       'historical_publication_verified':False,'metadata':metadata or {}})
 

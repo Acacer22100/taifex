@@ -174,7 +174,7 @@ def collect(ledger,fetch,cal,deadline,root=None):
     ledger.append('intraday_collection',now(),result);write_json(root/'reports/intraday-collection.json',result)
     return result
 
-def reconcile(intraday,futures,options):
+def reconcile(intraday,futures,options,blocks=None):
     """Independent daily totals. Differences remain visible and never become fills."""
     daily={('futures',r['date'],r['product'],r['contract'],'',0.,r['session']):r for r in futures}
     daily.update({('options',r['date'],'TXO',r['contract'],r['kind'],float(r['strike']),r['session']):r for r in options.get('chain',[]) if r.get('strike') is not None})
@@ -183,13 +183,18 @@ def reconcile(intraday,futures,options):
         key=(row['family'],row['trade_date'],row['product'],row['contract'],row['kind'],float(row['strike']),row['session'])
         reference=daily.get(key)
         if reference is None or reference.get('volume') is None:continue
-        delta=row['volume']-reference['volume']
+        raw_delta=row['volume']-reference['volume'];block_volume=None
+        if blocks and blocks.get('metadata',{}).get('base_date')==row['trade_date']:
+            block_volume=sum(r['volume'] for r in blocks['rows'] if (r['Date'],r['product'],r['contract'],r['kind'],float(r['strike'] or 0),r['session'])==key[1:])
+        delta=raw_delta+(block_volume or 0)
         comparisons.append({'family':row['family'],'trade_date':row['trade_date'],'product':row['product'],
           'contract':row['contract'],'kind':row['kind'],'strike':row['strike'],'session':row['session'],
-          'tick_volume':row['volume'],'official_daily_volume':reference['volume'],'difference':delta,
-          'status':'matched' if abs(delta)<1e-9 else 'difference_requires_review','source_record_id':reference.get('source_record_id')})
-    return {'comparisons':comparisons,'matched':sum(x['status']=='matched' for x in comparisons),
-      'differences':sum(x['status']!='matched' for x in comparisons),'execution_claim':False}
+          'tick_volume':row['volume'],'official_daily_volume':reference['volume'],'block_volume':block_volume,
+          'raw_difference':raw_delta,'difference':delta,'block_source_record_id':(blocks or {}).get('_id') if block_volume is not None else None,
+          'status':('matched_after_block_exclusion' if block_volume else 'matched') if abs(delta)<1e-9 else 'difference_requires_review','source_record_id':reference.get('source_record_id')})
+    return {'comparisons':comparisons,'matched':sum(x['status'].startswith('matched') for x in comparisons),
+      'differences':sum(not x['status'].startswith('matched') for x in comparisons),'execution_claim':False,
+      'convention':'official rolling ticks exclude block trades; independently subtract dated official one-sided block volumes from daily totals'}
 
 def report(ledger,at=None):
     at=at or now();current={}
