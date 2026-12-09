@@ -1,1 +1,1 @@
-{"at":"2026-12-09T21:06:07.969587+08:00","available_closed_files":60,"backfill_pending_files":1,"base_date":"2026-12-09","errors":[],"expected_files":60,"new_archives":14,"pending":[{"family":"options","trade_date":"2026-10-29"}],"status":"backfill_pending"}
+{"at":"2026-12-09T21:12:42.800660+08:00","available_closed_files":60,"backfill_pending_files":0,"base_date":"2026-12-09","errors":[],"expected_files":60,"new_archives":1,"pending":[],"status":"ready"}
