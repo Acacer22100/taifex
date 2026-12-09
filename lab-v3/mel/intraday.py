@@ -27,6 +27,9 @@ def discover_files(html,family,base_date):
         final=False
         if clock:
             hour=int(clock[2])%12+(12 if clock[1].upper()=='PM' else 0);final=hour>=15
+        else:
+            clock24=re.search(r'\d{4}/\d{1,2}/\d{1,2}\s+(\d{1,2}):\d{2}:\d{2}',text)
+            if clock24:final=15<=int(clock24[1])<=23
         out[d]={'family':family,'trade_date':d,'url':match[0],'final_day_file':final}
     if not out:raise ValueError('official 30-day archive listing missing')
     return sorted(out.values(),key=lambda r:r['trade_date'],reverse=True)[:30]

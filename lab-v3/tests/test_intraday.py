@@ -44,3 +44,9 @@ def test_morning_partial_archive_cannot_masquerade_as_completed_day():
     html=f'<table><tr><td>2026/12/08 AM 05:15:00</td><td>2026/12/08</td><td><input onclick="window.open(\'{url}\')"></td></tr></table>'
     files=discover_files(html,'futures','2026-12-08')
     assert len(files)==1 and files[0]['final_day_file'] is False
+
+def test_options_listing_uses_24_hour_release_clock():
+    url='https://www.taifex.com.tw/file/taifex/Dailydownload/OptionsDailydownloadCSV/OptionsDaily_2026_12_09.zip'
+    def listing(clock):return f'<tr><td>2026/12/09 {clock}</td><td>{url}</td></tr>'
+    assert discover_files(listing('16:39:37'),'options','2026-12-09')[0]['final_day_file']
+    assert not discover_files(listing('05:15:00'),'options','2026-12-09')[0]['final_day_file']
