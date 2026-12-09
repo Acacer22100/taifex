@@ -34,6 +34,12 @@ def test_completed_batch_skips_and_missing_forecast_retries():
     with pytest.raises(ValueError,match='missing'):
         finish(state,plan(at,state,broken,cal()),broken,cal(),at)
 
+def test_public_backfill_resumes_after_healthy_forecast_without_repeating_full_collection():
+    at=datetime.fromisoformat('2026-12-08T19:00:00+08:00')
+    state={'collections':[{'slot':'2026-12-08:18:20'}],'research_dates':['2026-12-08']}
+    p=plan(at,state,public(),cal(),public_pending=True)
+    assert p['run'] and p['public_only'] and not p['vix_only'] and not p['research']
+
 
 def test_same_base_date_from_old_batch_does_not_hide_collection_slot():
     state={'collections':[{'slot':'2026-12-08:16:20'}],'research_dates':['2026-12-08']}

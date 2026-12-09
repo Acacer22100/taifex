@@ -19,7 +19,7 @@ concurrency:
 jobs:
   research:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: lab-v3
@@ -51,7 +51,7 @@ jobs:
       - name: Collect official data and publish forward forecasts
         if: steps.due.outputs.run == 'true'
         id: collect
-        run: python -m mel.run ${{ steps.due.outputs.vix_only == 'true' && '--vix-only' || '--collect' }}
+        run: python -m mel.run ${{ steps.due.outputs.public_only == 'true' && '--public-only' || steps.due.outputs.vix_only == 'true' && '--vix-only' || '--collect' }}
       - name: Bounded rotating candidate research
         if: steps.due.outputs.research == 'true'
         id: research

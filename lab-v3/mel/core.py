@@ -6,6 +6,7 @@ from pathlib import Path
 
 TPE=timezone(timedelta(hours=8))
 ROOT=Path(__file__).resolve().parents[1]
+RAW_ARCHIVE_MAX_BYTES=24_000_000
 
 def now(): return datetime.now(TPE).isoformat(timespec='microseconds')
 def canonical(obj): return json.dumps(obj,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False)
@@ -64,13 +65,21 @@ def _archive_raw(directory):
                     (raw/name).write_bytes(b)
     fresh=[p for p in raw.glob('*.gz') if p.name not in meta['files']]
     if fresh:
-        fresh=sorted(fresh,key=lambda p:p.name);name=datetime.now(TPE).strftime('%Y%m%d')+'-'+digest([p.name for p in fresh])[:16]+'.zip';stream=io.BytesIO()
-        with zipfile.ZipFile(stream,'w',compression=zipfile.ZIP_STORED) as z:
-            for p in fresh:
-                b=p.read_bytes()
-                if hashlib.sha256(gzip.decompress(b)).hexdigest()!=p.stem:raise ValueError('raw snapshot checksum mismatch before archival')
-                z.writestr(zipfile.ZipInfo(p.name,date_time=(1980,1,1,0,0,0)),b);meta['files'][p.name]=name
-        if not (directory/name).exists():atomic_bytes(directory/name,stream.getvalue())
+        # Tick backfills can exceed GitHub's per-file limit. Keep durable raw
+        # archives bounded; existing archives and their hashes remain immutable.
+        groups=[];group=[];size=0
+        for p in sorted(fresh,key=lambda p:p.name):
+            if group and size+p.stat().st_size>RAW_ARCHIVE_MAX_BYTES:groups.append(group);group=[];size=0
+            group.append(p);size+=p.stat().st_size
+        if group:groups.append(group)
+        for group in groups:
+            name=datetime.now(TPE).strftime('%Y%m%d')+'-'+digest([p.name for p in group])[:16]+'.zip';stream=io.BytesIO()
+            with zipfile.ZipFile(stream,'w',compression=zipfile.ZIP_STORED) as z:
+                for p in group:
+                    b=p.read_bytes()
+                    if hashlib.sha256(gzip.decompress(b)).hexdigest()!=p.stem:raise ValueError('raw snapshot checksum mismatch before archival')
+                    z.writestr(zipfile.ZipInfo(p.name,date_time=(1980,1,1,0,0,0)),b);meta['files'][p.name]=name
+            if not (directory/name).exists():atomic_bytes(directory/name,stream.getvalue())
         write_json(manifest,meta)
     return {'files':len(meta['files']),'archives':len(list(directory.glob('*.zip')))}
 
@@ -159,8 +168,9 @@ class Ledger:
 
 class Fetcher:
     def __init__(self,ledger,max_requests=300):self.ledger=ledger;self.count=0;self.max_requests=max_requests
-    def get(self,url,key,cache=False,json_data=True,method='GET',body=None,max_attempts=3,encoding=None):
+    def get(self,url,key,cache=False,json_data=True,method='GET',body=None,max_attempts=3,encoding=None,binary=False):
         import requests,time
+        if binary and cache:raise ValueError('binary snapshots do not use JSON cache')
         cachekey=url if method=='GET' else canonical([url,body])
         cachefile=ROOT/'data/cache'/f'{hashlib.sha256(cachekey.encode()).hexdigest()}.json'
         if cache and cachefile.exists():return json.loads(cachefile.read_text('utf8'))
@@ -174,7 +184,7 @@ class Fetcher:
                 r.raise_for_status(); b=r.content
                 if encoding:r.encoding=encoding
                 if len(b)>30_000_000:raise ValueError('response size exceeds 30MB')
-                value=r.json() if json_data else r.text
+                value=b if binary else r.json() if json_data else r.text
                 sha=hashlib.sha256(b).hexdigest(); raw=ROOT/'data/raw'/f'{sha}.gz';raw.parent.mkdir(parents=True,exist_ok=True)
                 if not raw.exists():atomic_bytes(raw,gzip.compress(b,mtime=0))
                 self.ledger.append('snapshot',key,{'source':key,'url':url,'method':method,'request_body':body,'retrieved_at':now(),'sha256':sha,'bytes':len(b),'path':str(raw.relative_to(ROOT)).replace('\\','/'),'publication_time':None,'status':'ok'})

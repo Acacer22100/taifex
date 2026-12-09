@@ -50,7 +50,7 @@ def vix_healthy(data,base):
             and isinstance(v.get('value'),(int,float)) and math.isfinite(v['value']) and v['value']>0)
 
 
-def plan(at,state,data,cal,force=False,vix_required=False):
+def plan(at,state,data,cal,force=False,vix_required=False,public_pending=False):
     at=aware(at);slot=latest_slot(at);key=slot.strftime('%Y-%m-%d:%H:%M')
     base=cal.expected_close_date(at)
     try:validate_public(data,base,cal);healthy=True
@@ -60,9 +60,10 @@ def plan(at,state,data,cal,force=False,vix_required=False):
     research=cal.is_open(at.date()) and at.hour>=16 and base not in state.get('research_dates',[])
     vix_ok=not vix_required or vix_healthy(data,base)
     return {'version':1,'planned_at':at.isoformat(),'slot':key,'expected_base_date':base,
-            'run':bool(force or not completed or not healthy or research or not vix_ok),'research':research,
+            'run':bool(force or not completed or not healthy or research or not vix_ok or public_pending),'research':research,
             'vix_required':vix_required,'vix_postconditions_passed_before_run':vix_ok,
-            'vix_only':bool(not force and completed and healthy and not research and not vix_ok),
+            'vix_only':bool(not force and completed and healthy and not research and not vix_ok and not public_pending),
+            'public_pending':public_pending,'public_only':bool(not force and completed and healthy and not research and vix_ok and public_pending),
             'forecast_postconditions_passed_before_run':healthy,'force':force,
             'schedule_guaranteed':False,'slots_taipei':['06:20','16:20','18:20']}
 
@@ -99,11 +100,13 @@ def main():
     if args.command=='plan':
         from .taiwan_vix import configuration,rights_reasons
         grant=configuration();vix_required=grant.get('enabled') is True and not rights_reasons(grant,at.isoformat())
-        p=plan(at,state,data,cal,force=args.event in ['push','workflow_dispatch'],vix_required=vix_required)
+        archive=read(ROOT/'reports/intraday-collection.json',{})
+        pending=not archive or archive.get('status')!='ready' or archive.get('base_date')!=cal.expected_close_date(at)
+        p=plan(at,state,data,cal,force=args.event in ['push','workflow_dispatch'],vix_required=vix_required,public_pending=pending)
         write_json(ROOT/'reports/scheduler-plan.json',p)
         if output:=os.environ.get('GITHUB_OUTPUT'):
             with open(output,'a',encoding='utf8') as handle:
-                handle.write(f"run={str(p['run']).lower()}\nresearch={str(p['research']).lower()}\nvix_only={str(p['vix_only']).lower()}\n")
+                handle.write(f"run={str(p['run']).lower()}\nresearch={str(p['research']).lower()}\nvix_only={str(p['vix_only']).lower()}\npublic_only={str(p['public_only']).lower()}\n")
         print(json.dumps(p));return
     p=read(ROOT/'reports/scheduler-plan.json',{})
     verified=ledger.verify()

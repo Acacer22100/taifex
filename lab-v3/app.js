@@ -1,4 +1,32 @@
 'use strict';
+function publicdata(){
+ const s=D.public_sources||{}, i=D.intraday_research||{}, c=i.collection||{}, issuer=D.issuer_dividends||{}, coverage=i.coverage||[];
+ const labels={company_shares:'上市公司股數',dividend_decisions:'股利決議',capital_reductions:'減資／換股',market_halts:'停止／恢復買賣',stock_daily_prices:'個股日收盤',options_dated:'指定日期選擇權日行情',money_market_rates:'央行拆款歷史',overnight_rates:'央行近期隔夜拆款',taibor_rates:'銀行公會 TAIBOR',official_fees:'期交所費率'};
+ return title('FREE OFFICIAL DATA','免費官方資料與盤後逐筆','自動保存原始來源及首次取得時間。成交研究、期限利率參考與未驗證的股利候選各自標明資料界線。')+
+ `<div class="grid four">${metric('公司股數觀測',n(s.share_count,0),esc(s.share_observation_date))}${metric('已保存逐筆日檔',n(coverage.length,0),'期貨／選擇權各自計數')}${metric('分鐘成交 K 線',n(i.minute_rows,0),'日夜盤分開；無成交分鐘不補值')}${metric('補檔待處理',n(c.backfill_pending_files,0),esc(c.status||'尚未蒐集'))}</div>`+
+ notice(`最近完整成交日：期貨 ${esc(i.latest_dates?.futures)}／選擇權 ${esc(i.latest_dates?.options)}。${c.backfill_pending_files?'排程將續跑補檔；':'已完成目前列出的完整日檔；'}盤後逐筆不含即時雙邊報價與委託簿，紙上成交維持未啟用。`)+
+ table(['官方資料','筆數','首次取得','狀態','來源'],(s.sources||[]).map(r=>[esc(labels[r.source]||r.source),n(r.rows,0),fmt(r.available_at),esc(r.status),r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">官方來源</a>`:'—']))+
+ `<div class="section-head"><h2>期限配對市場利率</h2><span>信用拆款參考 · 簡單 ACT/365 假設</span></div>`+
+ table(['商品／契約','到期','利率觀測日','天數','年率參考','夾住期限（日）','持有成本參考點數','狀態'],(s.rate_references||[]).map(r=>[esc(r.product+' '+r.contract),r.expiry,r.observation_date,n(r.days,0),pct(r.annual_rate,4),(r.bracket_days||[]).join(' / '),n(r.simple_carry_reference_points),esc(r.reason||r.source||r.status)]))+
+ notice('TAIBOR 採銀行公會公布的 fixing 歷史；月份期限以 30／60／90 日等近似，僅在兩個已觀測期限之間線性插值，不外推。它不是無風險零息曲線或本人資金成本，原有 0%／2%／4% 情境仍另列。')+
+ `<div class="section-head"><h2>最新期貨分鐘成交摘要</h2><span>成交價路徑；同秒依原檔順序</span></div>`+
+ table(['交易日','商品','契約','時段','開','高','低','收','口數','有成交分鐘','最大無成交間隔（分）','相鄰分鐘 RV'],(i.latest_futures||[]).map(r=>[r.trade_date,r.product,r.contract,r.session,n(r.open),n(r.high),n(r.low),n(r.close),n(r.volume,0),n(r.minute_rows,0),n(r.max_no_trade_gap_minutes,0),n(r.adjacent_minute_rv,8)]))+
+ `<div class="section-head"><h2>與官方日行情核對</h2><span>${n(i.daily_reconciliation?.matched,0)} 筆相符／${n(i.daily_reconciliation?.differences,0)} 筆差異</span></div>`+
+ table(['商品／契約','時段','履約價／類型','逐筆口數','官方日口數','差額'],(i.daily_reconciliation?.comparisons||[]).map(r=>[esc(r.product+' '+r.contract),r.session,r.kind?n(r.strike,0)+' '+r.kind:'—',n(r.tick_volume,0),n(r.official_daily_volume,0),n(r.difference,0)]))+
+ `<div class="section-head"><h2>歷史成交觸價診斷</h2><span>以每日近月開盤價為基準；非前瞻機率</span></div>`+
+ table(['商品','歷史日盤數','曾高於開盤 1% 的樣本比例','曾低於開盤 1% 的樣本比例'],(i.historical_touch_diagnostics||[]).map(r=>[r.product,r.sessions,pct(r.observed_above_1pct_frequency),pct(r.observed_below_1pct_frequency)]))+
+ `<div class="section-head"><h2>逐公司未公告股利影子候選</h2><span>完整未來股利總額：未知</span></div>`+
+ table(['首次發出','契約／目標日','歷史年數','已建模公司','未建模公司','正式啟用'],(issuer.forecasts||[]).map(r=>[fmt(r.issued_at),esc(r.contract+' / '+r.target_date),r.samples?.length||0,r.modeled_issuers,r.unmodeled_issuer_count,'否']))+
+ notice((issuer.limitations||[]).map(esc).join('；'))+
+ `<div class="section-head"><h2>股數、公司行動與制度稽核</h2><span>普通股股數未認證為指數有效股數</span></div>`+
+ table(['公司','停止買賣','恢復買賣','換股比例','每股退還現金'],(s.capital_reductions||[]).map(r=>[esc(r.code+' '+r.name),r.halt_date,r.resume_date,n(r.share_exchange_ratio,4),n(r.cash_return_per_share,4)]))+
+ table(['交易所費率項目','官方欄位（原表順序）'],(s.fee_rows||[]).map(r=>[esc(r.product_label),r.official_cells.map(esc).join(' · ')]))+
+ `<p class="small">已保存年度行事曆：${(s.calendar_coverage||[]).map(r=>r.year).join('、')||'尚無'}；歷史規格生效日、較早特殊休市與本人券商費用仍待核對。</p>`+
+ notice([...(s.limitations||[]),...(i.limitations||[])].map(esc).join('；'))+
+ `<div class="section-head"><h2>可重現檔案</h2><span>原始檔雜湊與補檔狀態保留</span></div>`+
+ `<p><a href="reports/public-sources.json">來源與利率報告</a> · <a href="reports/intraday-research.json">逐筆研究與差異報告</a> · <a href="reports/issuer-dividends.json">股利影子候選</a> · <a href="docs/COMPLETION_CHECKLIST.md">固定勾選清單</a></p>`+
+ table(['交易日','種類','原始成交列','分鐘列','資料'],coverage.slice().reverse().map(r=>[r.trade_date,r.family,n(r.raw_selected_rows,0),n(r.minute_rows,0),`<a href="${esc(r.minute_path)}">Parquet</a>`]));
+}
 let D=window.MEL_DATA;
 let pendingData=null;
 let privateVix=null;
@@ -6,7 +34,7 @@ const $=s=>document.querySelector(s), esc=x=>String(x??'—').replace(/[&<>"']/g
 const n=(x,d=2)=>x===null||x===undefined||!Number.isFinite(Number(x))?'—':Number(x).toLocaleString('zh-TW',{maximumFractionDigits:d,minimumFractionDigits:d});
 const pct=(x,d=1)=>x==null?'—':n(x*100,d)+'%';
 const fmt=x=>x?new Date(x).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}):'尚未開始';
-const pages=[['overview','市場總覽'],['distribution','價格機率分布'],['futures','期貨研究'],['options','選擇權鏈'],['calculator','選擇權策略計算器'],['paths','收盤路徑與結算'],['volatility','波動率研究'],['events','除權息與制度事件'],['factors','十大市場因子'],['models','模型競技場'],['strategies','策略與風險'],['evolution','自主進化研究中心'],['experiment','180 天實驗'],['health','系統健康'],['evidence','資料與驗證']];
+const pages=[['overview','市場總覽'],['distribution','價格機率分布'],['futures','期貨研究'],['options','選擇權鏈'],['calculator','選擇權策略計算器'],['paths','收盤路徑與結算'],['volatility','波動率研究'],['events','除權息與制度事件'],['factors','十大市場因子'],['models','模型競技場'],['strategies','策略與風險'],['evolution','自主進化研究中心'],['experiment','180 天實驗'],['publicdata','免費官方資料'],['health','系統健康'],['evidence','資料與驗證']];
 const title=(en,zh,sub)=>`<p class="eyebrow">${en}</p><h1 class="page-title">${zh}</h1><p class="page-subtitle">${sub}</p>`;
 const notice=(s,w=false)=>`<div class="notice ${w?'warning':''}">${s}</div>`;
 const metric=(label,value,meta='')=>`<article class="card"><div class="metric-label">${label}</div><div class="metric-value">${value}</div><div class="metric-meta">${meta}</div></article>`;
@@ -62,7 +90,7 @@ function evolution(){const o=D.operations,a=D.adaptive_research;return evolution
 function health(){const o=D.operations;return healthBase()+(o?'<div class="section-head"><h2>資源與下次預計執行</h2><span>GitHub 可能排隊延遲</span></div>'+table(['項目','目前狀態'],[['資料容量',n(o.resource.data_bytes/1e6,1)+' / '+n(o.resource.limit_bytes/1e6,0)+' MB'],['單輪請求上限',n(o.resource.max_requests,0)],['單輪研究秒數上限',n(o.resource.max_cycle_seconds,0)],['資源檢查',esc(o.resource.status)],['下次名義排程',o.nominal_next_runs_taipei.map(t=>fmt(t)).join('<br>')],['模型監測',o.model_monitor.warnings.length?'前瞻樣本不足以判定退化':'依各目標獨立監測']]):'');}
 function paths(){const p=D.path_research,s=D.settlement_research;return title('DAILY PATHS & FINAL SETTLEMENT','收盤路徑與官方最後結算','兩種獨立研究目標：每日收盤路徑，以及實際契約的官方最後結算價。')+notice('所有數值目前用於影子研究。收盤路徑沒有盤中最高／最低資訊，也不保證停損成交；最後結算模型不以普通收盤價替代。',true)+(p?'<div class="section-head"><h2>每日收盤區塊路徑</h2></div>'+researchStates(p.states)+table(['期限','門檻點位','期間收盤曾高於','期末收盤高於','期間收盤曾低於'],p.forecasts.flatMap(f=>f.summary.map(x=>['T+'+f.horizon,n(x.barrier,0),pct(x.close_above_probability),pct(x.endpoint_above_probability),pct(x.close_below_probability)])))+table(['期限','不重疊樣本外觀察','期末 90% 涵蓋率','保留集開始'],p.backtests.map(x=>['T+'+x.horizon,n(x.n,0),pct(x.coverage90),esc(x.holdout_from)])):'')+(s?'<div class="section-head"><h2>獨立官方最後結算模型</h2><span>月／週三／週五契約分開</span></div>'+table(['官方歷史類型','實際結算筆數'],s.coverage.map(x=>[x.kind==='option'?'臺指選擇權':'臺股指數期貨',n(x.rows,0)]))+table(['契約','種類','狀態／原因'],s.states.map(x=>[esc(x.contract),x.kind==='option'?'選擇權':'指數期貨',esc(stateName(x.status))+(x.reason?'<br>'+esc(x.reason):'')]))+table(['種類／契約','目標結算日','剩餘交易日','預期官方結算','上漲機率','P05–P95'],s.forecasts.map(x=>[esc(x.kind+' / '+x.contract),esc(x.target_date),n(x.remaining_sessions,0),n(x.expected_price),pct(x.p_up),n(x.quantiles.P05)+'–'+n(x.quantiles.P95)]))+notice('這是尚未通過前瞻校準的結算 P 影子估計。即使有完整歷史與數學分布，也不開啟可交易期望值或晉升資格。'):'');}
 
-const renderers={paths,factors,overview,distribution,futures,options,calculator,volatility,events,models,strategies,evolution,experiment,health,evidence};
+const renderers={publicdata,paths,factors,overview,distribution,futures,options,calculator,volatility,events,models,strategies,evolution,experiment,health,evidence};
 function render(){if(pendingData){D=pendingData;pendingData=null;$('#footer-date').textContent='上游資料更新 '+fmt(D.generated_at);}if(!D){$('#main').innerHTML=notice('尚無已保存資料。請檢查資料管線。',true);return;}let page=location.hash.slice(1)||'overview';if(!renderers[page])page='overview';$('#main').innerHTML=renderers[page]();document.title=pages.find(x=>x[0]===page)[1]+'｜Market Evolution Lab';document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+page));document.body.classList.remove('nav-open');if(page==='distribution'){$('#dist-h').onchange=drawDistribution;$('#dist-symbol').onchange=drawDistribution;drawDistribution();$('#query-prob').onclick=()=>{const f=forecast(Number($('#dist-h').value),$('#dist-symbol').value);if(!f)return;const raw=$('#prob-low').value;if(!raw){$('#prob-result').textContent='請先輸入點位。';return;}const low=Number(raw),rawHigh=$('#prob-high').value,high=rawHigh?Number(rawHigh):null;if(!Number.isFinite(low)||high!==null&&(!Number.isFinite(high)||high<low)){$('#prob-result').textContent='請輸入有效區間，且上界不得小於下界。';return;}const s=f.endpoint_samples,v=s.filter(x=>high===null?x>low:x>=low&&x<=high).length/s.length;$('#prob-result').textContent=(high===null?'期末高於 '+n(low):'期末位於 '+n(low)+'–'+n(high))+'：'+pct(v);};}if(page==='options'){$('#chain-contract').onchange=drawChain;$('#chain-session').onchange=drawChain;$('#chain-kind').onchange=drawChain;drawChain();}if(page==='calculator'){legs=[{id:++legId,kind:'C',strike:Math.round((D.latest.TAIEX?.close||100)/100)*100,premium:0,quantity:1}];drawLegs();$('#add-leg').onclick=()=>{legs.push({id:++legId,kind:'C',strike:legs[0]?.strike||100,premium:0,quantity:1});drawLegs();};$('#calc-payoff').onclick=calculatePayoff;}bindVixImport();window.scrollTo(0,0);}
 $('#nav').innerHTML=pages.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('');$('#menu').onclick=()=>document.body.classList.toggle('nav-open');if(D){$('#maturity').textContent=D.maturity+' · 基準研究';$('#footer-date').textContent='資料匯出 '+fmt(D.generated_at);}window.addEventListener('hashchange',render);render();
 

@@ -99,7 +99,9 @@ def verify_shadows(ledger,frames):
           'actual_return':ret,'absolute_return_error':abs(ret-pred['amplitude_expected_return']),'brier':(prob-int(ret>0))**2,'verified_at':now(),'research_type':'true_forward_shadow'})
 
 def option_research(datasets,cal,spot):
-    raw=datasets.get('options',{}).get('rows',[]);rows=[];forward={};groups={}
+    candidates=[datasets[k] for k in ['options','options_dated'] if datasets.get(k,{}).get('rows')]
+    chosen=max(candidates,key=lambda ds:max(day(r['Date']) for r in ds['rows']),default={})
+    raw=chosen.get('rows',[]);rows=[];forward={};groups={}
     for r in raw:
         if r.get('Contract')!='TXO':continue
         try:expiry=cal.expiry(r['ContractMonth(Week)'])
@@ -112,6 +114,7 @@ def option_research(datasets,cal,spot):
           'close':num(r.get('Close')),'quote_valid_for_research':good,'executable':False,
           'quote_timestamp':None,'iv':None,'greeks':None,'expected_pnl':None,
           'quality':'daily closing quote; no quote timestamp or execution evidence'}
+        row['source_record_id']=chosen.get('_id')
         rows.append(row)
         if good and expiry and strike:
             groups.setdefault((row['date'],row['contract'],row['session']),{}).setdefault(strike,{})[row['kind']]=row
@@ -246,6 +249,13 @@ def build(run_research=False):
     source_checks={r['source']:r['retrieved_at'] for r in ledger.records('snapshot')}
     dividend_basis=build_dividend_basis(datasets,frames,futures,source_checks=source_checks,
       expected_date=cal.expected_close_date(datetime.now(TPE)))
+    from .free_official import report as free_report
+    from .intraday import report as intraday_report, reconcile
+    from .issuer_dividends import run as issuer_report
+    public_sources=free_report(ledger,datasets,frames,futures)
+    intraday=intraday_report(ledger)
+    intraday['daily_reconciliation']=reconcile(intraday,futures,options)
+    issuer_dividends=issuer_report(ledger,datasets,frames,futures,dividend_basis)
     divs=[]
     for r in datasets.get('dividends',{}).get('rows',[]):
         try:d=day(r['Date'])
@@ -287,6 +297,8 @@ def build(run_research=False):
     risk=risk_gate({});ledger.append('paper_decision',now(),dict(risk,at=now(),reason='基準尚無前瞻優勢與成交證據；保留不交易'))
     sources=[]
     runs=ledger.records('collection_run');last_source_status=runs[-1].get('status',{}) if runs else {}
+    free_runs=ledger.records('public_collection_run')
+    if free_runs:last_source_status=dict(last_source_status,**free_runs[-1].get('status',{}))
     for source,ds in datasets.items():
         rows=ds['rows'];dates=[]
         if isinstance(rows,list):
@@ -320,6 +332,7 @@ def build(run_research=False):
       'sources':sources,'source_failures':ledger.records('source_failure')[-20:],'integrity':ledger.verify(),'guard_hashes':guards,
       'futures':futures,'futures_history':futures_history,'options':options,'dividends':divs,'dividend_total':None,
       'dividend_basis':dividend_basis,
+      'public_sources':public_sources,'intraday_research':intraday,'issuer_dividends':issuer_dividends,
       'routes':{'A':'direct price-index empirical forecast active','B':'direct total-return empirical forecast active','C':'seasonal index-adjustment shadow pipeline active; formal constituent decomposition unvalidated'},
       'backtests':bt,'evaluations':ledger.records('evaluation'),'shadow_forecasts':ledger.records('shadow_forecast'),
       'shadow_evaluations':ledger.records('shadow_evaluation'),'experiments':experiments,'champion':p['initial_champion'],
@@ -352,7 +365,8 @@ def build(run_research=False):
     return data
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--collect',action='store_true');parser.add_argument('--research',action='store_true');parser.add_argument('--vix-only',action='store_true');a=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--collect',action='store_true');parser.add_argument('--research',action='store_true');parser.add_argument('--vix-only',action='store_true');parser.add_argument('--public-only',action='store_true');a=parser.parse_args()
+    if a.public_only and (a.collect or a.research or a.vix_only):parser.error('--public-only is a separate bounded refresh')
     if a.vix_only:
         if a.collect or a.research:parser.error('--vix-only is a separate bounded refresh')
         from .taiwan_vix import collect as collect_vix
@@ -363,18 +377,25 @@ def main():
         collect_vix(vix_ledger,Fetcher(vix_ledger,4))
         vix_ledger.db.close()
         build(False);return
-    if a.collect:
+    if a.collect or a.public_only:
         from .operations import resource_check
         resources=resource_check(Ledger(),policy())
         if resources['status']!='ok':raise RuntimeError('resource stop before network acquisition')
         from .collect import collect
         acquisition_deadline=time.monotonic()+policy()['research']['max_cycle_seconds']
-        used=collect()
+        used=collect() if a.collect else 0
         from .futures_history import collect as collect_futures
         remaining=policy()['research']['max_requests']-used
-        for product,start in [('MTX',date.today().year),('TMF',2024),('TX',2006)]:
+        for product,start in ([('MTX',datetime.now(TPE).year),('TMF',2024),('TX',2006)] if a.collect else []):
             if remaining<=0 or time.monotonic()>=acquisition_deadline:break
             remaining-=collect_futures(start,product,max_requests=remaining,deadline=acquisition_deadline)
+        from .core import Fetcher
+        from .free_official import collect as collect_public
+        from .intraday import collect as collect_intraday
+        public_ledger=Ledger();fetch=Fetcher(public_ledger,max(0,remaining));cal=Calendar(public_ledger.records('calendar'))
+        collect_public(public_ledger,fetch,cal,acquisition_deadline)
+        collect_intraday(public_ledger,fetch,cal,acquisition_deadline)
+        public_ledger.db.close()
     build(a.research)
 
 if __name__=='__main__':main()

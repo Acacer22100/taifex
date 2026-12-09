@@ -5,7 +5,7 @@ import math
 import numpy as np,pandas as pd
 from .core import now,day,num,digest,TPE
 
-VERSION='ten-domains-v2'
+VERSION='ten-domains-v3'
 DOMAIN_NAMES=['新聞事件','國際市場','法人籌碼','技術分析','市場情緒','資金流向','總體經濟','企業基本面','除權息與市場結構','衍生性商品']
 
 def aware(s):
@@ -54,7 +54,7 @@ def med(values):
     return float(np.median(good)) if good else None
 
 def compute(ledger,datasets,frames,cal,options=None,cutoff=None):
-    cutoff=cutoff or now();at=aware(cutoff).astimezone(TPE);rows=[];events=[]
+    cutoff=cutoff or now();at=aware(cutoff).astimezone(TPE);rows=[];events=[];datasets=dict(datasets)
     def source(key):return datasets.get(key,{})
     def data(key):
         values=source(key).get('rows',[])
@@ -178,6 +178,20 @@ def compute(ledger,datasets,frames,cal,options=None,cutoff=None):
     if options:
         ivs=[r['iv'] for r in options.get('chain',[]) if r.get('iv') is not None and r.get('session')=='一般']
         add('txo_iv_median_scenario','衍生性商品',med(ivs),'options',formula='unweighted valid Black76 IV median under r=0 scenario',notes='不同到期的市場狀態代理；不是單一期限 RV 或 TAIWAN VIX')
+    fixing=max((r for r in data('taibor_rates') if base_date and r['Date']<=base_date),key=lambda r:r['Date'],default={})
+    for tenor in [7,30,90]:
+        value=fixing.get('tenor_percent',{}).get(str(tenor))
+        add(f'taibor_{tenor}d_reference','總體經濟',value/100 if value is not None else None,'taibor_rates',fixing.get('Date'),
+          formula='published TAIBOR fixing percent / 100',notes='信用拆款期限參考；非無風險零息利率；首次觀測前不回填')
+    archives=[r for r in ledger.records('intraday_archive') if r.get('family')=='futures' and aware(r['available_at'])<=at and r['trade_date']<=at.date().isoformat()]
+    archive=max(archives,key=lambda r:(r['trade_date'],r['available_at']),default={})
+    if archive:
+        datasets['official_tick_rv']={'_id':archive['_id'],'retrieved_at':archive['available_at'],'rows':[{'Date':archive['trade_date']}]}
+    candidates=[s for s in archive.get('summary',[]) if s['product']=='TX' and s['session']=='一般' and len(s['contract'])==6]
+    front=min(candidates,key=lambda s:s['contract'],default={})
+    add('tx_adjacent_minute_rv','衍生性商品',front.get('adjacent_minute_rv'),'official_tick_rv',archive.get('trade_date'),
+      formula='sum squared adjacent traded-minute close log returns; gaps excluded',unit='variance',max_age_days=4,
+      notes='僅盤後成交的分鐘 RV 代理；缺口排除，無雙邊報價或成交能力主張')
     vix=None
     if source('taiwan_vix'):
         from .taiwan_vix import public_state
