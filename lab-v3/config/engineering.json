@@ -1,0 +1,1 @@
+{"version":"seven-engineering-v1","full_audit_enabled":false,"public_retry_seconds":480,"recovery_grace_minutes":10,"recovery_dedup_minutes":20,"readiness_target_minutes":20}

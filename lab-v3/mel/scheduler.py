@@ -2,7 +2,7 @@
 from __future__ import annotations
 import argparse,json,os
 from datetime import datetime,timedelta
-from .core import ROOT,TPE,Ledger,write_json
+from .core import ROOT,TPE,Ledger,write_json,digest
 from .calendar import Calendar
 
 SLOTS=((6,20),(16,20),(18,20))
@@ -77,8 +77,10 @@ def finish(state,p,data,cal,at,research_success=False):
         raise ValueError('public output generated before this attempt')
     if generated>at+timedelta(minutes=1):raise ValueError('public output from future clock')
     out=dict(state);out['version']=1;out['last_success_at']=at.isoformat()
+    prior=next((r for r in state.get('collections',[]) if r['slot']==p['slot']),{})
     rows=[r for r in state.get('collections',[]) if r['slot']!=p['slot']]
     rows.append({'slot':p['slot'],'completed_at':at.isoformat(),'base_date':p['expected_base_date'],
+                 'first_publication_ready_at':prior.get('first_publication_ready_at') or prior.get('completed_at') or at.isoformat(),
                  'forecast_ids':ids,'public_generated_at':data['generated_at'],'ledger_head':data['integrity']['head']})
     out['collections']=rows[-42:]
     dates=set(state.get('research_dates',[]))
@@ -92,11 +94,20 @@ def read(path,default):
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('command',choices=['plan','finish'])
+    parser=argparse.ArgumentParser();parser.add_argument('command',choices=['plan','finish','public-check'])
     parser.add_argument('--event',default='schedule');parser.add_argument('--research-success',action='store_true')
     args=parser.parse_args();at=datetime.now(TPE)
     state=read(ROOT/'reports/scheduler-state.json',{});data=read(ROOT/'data/public.json',None)
-    ledger=Ledger();cal=Calendar(ledger.records('calendar'))
+    if args.command=='public-check':
+        p=read(ROOT/'reports/scheduler-plan.json',{});archive=read(ROOT/'reports/intraday-collection.json',{})
+        pending=archive.get('status')!='ready' or archive.get('base_date')!=p.get('expected_base_date')
+        if output:=os.environ.get('GITHUB_OUTPUT'):
+            with open(output,'a',encoding='utf8') as handle:handle.write(f"pending={str(pending).lower()}\n")
+        print(json.dumps({'pending':pending}));return
+    checkpoint=read(ROOT/'reports/calendar-checkpoint.json',{})
+    if args.command=='plan' and checkpoint.get('records') and data and digest(checkpoint['records'])==data.get('calendar_checkpoint_hash'):
+        ledger=None;cal=Calendar(checkpoint['records'])
+    else:ledger=Ledger();cal=Calendar(ledger.records('calendar'))
     if args.command=='plan':
         from .taiwan_vix import configuration,rights_reasons
         grant=configuration();vix_required=grant.get('enabled') is True and not rights_reasons(grant,at.isoformat())
@@ -121,6 +132,8 @@ def main():
         if recorded.get(r['_id'])!=r:raise ValueError('public forecast differs from immutable ledger')
     out=finish(state,p,data,cal,at,args.research_success)
     write_json(ROOT/'reports/scheduler-state.json',out)
+    from .timing import latency_report
+    write_json(ROOT/'reports/scheduler-latency.json',latency_report(out,at.isoformat()))
     print(json.dumps({'status':'verified','slot':p['slot'],'forecast_ids':out['collections'][-1]['forecast_ids']}))
 
 

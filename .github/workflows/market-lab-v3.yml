@@ -2,7 +2,9 @@ name: Market Evolution Lab V3
 on:
   schedule:
     # Multiple chances to catch missed slots; stdlib guard skips completed work.
-    - cron: '7,22,37,52 * * * *'
+    - cron: '20 22 * * 0-4'
+    - cron: '20 8,10 * * 1-5'
+    - cron: '5,35 * * * *'
   workflow_dispatch:
   push:
     paths:
@@ -11,6 +13,7 @@ on:
       - 'lab-v3/config/**'
       - 'lab-v3/requirements*.txt'
       - '.github/workflows/market-lab-v3.yml'
+      - '.github/scripts/**'
 permissions:
   contents: write
 concurrency:
@@ -52,11 +55,29 @@ jobs:
         if: steps.due.outputs.run == 'true'
         id: collect
         run: python -m mel.run ${{ steps.due.outputs.public_only == 'true' && '--public-only' || steps.due.outputs.vix_only == 'true' && '--vix-only' || '--collect' }}
+      - name: Publish forecasts before long research
+        if: steps.collect.outcome == 'success'
+        continue-on-error: true
+        working-directory: .
+        env:
+          LAB_PHASE: initial
+        run: |
+          cd lab-v3
+          python -m mel.scheduler finish
+          cd ..
+          bash .github/scripts/persist-lab.sh
       - name: Bounded rotating candidate research
         if: steps.due.outputs.research == 'true'
         id: research
         run: |
           python -m mel.run --research
+      - name: Check for incomplete official day files
+        if: always() && steps.collect.outcome == 'success'
+        id: public_check
+        run: python -m mel.scheduler public-check
+      - name: Bounded retry of incomplete official day files
+        if: steps.public_check.outputs.pending == 'true'
+        run: python -m mel.run --retry-public
       - name: Generate acceptance and operating reports
         if: always() && steps.due.outputs.run == 'true'
         id: report
@@ -67,12 +88,4 @@ jobs:
       - name: Persist ledger partitions and reports
         if: always() && steps.due.outputs.run == 'true'
         working-directory: .
-        run: |
-          git config user.name 'market-evolution-lab'
-          git config user.email 'market-evolution-lab@users.noreply.github.com'
-          git add lab-v3/data lab-v3/reports lab-v3/DELIVERY.md
-          if ! git diff --cached --quiet; then
-            git commit -m "lab-v3: persist official snapshots and immutable research records"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+        run: bash .github/scripts/persist-lab.sh

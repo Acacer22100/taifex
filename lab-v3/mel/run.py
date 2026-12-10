@@ -236,6 +236,8 @@ def build(run_research=False):
     except Exception as e:
         futures_history={'status':'failed','error':str(e)};ledger.append('module_failure','futures_history',dict(futures_history,at=now()))
     cal=Calendar(ledger.records('calendar'));evaluation_count=verify_due(ledger,frames);issued=issue(ledger,frames,cal)
+    calendar_records=ledger.records('calendar')
+    write_json(ROOT/'reports/calendar-checkpoint.json',{'records':calendar_records})
     issue_shadows(ledger,frames);verify_shadows(ledger,frames)
     search_phase=len(ledger.records('research_cycle'))%2
     if run_research:backtests,experiments=research(ledger,frames,p,candidate_search=search_phase==0)
@@ -322,6 +324,7 @@ def build(run_research=False):
         'duration_days':180,'milestone_reports':[r for r in [30,90,180] if days>=r]},
       'latest':{s:{'date':f.iloc[-1]['date'],'close':float(f.iloc[-1]['close']),'change':float(f.iloc[-1]['close']-f.iloc[-2]['close']) if len(f)>1 else None} for s,f in frames.items()},
       'taiwan_vix':taiwan_vix,'products':json.loads((ROOT/'config/products.json').read_text('utf8'))['products'],
+      'calendar_checkpoint_hash':digest(calendar_records),
       'forecasts':list(forecasts.values()),'forecast_issue':issued,'history_coverage':coverage,'domains':domain_report,
       'factor_research':factor_report,'domain_models':domain_models,
       'event_routes':event_routes,'path_research':path_research,'volatility_research':volatility_research,'surface_research':surface_research,
@@ -365,7 +368,29 @@ def build(run_research=False):
     return data
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--collect',action='store_true');parser.add_argument('--research',action='store_true');parser.add_argument('--vix-only',action='store_true');parser.add_argument('--public-only',action='store_true');a=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--collect',action='store_true');parser.add_argument('--research',action='store_true');parser.add_argument('--vix-only',action='store_true');parser.add_argument('--public-only',action='store_true');parser.add_argument('--retry-public',action='store_true');a=parser.parse_args()
+    if a.retry_public:
+        if a.collect or a.research or a.vix_only or a.public_only:parser.error('--retry-public is a separate bounded refresh')
+        from .core import Fetcher
+        from .intraday import collect as collect_intraday
+        from .operations import resource_check
+        p=policy();ledger=Ledger()
+        if resource_check(ledger,p)['status']!='ok':raise RuntimeError('resource stop before bounded public retry')
+        budget_path=ROOT/'reports/acquisition-budget.json';prior=json.loads(budget_path.read_text('utf8')) if budget_path.exists() else {}
+        used=int(prior.get('requests',0));fetch=Fetcher(ledger,max(0,min(100,p['research']['max_requests']-used)))
+        config=json.loads((ROOT/'config/engineering.json').read_text('utf8'))
+        deadline=time.monotonic()+min(config.get('public_retry_seconds',480),p['research']['max_cycle_seconds'])
+        cal=Calendar(ledger.records('calendar'))
+        while fetch.count<fetch.max_requests and time.monotonic()<deadline:
+            result=collect_intraday(ledger,fetch,cal,deadline)
+            if result['status']=='ready':break
+            at=datetime.now(TPE)
+            only_today=result.get('pending') and all(x['trade_date']==at.date().isoformat() for x in result['pending'])
+            if not only_today or not 16<=at.hour<17 or time.monotonic()>deadline-30:break
+            print('awaiting completed official day files; bounded retry',flush=True)
+            time.sleep(min(30,max(0,deadline-time.monotonic()-1)))
+        write_json(budget_path,{'at':now(),'requests':used+fetch.count,'limit':p['research']['max_requests'],'bounded_public_retry':True})
+        ledger.db.close();build(False);return
     if a.public_only and (a.collect or a.research or a.vix_only):parser.error('--public-only is a separate bounded refresh')
     if a.vix_only:
         if a.collect or a.research:parser.error('--vix-only is a separate bounded refresh')
@@ -395,6 +420,7 @@ def main():
         public_ledger=Ledger();fetch=Fetcher(public_ledger,max(0,remaining));cal=Calendar(public_ledger.records('calendar'))
         collect_public(public_ledger,fetch,cal,acquisition_deadline)
         collect_intraday(public_ledger,fetch,cal,acquisition_deadline)
+        write_json(ROOT/'reports/acquisition-budget.json',{'at':now(),'requests':policy()['research']['max_requests']-remaining+fetch.count,'limit':policy()['research']['max_requests']})
         public_ledger.db.close()
     build(a.research)
 

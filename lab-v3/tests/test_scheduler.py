@@ -40,6 +40,13 @@ def test_public_backfill_resumes_after_healthy_forecast_without_repeating_full_c
     p=plan(at,state,public(),cal(),public_pending=True)
     assert p['run'] and p['public_only'] and not p['vix_only'] and not p['research']
 
+def test_refresh_keeps_the_original_slot_publication_time():
+    at=datetime.fromisoformat('2026-12-08T18:40:00+08:00');data=public();data['generated_at']=at.isoformat()
+    p=plan(at,{},data,cal());state=finish({},p,data,cal(),at)
+    later=datetime.fromisoformat('2026-12-08T19:00:00+08:00');data['generated_at']=later.isoformat()
+    p2=plan(later,state,data,cal(),force=True);state=finish(state,p2,data,cal(),later)
+    assert state['collections'][-1]['first_publication_ready_at']==at.isoformat()
+
 
 def test_same_base_date_from_old_batch_does_not_hide_collection_slot():
     state={'collections':[{'slot':'2026-12-08:16:20'}],'research_dates':['2026-12-08']}
