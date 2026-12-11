@@ -3,7 +3,7 @@ import json,time,re
 from .core import ROOT,now,num,day,write_json
 from .domains import save_dataset,latest
 
-VERSION='corporate-evidence-v1'
+VERSION='corporate-evidence-v2'
 
 def monthly_rows(j,code,month):
     required=['日期','成交股數','收盤價']
@@ -47,6 +47,9 @@ def share_changes(versions):
 
 def run(ledger,datasets,at=None):
     at=at or now();anchor=datasets.get('index_dividend_anchor',{});d=anchor.get('metadata',{}).get('anchor_date');missing=[]
+    from .reviewed_history import load
+    reviewed,evidence_errors=load(ROOT,at)
+    methodology=[r for r in reviewed if r['id']=='taiex_methodology']
     for row in anchor.get('rows',[]):
         if row.get('close') is not None:continue
         ds=datasets.get(f'anchor_stock_month_{d[:7]}_{row["Code"]}',{});rows=ds.get('rows',[])
@@ -67,7 +70,9 @@ def run(ledger,datasets,at=None):
           if str(r.get('公司代號'))==change['code'] and re.search('股|資本|減資|增資|面額|換股|轉換',str(r))]
     result={'version':VERSION,'at':at,'anchor_date':d,'anchor_source_id':anchor.get('_id'),'missing_anchor_prices':missing,
       'share_versions':len(versions),'observed_share_changes':changes,'certified_effective_dates':0,'index_divisor_history_available':False,
+      'reviewed_index_methodology':methodology,'reviewed_history_errors':evidence_errors,
       'limitations':['官方月表有成交股數但收盤價為 -- 時，仍保留缺價；不視為停牌或強補前價',
-        '前次可見收盤只作證據，不代替月末指數計價價格','股數觀測區間不等於法律、指數生效日期；公告同公司不代表已解釋異動',
+        '前次可見收盤只作證據，不代替月末指數計價價格','官方要點區分無成交與停買保留市值；四家月表有成交股數但缺收盤，不能僅憑缺價套用任一替代規則',
+        '股數觀測區間不等於法律、指數生效日期；公告同公司不代表已解釋異動',
         '仍缺每日指數有效股數、除數與歷史公告版本，完整除息主項未驗收']}
     write_json(ROOT/'reports/corporate-evidence.json',result);return result

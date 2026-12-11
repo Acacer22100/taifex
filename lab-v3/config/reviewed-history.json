@@ -263,6 +263,132 @@
       "scope": "regular/day session dates; prior-calendar-day after-hours not inferred",
       "review": "Official title/date/body checked; original response archived",
       "special_closures_complete": false
+    },
+    {
+      "id": "taiex_methodology",
+      "year": 2023,
+      "kind": "rule_notice",
+      "format": "html",
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DOC01_print.aspx?FLCODE=FL047579&FLNO=4",
+      "sha256": "22feb02f6dc57189aa1b9145b9142d09b3cc03c1a62f3e65dcb19dbbf478bcc7",
+      "observed_at": "2026-12-11T18:02:34.289078+00:00",
+      "stated_publication_date": "2023-04-17",
+      "historical_vintage_verified": false,
+      "closed_dates": [],
+      "open_dates": [],
+      "markets": [
+        "TAIEX"
+      ],
+      "review": "Official rule page text checked; original response retained",
+      "special_closures_complete": false,
+      "stated_revision_date": "2023-04-17",
+      "historical_effective_from": null,
+      "full_historical_rule_text_certified": false,
+      "interpretation": "Index market value uses effective issued shares and official base; no-trade price may use opening auction reference; retained halted constituents have a separate rule. Four missing regular closes are not automatically a no-trade or halt case."
+    },
+    {
+      "id": "settlement_revision2008",
+      "year": 2008,
+      "kind": "rule_notice",
+      "format": "html",
+      "url": "https://www.taifex.com.tw/cht/6/inforDetail?idx=607&thetype=1",
+      "sha256": "5070da2c41b6ccd750df8590692e52eeb72dc031a67e9ab2774ac8163d9bddbb",
+      "observed_at": "2026-12-11T18:02:34.702810+00:00",
+      "stated_publication_date": "2008-11-07",
+      "historical_vintage_verified": false,
+      "closed_dates": [],
+      "open_dates": [],
+      "markets": [
+        "TX",
+        "MTX",
+        "TXO"
+      ],
+      "review": "Official rule page text checked; original response retained",
+      "special_closures_complete": false,
+      "stated_rule_effective_from": "2008-11-21",
+      "stated_first_contract_month": "200812",
+      "full_historical_rule_text_certified": false,
+      "interpretation": "Amended final-settlement methodology notice; effective date and first applicable expiry month are distinct; attached rule text remains unreviewed"
+    },
+    {
+      "id": "twseclosure20240724",
+      "year": 2024,
+      "kind": "special_closure",
+      "format": "pdf",
+      "url": "https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d6906d4d340190df83a6ac0170.pdf",
+      "sha256": "d5f52fc6670b50da79fd5c45af9cfcf3c138ee687046d30a2c6588e24ffc56c0",
+      "observed_at": "2026-12-11T18:02:35.372603+00:00",
+      "stated_publication_date": "2024-07-23",
+      "historical_vintage_verified": false,
+      "closed_dates": [
+        "2024-07-24"
+      ],
+      "open_dates": [],
+      "markets": [
+        "TAIEX"
+      ],
+      "review": "Original official response retained; PDF rendered for visual check",
+      "special_closures_complete": false
+    },
+    {
+      "id": "twseclosure20241031",
+      "year": 2024,
+      "kind": "special_closure",
+      "format": "pdf",
+      "url": "https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d69236c2e30192dd5179bc0327.pdf",
+      "sha256": "c89859307ae8e3794f7554a878587c9fed3eaf664ff3730d4fcdc461621f5021",
+      "observed_at": "2026-12-11T18:02:36.572468+00:00",
+      "stated_publication_date": "2024-10-30",
+      "historical_vintage_verified": false,
+      "closed_dates": [
+        "2024-10-31"
+      ],
+      "open_dates": [],
+      "markets": [
+        "TAIEX"
+      ],
+      "review": "Original official response retained; PDF rendered for visual check",
+      "special_closures_complete": false
+    },
+    {
+      "id": "twseclosure20260710",
+      "year": 2026,
+      "kind": "special_closure",
+      "format": "pdf",
+      "url": "https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d69ef76943019f46cb86ae0110.pdf",
+      "sha256": "e5873b1ea8b10d185e0a7a89332cb59a7913ffc2268861146012aef11b79075e",
+      "observed_at": "2026-12-11T18:02:36.772610+00:00",
+      "stated_publication_date": "2026-07-09",
+      "historical_vintage_verified": false,
+      "closed_dates": [
+        "2026-07-10"
+      ],
+      "open_dates": [],
+      "markets": [
+        "TAIEX"
+      ],
+      "review": "Original official response retained; PDF rendered for visual check",
+      "special_closures_complete": false
+    },
+    {
+      "id": "twseclosure20261023",
+      "year": 2026,
+      "kind": "special_closure",
+      "format": "pdf",
+      "url": "https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d6a0fa351b01a1638507940202.pdf",
+      "sha256": "07cdb8663b36ad6a89f4568fd653f6bdb8c2699af60781187c1d8e77279cbd5f",
+      "observed_at": "2026-12-11T18:02:36.932351+00:00",
+      "stated_publication_date": "2026-10-22",
+      "historical_vintage_verified": false,
+      "closed_dates": [
+        "2026-10-23"
+      ],
+      "open_dates": [],
+      "markets": [
+        "TAIEX"
+      ],
+      "review": "Original official response retained; PDF rendered for visual check",
+      "special_closures_complete": false
     }
   ],
   "limitations": [
