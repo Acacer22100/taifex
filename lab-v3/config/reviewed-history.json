@@ -389,6 +389,113 @@
       ],
       "review": "Original official response retained; PDF rendered for visual check",
       "special_closures_complete": false
+    },
+    {
+      "id": "closure20190930",
+      "year": 2019,
+      "kind": "special_closure",
+      "format": "html",
+      "url": "https://www.taifex.com.tw/cht/11/newsDetail?newsType=1&idx=10735",
+      "sha256": "aa654de7d3ba7c56cda88db824cdd637dd34e6cde6c6dd5c8a3b37a2352cebba",
+      "observed_at": "2026-12-11T18:20:11.785403+00:00",
+      "stated_publication_date": "2019-09-29",
+      "historical_vintage_verified": false,
+      "closed_dates": [
+        "2019-09-30"
+      ],
+      "open_dates": [],
+      "markets": [
+        "TX",
+        "MTX",
+        "TMF",
+        "TXO"
+      ],
+      "special_closures_complete": false,
+      "review": "Official title and dated body checked; prior announcement retained separately"
+    },
+    {
+      "id": "closure2024072425",
+      "year": 2024,
+      "kind": "special_closure",
+      "format": "html",
+      "url": "https://www.taifex.com.tw/cht/11/newsDetail?newsType=1&idx=15240",
+      "sha256": "3e525504aed60ed2a6b62649d705b4b0eaa1dcfdc1d0cca08b956c2019b3ea4e",
+      "observed_at": "2026-12-11T18:20:11.929145+00:00",
+      "stated_publication_date": "2024-07-24",
+      "historical_vintage_verified": false,
+      "closed_dates": [
+        "2024-07-24",
+        "2024-07-25"
+      ],
+      "open_dates": [],
+      "markets": [
+        "TX",
+        "MTX",
+        "TMF",
+        "TXO"
+      ],
+      "special_closures_complete": false,
+      "review": "Official title and dated body checked; prior announcement retained separately"
+    },
+    {
+      "id": "twseclosure20230803",
+      "year": 2023,
+      "kind": "special_closure",
+      "format": "pdf",
+      "url": "https://investoredu.twse.com.tw/Mobile_pages/..%2FFileSystem%2FFileUpload%2Fbe0109d1-76a0-4412-a00d-58a88c6e1714.pdf",
+      "sha256": "13e991f1b4b97c7e9e1e6b39b5a20b0fa5134f82b3de8fd7393baa54f0c9f126",
+      "observed_at": "2026-12-11T18:21:11.368970+00:00",
+      "stated_publication_date": "2023-08-02",
+      "historical_vintage_verified": false,
+      "closed_dates": [
+        "2023-08-03"
+      ],
+      "open_dates": [],
+      "markets": [
+        "TAIEX"
+      ],
+      "special_closures_complete": false,
+      "review": "Official one-page closure notice rendered and visually checked"
+    },
+    {
+      "id": "twseclosure20241002",
+      "year": 2024,
+      "kind": "special_closure",
+      "format": "pdf",
+      "url": "https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d69236c2e301924806d5b4004e.pdf",
+      "sha256": "3b3674ead9f6dec254a0e333aeb51da996719ee71148b8ef586492d914aa43f9",
+      "observed_at": "2026-12-11T18:21:11.585637+00:00",
+      "stated_publication_date": "2024-10-01",
+      "historical_vintage_verified": false,
+      "closed_dates": [
+        "2024-10-02"
+      ],
+      "open_dates": [],
+      "markets": [
+        "TAIEX"
+      ],
+      "special_closures_complete": false,
+      "review": "Official one-page closure notice rendered and visually checked"
+    },
+    {
+      "id": "twseclosure20241003",
+      "year": 2024,
+      "kind": "special_closure",
+      "format": "pdf",
+      "url": "https://investoredu.twse.com.tw/Mobile_pages/..%2FFileSystem%2FFileUpload%2F2c6e50d4-a390-439c-a2c4-823937dee4b2.pdf",
+      "sha256": "56ba9f85f7668e8ac81ea079b4349a83aaabeb517243d683fdf31596ee28d62b",
+      "observed_at": "2026-12-11T18:21:11.764623+00:00",
+      "stated_publication_date": "2024-10-02",
+      "historical_vintage_verified": false,
+      "closed_dates": [
+        "2024-10-03"
+      ],
+      "open_dates": [],
+      "markets": [
+        "TAIEX"
+      ],
+      "special_closures_complete": false,
+      "review": "Official one-page closure notice rendered and visually checked"
     }
   ],
   "limitations": [

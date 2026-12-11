@@ -49,3 +49,11 @@ def test_committed_registry_resolves_every_immutable_source_artifact():
     assert not errors,errors
     assert len(valid)==len(registry['sources'])
     assert {2017,2018}<=set(annual_calendars(valid))
+
+def test_followup_notice_preserves_both_versions_without_double_counting_days():
+    base={'kind':'special_closure','year':2024,'markets':['TX']}
+    old=dict(base,id='first',closed_dates=['2024-07-24'],sha256='a'*64)
+    new=dict(base,id='followup',closed_dates=['2024-07-24','2024-07-25'],sha256='b'*64)
+    rows=closure_rows([old,new],2024,'TX')
+    assert len(rows)==2 and rows[0]['notes']==['first','followup']
+    assert rows[0]['supporting_evidence_sha256']==['a'*64,'b'*64]

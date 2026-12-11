@@ -49,7 +49,11 @@ def annual_calendars(sources):
     return out
 
 def closure_rows(sources,year,market='TX'):
-    return [{'Date':d,'label':'官方臨時休市公告','is_open':False,'notes':[s['id']],
-        'evidence_sha256':s['sha256'],'historical_publication_verified':False}
-        for s in sources if s['kind']=='special_closure' and s['year']==year
-        and market in s.get('markets',['TX','MTX','TMF','TXO']) for d in s['closed_dates']]
+    rows={}
+    for s in sources:
+        if s['kind']!='special_closure' or s['year']!=year or market not in s.get('markets',['TX','MTX','TMF','TXO']):continue
+        for d in s['closed_dates']:
+            row=rows.setdefault(d,{'Date':d,'label':'官方臨時休市公告','is_open':False,'notes':[],
+                'supporting_evidence_sha256':[],'historical_publication_verified':False})
+            row['notes'].append(s['id']);row['supporting_evidence_sha256'].append(s['sha256'])
+    return [rows[d] for d in sorted(rows)]
