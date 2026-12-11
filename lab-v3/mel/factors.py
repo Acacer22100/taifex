@@ -5,7 +5,7 @@ import math
 import numpy as np,pandas as pd
 from .core import now,day,num,digest,TPE
 
-VERSION='ten-domains-v3'
+VERSION='ten-domains-v4'
 DOMAIN_NAMES=['新聞事件','國際市場','法人籌碼','技術分析','市場情緒','資金流向','總體經濟','企業基本面','除權息與市場結構','衍生性商品']
 
 def aware(s):
@@ -189,9 +189,9 @@ def compute(ledger,datasets,frames,cal,options=None,cutoff=None):
         datasets['official_tick_rv']={'_id':archive['_id'],'retrieved_at':archive['available_at'],'rows':[{'Date':archive['trade_date']}]}
     candidates=[s for s in archive.get('summary',[]) if s['product']=='TX' and s['session']=='一般' and len(s['contract'])==6]
     front=min(candidates,key=lambda s:s['contract'],default={})
-    add('tx_adjacent_minute_rv','衍生性商品',front.get('adjacent_minute_rv'),'official_tick_rv',archive.get('trade_date'),
-      formula='sum squared adjacent traded-minute close log returns; gaps excluded',unit='variance',max_age_days=4,
-      notes='僅盤後成交的分鐘 RV 代理；缺口排除，無雙邊報價或成交能力主張')
+    add('tx_adjacent_minute_rv_single_book','衍生性商品',front.get('outright_adjacent_minute_rv'),'official_tick_rv',archive.get('trade_date'),
+      formula='single-book-only minute closes; sum squared log returns for exactly adjacent minutes; gaps excluded',unit='variance',max_age_days=4,
+      notes='僅單式委託簿成交；不混入價差分配腿。新因子 ID／v4 觀測，不回填 v3；無雙邊報價或成交能力主張')
     vix=None
     if source('taiwan_vix'):
         from .taiwan_vix import public_state
