@@ -1,0 +1,1170 @@
+{
+  "version": "seven-engineering-acceptance-v1",
+  "source_commits": [
+    "fdb66632f369b1972b59da2c19ea2720a6c4b82c",
+    "3ed0e74a4a4be4636743265f9763a71e027cc9d1",
+    "142f94905cb3c733cee7567290703193c41a05b0",
+    "24cb2e74d129887b7d45f2be28d735e0c949606e"
+  ],
+  "local_tests": {
+    "passed": 156,
+    "failed": 0
+  },
+  "local": [
+    {
+      "path": "reports/seven-reconciliation-replay.json",
+      "data": {
+        "after_same_dates": {
+          "audited_days": 31,
+          "review_series": 11,
+          "series_checked": 204805,
+          "volume_differences": 0
+        },
+        "at": "2026-12-11T22:59:16.318955+08:00",
+        "before": {
+          "audited_days": 31,
+          "inactive_series": 143136,
+          "review_series": 99,
+          "series_checked": 204805,
+          "volume_matches": 61669
+        },
+        "deployment_status": "local_only",
+        "formal_forecasts_issued": 0,
+        "network_requests": 0,
+        "review_by_product_session": {
+          "('MTX', '一般')": 2,
+          "('TX', '一般')": 5,
+          "('TX', '盤後')": 4
+        },
+        "review_status_counts": {
+          "close": {
+            "tick_value_missing": 11
+          },
+          "high": {
+            "official_value_missing": 11
+          },
+          "low": {
+            "official_value_missing": 11
+          },
+          "open": {
+            "tick_value_missing": 11
+          }
+        },
+        "source_checks": [
+          {
+            "date": "2026-10-29",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-10-30",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-11-02",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-11-03",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-11-04",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-11-05",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-11-06",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-11-09",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-11-10",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-11-11",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-11-12",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-11-13",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-11-16",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-11-17",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-11-18",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-11-19",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-11-20",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-11-23",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-11-24",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-11-25",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-11-26",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-11-27",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-11-30",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-12-01",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-12-02",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-12-03",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-12-04",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-12-07",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-12-08",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-12-09",
+            "same_raw_sha": true
+          },
+          {
+            "date": "2026-12-10",
+            "same_raw_sha": true
+          }
+        ],
+        "source_checks_passed": true,
+        "unresolved_cases": [
+          {
+            "close_difference": null,
+            "close_status": "tick_value_missing",
+            "contract": "202611W2",
+            "expected_regular_volume": 63,
+            "family": "futures",
+            "high_difference": null,
+            "high_status": "official_value_missing",
+            "kind": "",
+            "low_difference": null,
+            "low_status": "official_value_missing",
+            "official_block_volume": 0,
+            "official_close": 47164,
+            "official_daily_volume": 63,
+            "official_high": null,
+            "official_low": null,
+            "official_open": 47164,
+            "official_source_record_id": "2d1d9022a179bc4a1a1260b186e9c9f019bab3d20651318e390983c990c1752a",
+            "open_difference": null,
+            "open_status": "tick_value_missing",
+            "price_basis": "single book only",
+            "product": "MTX",
+            "review_required": true,
+            "session": "一般",
+            "strike": 0,
+            "tick_close": null,
+            "tick_high": null,
+            "tick_low": null,
+            "tick_open": null,
+            "tick_volume": 63,
+            "trade_date": "2026-10-29",
+            "volume_difference": 0,
+            "volume_status": "matched"
+          },
+          {
+            "close_difference": null,
+            "close_status": "tick_value_missing",
+            "contract": "202611W2",
+            "expected_regular_volume": 9,
+            "family": "futures",
+            "high_difference": null,
+            "high_status": "official_value_missing",
+            "kind": "",
+            "low_difference": null,
+            "low_status": "official_value_missing",
+            "official_block_volume": 0,
+            "official_close": 45080,
+            "official_daily_volume": 9,
+            "official_high": null,
+            "official_low": null,
+            "official_open": 45080,
+            "official_source_record_id": "178e94afcab5abf553dafb20849159dfcce9b6109615ca7c9ca4ac5de822d7f8",
+            "open_difference": null,
+            "open_status": "tick_value_missing",
+            "price_basis": "single book only",
+            "product": "MTX",
+            "review_required": true,
+            "session": "一般",
+            "strike": 0,
+            "tick_close": null,
+            "tick_high": null,
+            "tick_low": null,
+            "tick_open": null,
+            "tick_volume": 9,
+            "trade_date": "2026-11-03",
+            "volume_difference": 0,
+            "volume_status": "matched"
+          },
+          {
+            "close_difference": null,
+            "close_status": "tick_value_missing",
+            "contract": "202706",
+            "expected_regular_volume": 1,
+            "family": "futures",
+            "high_difference": null,
+            "high_status": "official_value_missing",
+            "kind": "",
+            "low_difference": null,
+            "low_status": "official_value_missing",
+            "official_block_volume": 0,
+            "official_close": 42859,
+            "official_daily_volume": 1,
+            "official_high": null,
+            "official_low": null,
+            "official_open": 42859,
+            "official_source_record_id": "f1ecacff7956e44c53c6455a8979f444a52ca0b3bcba9d0a3ff12e56c2178f6f",
+            "open_difference": null,
+            "open_status": "tick_value_missing",
+            "price_basis": "single book only",
+            "product": "TX",
+            "review_required": true,
+            "session": "盤後",
+            "strike": 0,
+            "tick_close": null,
+            "tick_high": null,
+            "tick_low": null,
+            "tick_open": null,
+            "tick_volume": 1,
+            "trade_date": "2026-11-06",
+            "volume_difference": 0,
+            "volume_status": "matched"
+          },
+          {
+            "close_difference": null,
+            "close_status": "tick_value_missing",
+            "contract": "202709",
+            "expected_regular_volume": 1,
+            "family": "futures",
+            "high_difference": null,
+            "high_status": "official_value_missing",
+            "kind": "",
+            "low_difference": null,
+            "low_status": "official_value_missing",
+            "official_block_volume": 0,
+            "official_close": 43967,
+            "official_daily_volume": 1,
+            "official_high": null,
+            "official_low": null,
+            "official_open": 43967,
+            "official_source_record_id": "764d00947d45867503869e7c732d50845d7d1074a413b76d1fb11ba9e9b0fd5f",
+            "open_difference": null,
+            "open_status": "tick_value_missing",
+            "price_basis": "single book only",
+            "product": "TX",
+            "review_required": true,
+            "session": "盤後",
+            "strike": 0,
+            "tick_close": null,
+            "tick_high": null,
+            "tick_low": null,
+            "tick_open": null,
+            "tick_volume": 1,
+            "trade_date": "2026-11-13",
+            "volume_difference": 0,
+            "volume_status": "matched"
+          },
+          {
+            "close_difference": null,
+            "close_status": "tick_value_missing",
+            "contract": "202706",
+            "expected_regular_volume": 1,
+            "family": "futures",
+            "high_difference": null,
+            "high_status": "official_value_missing",
+            "kind": "",
+            "low_difference": null,
+            "low_status": "official_value_missing",
+            "official_block_volume": 0,
+            "official_close": 40644,
+            "official_daily_volume": 1,
+            "official_high": null,
+            "official_low": null,
+            "official_open": 40644,
+            "official_source_record_id": "201065da27077d1298e47e1c9fc15ba41d2704f4a5b32d9e55d62828b5b8ca9d",
+            "open_difference": null,
+            "open_status": "tick_value_missing",
+            "price_basis": "single book only",
+            "product": "TX",
+            "review_required": true,
+            "session": "一般",
+            "strike": 0,
+            "tick_close": null,
+            "tick_high": null,
+            "tick_low": null,
+            "tick_open": null,
+            "tick_volume": 1,
+            "trade_date": "2026-11-18",
+            "volume_difference": 0,
+            "volume_status": "matched"
+          },
+          {
+            "close_difference": null,
+            "close_status": "tick_value_missing",
+            "contract": "202709",
+            "expected_regular_volume": 1,
+            "family": "futures",
+            "high_difference": null,
+            "high_status": "official_value_missing",
+            "kind": "",
+            "low_difference": null,
+            "low_status": "official_value_missing",
+            "official_block_volume": 0,
+            "official_close": 40667,
+            "official_daily_volume": 1,
+            "official_high": null,
+            "official_low": null,
+            "official_open": 40667,
+            "official_source_record_id": "201065da27077d1298e47e1c9fc15ba41d2704f4a5b32d9e55d62828b5b8ca9d",
+            "open_difference": null,
+            "open_status": "tick_value_missing",
+            "price_basis": "single book only",
+            "product": "TX",
+            "review_required": true,
+            "session": "一般",
+            "strike": 0,
+            "tick_close": null,
+            "tick_high": null,
+            "tick_low": null,
+            "tick_open": null,
+            "tick_volume": 1,
+            "trade_date": "2026-11-18",
+            "volume_difference": 0,
+            "volume_status": "matched"
+          },
+          {
+            "close_difference": null,
+            "close_status": "tick_value_missing",
+            "contract": "202709",
+            "expected_regular_volume": 3,
+            "family": "futures",
+            "high_difference": null,
+            "high_status": "official_value_missing",
+            "kind": "",
+            "low_difference": null,
+            "low_status": "official_value_missing",
+            "official_block_volume": 0,
+            "official_close": 38592,
+            "official_daily_volume": 3,
+            "official_high": null,
+            "official_low": null,
+            "official_open": 38592,
+            "official_source_record_id": "6aebf74792a1528a736fb69e562435df8d40624d8618f42fb7f6d0d6610d7a8a",
+            "open_difference": null,
+            "open_status": "tick_value_missing",
+            "price_basis": "single book only",
+            "product": "TX",
+            "review_required": true,
+            "session": "一般",
+            "strike": 0,
+            "tick_close": null,
+            "tick_high": null,
+            "tick_low": null,
+            "tick_open": null,
+            "tick_volume": 3,
+            "trade_date": "2026-11-26",
+            "volume_difference": 0,
+            "volume_status": "matched"
+          },
+          {
+            "close_difference": null,
+            "close_status": "tick_value_missing",
+            "contract": "202709",
+            "expected_regular_volume": 3,
+            "family": "futures",
+            "high_difference": null,
+            "high_status": "official_value_missing",
+            "kind": "",
+            "low_difference": null,
+            "low_status": "official_value_missing",
+            "official_block_volume": 0,
+            "official_close": 39967,
+            "official_daily_volume": 3,
+            "official_high": null,
+            "official_low": null,
+            "official_open": 39967,
+            "official_source_record_id": "57f167dfb6c199ed26c2f13289168d9c8f3a11018b8a636e0e16208c7b611ad3",
+            "open_difference": null,
+            "open_status": "tick_value_missing",
+            "price_basis": "single book only",
+            "product": "TX",
+            "review_required": true,
+            "session": "一般",
+            "strike": 0,
+            "tick_close": null,
+            "tick_high": null,
+            "tick_low": null,
+            "tick_open": null,
+            "tick_volume": 3,
+            "trade_date": "2026-11-27",
+            "volume_difference": 0,
+            "volume_status": "matched"
+          },
+          {
+            "close_difference": null,
+            "close_status": "tick_value_missing",
+            "contract": "202709",
+            "expected_regular_volume": 1,
+            "family": "futures",
+            "high_difference": null,
+            "high_status": "official_value_missing",
+            "kind": "",
+            "low_difference": null,
+            "low_status": "official_value_missing",
+            "official_block_volume": 0,
+            "official_close": 39967,
+            "official_daily_volume": 1,
+            "official_high": null,
+            "official_low": null,
+            "official_open": 39967,
+            "official_source_record_id": "57f167dfb6c199ed26c2f13289168d9c8f3a11018b8a636e0e16208c7b611ad3",
+            "open_difference": null,
+            "open_status": "tick_value_missing",
+            "price_basis": "single book only",
+            "product": "TX",
+            "review_required": true,
+            "session": "盤後",
+            "strike": 0,
+            "tick_close": null,
+            "tick_high": null,
+            "tick_low": null,
+            "tick_open": null,
+            "tick_volume": 1,
+            "trade_date": "2026-11-27",
+            "volume_difference": 0,
+            "volume_status": "matched"
+          },
+          {
+            "close_difference": null,
+            "close_status": "tick_value_missing",
+            "contract": "202709",
+            "expected_regular_volume": 2,
+            "family": "futures",
+            "high_difference": null,
+            "high_status": "official_value_missing",
+            "kind": "",
+            "low_difference": null,
+            "low_status": "official_value_missing",
+            "official_block_volume": 0,
+            "official_close": 42147,
+            "official_daily_volume": 2,
+            "official_high": null,
+            "official_low": null,
+            "official_open": 42147,
+            "official_source_record_id": "48b29473366b150b867614732bc8d410065879da9900aa836809b957a4073814",
+            "open_difference": null,
+            "open_status": "tick_value_missing",
+            "price_basis": "single book only",
+            "product": "TX",
+            "review_required": true,
+            "session": "盤後",
+            "strike": 0,
+            "tick_close": null,
+            "tick_high": null,
+            "tick_low": null,
+            "tick_open": null,
+            "tick_volume": 2,
+            "trade_date": "2026-12-02",
+            "volume_difference": 0,
+            "volume_status": "matched"
+          },
+          {
+            "close_difference": null,
+            "close_status": "tick_value_missing",
+            "contract": "202709",
+            "expected_regular_volume": 4,
+            "family": "futures",
+            "high_difference": null,
+            "high_status": "official_value_missing",
+            "kind": "",
+            "low_difference": null,
+            "low_status": "official_value_missing",
+            "official_block_volume": 0,
+            "official_close": 39473,
+            "official_daily_volume": 4,
+            "official_high": null,
+            "official_low": null,
+            "official_open": 39473,
+            "official_source_record_id": "5c6a1a7dde35ad26c060a2127707c3125797184da8e7378dcddd3bc78e71c13a",
+            "open_difference": null,
+            "open_status": "tick_value_missing",
+            "price_basis": "single book only",
+            "product": "TX",
+            "review_required": true,
+            "session": "一般",
+            "strike": 0,
+            "tick_close": null,
+            "tick_high": null,
+            "tick_low": null,
+            "tick_open": null,
+            "tick_volume": 4,
+            "trade_date": "2026-12-08",
+            "volume_difference": 0,
+            "volume_status": "matched"
+          }
+        ]
+      }
+    },
+    {
+      "path": "reports/seven-local-validation.json",
+      "data": {
+        "at": "2026-12-11T23:00:13.880996+08:00",
+        "corporate_missing": [
+          [
+            "1423",
+            "official_monthly_close_missing"
+          ],
+          [
+            "1443",
+            "official_monthly_close_missing"
+          ],
+          [
+            "1583",
+            "official_monthly_close_missing"
+          ],
+          [
+            "2024",
+            "official_monthly_close_missing"
+          ]
+        ],
+        "formal_forecasts_after": 24,
+        "formal_forecasts_before": 24,
+        "full_audit": {
+          "audited_days": 31,
+          "review_series": 11,
+          "series_checked": 204805
+        },
+        "local_only": true,
+        "max_iv_node_repricing_error": 1.2050804798491299e-11,
+        "observed_rate_iv_rows": 437,
+        "observed_share_changes": 7,
+        "quote_base_date": "2026-12-10",
+        "settlement_rows_checked": 1662,
+        "tail_validated_slices": 4,
+        "touch_dates": 31,
+        "touch_status": "ready",
+        "zero_rate_fields_unchanged": true
+      }
+    },
+    {
+      "path": "reports/seven-touch-independent.json",
+      "data": {
+        "checks": [
+          {
+            "contract": "202611",
+            "date": "2026-11-03",
+            "matched": true,
+            "minute_first_touch": "2026-11-02 21:38:00+08:00",
+            "raw_first_tick": "20261102213815",
+            "raw_sha256": "46bf807a0854e12847b4098659e5457f3ad00aae8cadfa55d6337cc5c9b5930e",
+            "session": "盤後",
+            "side": "up",
+            "threshold": 0.005
+          },
+          {
+            "contract": "202611",
+            "date": "2026-11-03",
+            "matched": true,
+            "minute_first_touch": "2026-11-02 22:35:00+08:00",
+            "raw_first_tick": "20261102223535",
+            "raw_sha256": "46bf807a0854e12847b4098659e5457f3ad00aae8cadfa55d6337cc5c9b5930e",
+            "session": "盤後",
+            "side": "down",
+            "threshold": 0.005
+          },
+          {
+            "contract": "202611",
+            "date": "2026-11-03",
+            "matched": true,
+            "minute_first_touch": null,
+            "raw_first_tick": null,
+            "raw_sha256": "46bf807a0854e12847b4098659e5457f3ad00aae8cadfa55d6337cc5c9b5930e",
+            "session": "盤後",
+            "side": "up",
+            "threshold": 0.01
+          },
+          {
+            "contract": "202611",
+            "date": "2026-11-03",
+            "matched": true,
+            "minute_first_touch": "2026-11-03 01:45:00+08:00",
+            "raw_first_tick": "20261103014513",
+            "raw_sha256": "46bf807a0854e12847b4098659e5457f3ad00aae8cadfa55d6337cc5c9b5930e",
+            "session": "盤後",
+            "side": "down",
+            "threshold": 0.01
+          },
+          {
+            "contract": "202611",
+            "date": "2026-11-03",
+            "matched": true,
+            "minute_first_touch": null,
+            "raw_first_tick": null,
+            "raw_sha256": "46bf807a0854e12847b4098659e5457f3ad00aae8cadfa55d6337cc5c9b5930e",
+            "session": "盤後",
+            "side": "up",
+            "threshold": 0.02
+          },
+          {
+            "contract": "202611",
+            "date": "2026-11-03",
+            "matched": true,
+            "minute_first_touch": "2026-11-03 04:32:00+08:00",
+            "raw_first_tick": "20261103043220",
+            "raw_sha256": "46bf807a0854e12847b4098659e5457f3ad00aae8cadfa55d6337cc5c9b5930e",
+            "session": "盤後",
+            "side": "down",
+            "threshold": 0.02
+          },
+          {
+            "contract": "202611",
+            "date": "2026-11-03",
+            "matched": true,
+            "minute_first_touch": "2026-11-03 09:23:00+08:00",
+            "raw_first_tick": "20261103092358",
+            "raw_sha256": "46bf807a0854e12847b4098659e5457f3ad00aae8cadfa55d6337cc5c9b5930e",
+            "session": "一般",
+            "side": "up",
+            "threshold": 0.005
+          },
+          {
+            "contract": "202611",
+            "date": "2026-11-03",
+            "matched": true,
+            "minute_first_touch": "2026-11-03 11:00:00+08:00",
+            "raw_first_tick": "20261103110049",
+            "raw_sha256": "46bf807a0854e12847b4098659e5457f3ad00aae8cadfa55d6337cc5c9b5930e",
+            "session": "一般",
+            "side": "down",
+            "threshold": 0.005
+          },
+          {
+            "contract": "202611",
+            "date": "2026-11-03",
+            "matched": true,
+            "minute_first_touch": null,
+            "raw_first_tick": null,
+            "raw_sha256": "46bf807a0854e12847b4098659e5457f3ad00aae8cadfa55d6337cc5c9b5930e",
+            "session": "一般",
+            "side": "up",
+            "threshold": 0.01
+          },
+          {
+            "contract": "202611",
+            "date": "2026-11-03",
+            "matched": true,
+            "minute_first_touch": "2026-11-03 11:35:00+08:00",
+            "raw_first_tick": "20261103113525",
+            "raw_sha256": "46bf807a0854e12847b4098659e5457f3ad00aae8cadfa55d6337cc5c9b5930e",
+            "session": "一般",
+            "side": "down",
+            "threshold": 0.01
+          },
+          {
+            "contract": "202611",
+            "date": "2026-11-03",
+            "matched": true,
+            "minute_first_touch": null,
+            "raw_first_tick": null,
+            "raw_sha256": "46bf807a0854e12847b4098659e5457f3ad00aae8cadfa55d6337cc5c9b5930e",
+            "session": "一般",
+            "side": "up",
+            "threshold": 0.02
+          },
+          {
+            "contract": "202611",
+            "date": "2026-11-03",
+            "matched": true,
+            "minute_first_touch": "2026-11-03 13:04:00+08:00",
+            "raw_first_tick": "20261103130401",
+            "raw_sha256": "46bf807a0854e12847b4098659e5457f3ad00aae8cadfa55d6337cc5c9b5930e",
+            "session": "一般",
+            "side": "down",
+            "threshold": 0.02
+          },
+          {
+            "contract": "202612",
+            "date": "2026-12-10",
+            "matched": true,
+            "minute_first_touch": "2026-12-09 20:37:00+08:00",
+            "raw_first_tick": "20261209203702",
+            "raw_sha256": "4380d5c41513511625aeda89f09af6b54e61a324d19003e93acb2e984c37e84e",
+            "session": "盤後",
+            "side": "up",
+            "threshold": 0.005
+          },
+          {
+            "contract": "202612",
+            "date": "2026-12-10",
+            "matched": true,
+            "minute_first_touch": null,
+            "raw_first_tick": null,
+            "raw_sha256": "4380d5c41513511625aeda89f09af6b54e61a324d19003e93acb2e984c37e84e",
+            "session": "盤後",
+            "side": "down",
+            "threshold": 0.005
+          },
+          {
+            "contract": "202612",
+            "date": "2026-12-10",
+            "matched": true,
+            "minute_first_touch": "2026-12-09 20:38:00+08:00",
+            "raw_first_tick": "20261209203811",
+            "raw_sha256": "4380d5c41513511625aeda89f09af6b54e61a324d19003e93acb2e984c37e84e",
+            "session": "盤後",
+            "side": "up",
+            "threshold": 0.01
+          },
+          {
+            "contract": "202612",
+            "date": "2026-12-10",
+            "matched": true,
+            "minute_first_touch": null,
+            "raw_first_tick": null,
+            "raw_sha256": "4380d5c41513511625aeda89f09af6b54e61a324d19003e93acb2e984c37e84e",
+            "session": "盤後",
+            "side": "down",
+            "threshold": 0.01
+          },
+          {
+            "contract": "202612",
+            "date": "2026-12-10",
+            "matched": true,
+            "minute_first_touch": "2026-12-09 21:44:00+08:00",
+            "raw_first_tick": "20261209214419",
+            "raw_sha256": "4380d5c41513511625aeda89f09af6b54e61a324d19003e93acb2e984c37e84e",
+            "session": "盤後",
+            "side": "up",
+            "threshold": 0.02
+          },
+          {
+            "contract": "202612",
+            "date": "2026-12-10",
+            "matched": true,
+            "minute_first_touch": null,
+            "raw_first_tick": null,
+            "raw_sha256": "4380d5c41513511625aeda89f09af6b54e61a324d19003e93acb2e984c37e84e",
+            "session": "盤後",
+            "side": "down",
+            "threshold": 0.02
+          },
+          {
+            "contract": "202612",
+            "date": "2026-12-10",
+            "matched": true,
+            "minute_first_touch": null,
+            "raw_first_tick": null,
+            "raw_sha256": "4380d5c41513511625aeda89f09af6b54e61a324d19003e93acb2e984c37e84e",
+            "session": "一般",
+            "side": "up",
+            "threshold": 0.005
+          },
+          {
+            "contract": "202612",
+            "date": "2026-12-10",
+            "matched": true,
+            "minute_first_touch": "2026-12-10 08:52:00+08:00",
+            "raw_first_tick": "20261210085231",
+            "raw_sha256": "4380d5c41513511625aeda89f09af6b54e61a324d19003e93acb2e984c37e84e",
+            "session": "一般",
+            "side": "down",
+            "threshold": 0.005
+          },
+          {
+            "contract": "202612",
+            "date": "2026-12-10",
+            "matched": true,
+            "minute_first_touch": null,
+            "raw_first_tick": null,
+            "raw_sha256": "4380d5c41513511625aeda89f09af6b54e61a324d19003e93acb2e984c37e84e",
+            "session": "一般",
+            "side": "up",
+            "threshold": 0.01
+          },
+          {
+            "contract": "202612",
+            "date": "2026-12-10",
+            "matched": true,
+            "minute_first_touch": "2026-12-10 09:18:00+08:00",
+            "raw_first_tick": "20261210091842",
+            "raw_sha256": "4380d5c41513511625aeda89f09af6b54e61a324d19003e93acb2e984c37e84e",
+            "session": "一般",
+            "side": "down",
+            "threshold": 0.01
+          },
+          {
+            "contract": "202612",
+            "date": "2026-12-10",
+            "matched": true,
+            "minute_first_touch": null,
+            "raw_first_tick": null,
+            "raw_sha256": "4380d5c41513511625aeda89f09af6b54e61a324d19003e93acb2e984c37e84e",
+            "session": "一般",
+            "side": "up",
+            "threshold": 0.02
+          },
+          {
+            "contract": "202612",
+            "date": "2026-12-10",
+            "matched": true,
+            "minute_first_touch": "2026-12-10 09:45:00+08:00",
+            "raw_first_tick": "20261210094503",
+            "raw_sha256": "4380d5c41513511625aeda89f09af6b54e61a324d19003e93acb2e984c37e84e",
+            "session": "一般",
+            "side": "down",
+            "threshold": 0.02
+          }
+        ],
+        "market_execution_claim": false,
+        "method": "independent Python CSV scan of native single-book rows; no bar-parser reuse",
+        "passed": 24
+      }
+    }
+  ],
+  "scheduler_observation": [
+    {
+      "base_date": "2026-12-10",
+      "first_publication_ready_at": "2026-12-11T06:37:09.451224+08:00",
+      "historical_ready_time_exact": true,
+      "latest_completion_delay_minutes": 17.55753425,
+      "ready_delay_minutes": 17.1575204,
+      "slot": "2026-12-11:06:20",
+      "within_readiness_target": true
+    },
+    {
+      "base_date": "2026-12-11",
+      "first_publication_ready_at": "2026-12-11T16:45:17.064389+08:00",
+      "historical_ready_time_exact": true,
+      "latest_completion_delay_minutes": 26.511682399999998,
+      "ready_delay_minutes": 25.28440648333333,
+      "slot": "2026-12-11:16:20",
+      "within_readiness_target": false
+    },
+    {
+      "base_date": "2026-12-11",
+      "first_publication_ready_at": "2026-12-11T18:45:06.071925+08:00",
+      "historical_ready_time_exact": true,
+      "latest_completion_delay_minutes": 25.499167133333334,
+      "ready_delay_minutes": 25.10119875,
+      "slot": "2026-12-11:18:20",
+      "within_readiness_target": false
+    }
+  ],
+  "browser_visual": {
+    "status": "not_verified",
+    "reason": "IAB unavailable; browser inventory has only Codex MCP Apps and no browser tabs; Arc relaunch not repeated after earlier prolonged hang."
+  },
+  "cloud": {
+    "status": "verified",
+    "canonical_data_commit": "7faecad328e626c62c3c97d3f2eb25101f8b3cd5",
+    "runs": [
+      {
+        "id": 48809350836,
+        "conclusion": "success",
+        "tests": 151
+      },
+      {
+        "id": 48812893134,
+        "conclusion": "success",
+        "tests": 154
+      },
+      {
+        "id": 48818820854,
+        "conclusion": "success",
+        "tests": 156
+      }
+    ],
+    "ledger": {
+      "all_prior_payloads_unchanged": true,
+      "at": "2026-12-12T00:00:41.628626+08:00",
+      "canonical_commit": "7faecad328e626c62c3c97d3f2eb25101f8b3cd5",
+      "downloaded_ledger_bytes": 25914839,
+      "immutable_prior_payloads_compared": 24,
+      "integrity": {
+        "events": 17387,
+        "head": "5c23c95cf99f1d2629086666c195792279df90f97acebc77fa19c6f61e279b0b",
+        "integrity": "ok",
+        "tamper_resistance": "local hash chain; privileged operators can rewrite; external checkpoint recommended"
+      },
+      "latest_unique_six": true,
+      "live_trading": false,
+      "main_public_sha256": "302adeef2f68bf92d19a6d9299fa2456a595934ccb706c5071e9620eaf5b21bf",
+      "parts": 45,
+      "published_prefix_verified": true,
+      "site_bytes_match": false,
+      "site_public_sha256": "33406d90a5328dc7f77356133118b20137f50913de0c568147ff200b1a1ba6a9",
+      "total_formal_forecasts": 30
+    },
+    "numeric": {
+      "base_date": "2026-12-11",
+      "same_input_zero_rate_rows_unchanged": 6366,
+      "changed_or_new_quote_input_rows": 0,
+      "observed_rate_iv_rows": 374,
+      "independent_black76_max_error": 9.549694368615746e-12,
+      "frozen_policy_and_product_guards_unchanged": true,
+      "champion_unchanged": true,
+      "audit_days": 32,
+      "audit_series": 211209,
+      "volume_differences": 0,
+      "numeric_price_differences": 0,
+      "unverifiable_price_series": 12,
+      "formal_trade_enabled": false,
+      "unannounced_total_still_unknown": true
+    },
+    "tail_independent": {
+      "real_slices": 5,
+      "scenarios_checked": 25,
+      "max_node_repricing_error": 2.2737367544323206e-13,
+      "max_mass_error": 0,
+      "max_forward_mean_error": 0,
+      "minimum_probability": -6.8833827526759706e-15,
+      "market_Q_or_P_accepted": false
+    },
+    "portable_offline_replay": {
+      "integrity": {
+        "events": 17387,
+        "head": "5c23c95cf99f1d2629086666c195792279df90f97acebc77fa19c6f61e279b0b",
+        "integrity": "ok",
+        "tamper_resistance": "local hash chain; privileged operators can rewrite; external checkpoint recommended"
+      },
+      "baseline_prefix_verified": true,
+      "unchanged_original_forecasts": 24,
+      "formal_forecasts": 30,
+      "paired_days": 31,
+      "paired_replay": {
+        "before_series": 204805,
+        "after_series": 204805,
+        "before_review": 99,
+        "after_review": 11,
+        "volume_differences": 0
+      },
+      "rate_iv_rows": 374,
+      "independent_black76_max_error": 9.549694368615746e-12,
+      "tail_scenarios": 25,
+      "tail_node_max_error": 2.2737367544323206e-13,
+      "tail_minimum_probability": -6.8833827526759706e-15,
+      "probability_roundoff_tolerance": 1e-10,
+      "browser_visual_verified": false,
+      "live_trading": false
+    },
+    "pages_run": {
+      "id": 48819807282,
+      "conclusion": "success"
+    },
+    "rv_factor": {
+      "factor_id": "tx_adjacent_minute_rv_single_book",
+      "version": "ten-domains-v4",
+      "value": 0.00020657461439137396,
+      "source_native_rv": 0.00020657461439137396,
+      "source_all_leg_rv": 0.00020657461439137396,
+      "eligible": true,
+      "source_record_id": "6d8281c8cd0059008fc2ede645f5b8522a65d68d724a676961637133564d603d",
+      "available_at": "2026-12-11T23:08:26.351715+08:00",
+      "snapshot_cutoff": "2026-12-11T23:57:43.617232+08:00",
+      "legacy_factor_absent_from_current": true
+    }
+  },
+  "public_site": {
+    "status": "verified",
+    "url": "https://acacer22100.github.io/taifex/lab-v3/#publicdata",
+    "http": {
+      "checks": [
+        {
+          "path": "index.html",
+          "http": 200,
+          "matches_canonical": true
+        },
+        {
+          "path": "app.js",
+          "http": 200,
+          "matches_canonical": true
+        },
+        {
+          "path": "engineering.js",
+          "http": 200,
+          "matches_canonical": true
+        },
+        {
+          "path": "data/public.json",
+          "http": 200,
+          "matches_canonical": true,
+          "sha256": "302adeef2f68bf92d19a6d9299fa2456a595934ccb706c5071e9620eaf5b21bf"
+        }
+      ],
+      "all_canonical_bytes_match": true
+    },
+    "note": "Initial Pages probe lagged main; final HTTP body checks all match canonical."
+  },
+  "private_site": {
+    "status": "verified_data_and_scripts",
+    "version": 11,
+    "source_commit": "23f334119673fb6d4ef349c2e7f269dedccffaaa",
+    "deployment": {
+      "id": "appgdep_6b1c1eaa5df88191a60c75cd63cace3d",
+      "project_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41",
+      "title": "Market Evolution Lab V3.0",
+      "version_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41~appgver_9a52664617b48191a1f6cf8569640f73",
+      "type": "publish",
+      "status": "succeeded",
+      "url": "https://market-evolution-lab-chris-v3.jacky999254.chatgpt.site",
+      "has_mcp": false,
+      "screenshot_asset_pointer": null,
+      "provider_deployment_id": "release---6b16bf01d93c8191858c64527ff5bb46",
+      "failure_message": null,
+      "env_set_revision": 0,
+      "updated_at": "2026-12-11T16:03:06.476978+00:00"
+    },
+    "owner_only": true,
+    "http": {
+      "checks": [
+        {
+          "path": "app.js",
+          "initial_http": 200,
+          "http": 200,
+          "sha256": "03ebb250f836a5b3fe629412d0509c559b147a479f4a79c8c02785a7f76b762d",
+          "matches_canonical": true
+        },
+        {
+          "path": "engineering.js",
+          "initial_http": 200,
+          "http": 200,
+          "sha256": "9214fc47111cde4974f6b43cf17a86d6fc3fc81173f5de78bdf669c2e571dc5e",
+          "matches_canonical": true
+        },
+        {
+          "path": "data/public.json",
+          "initial_http": 200,
+          "http": 200,
+          "sha256": "302adeef2f68bf92d19a6d9299fa2456a595934ccb706c5071e9620eaf5b21bf",
+          "matches_canonical": true
+        },
+        {
+          "path": "data/public.js",
+          "initial_http": 200,
+          "http": 200,
+          "sha256": "5ce262820222b9a37918fb93f8d698c705d101b72027101dc86309d4fc74dd3c",
+          "matches_canonical": true
+        },
+        {
+          "path": "index.html",
+          "initial_http": 307,
+          "http": 200,
+          "sha256": "dda1b1d4662344a4ddce40280fe31f5901caefbc9dd12ef92222f13e971b357a",
+          "matches_canonical": false
+        }
+      ],
+      "all_canonical_bytes_match": false,
+      "summary": {
+        "base_date": "2026-12-11",
+        "vix_date": "2026-12-11",
+        "vix_value": 42.69,
+        "full_audit_days": 32,
+        "source_pending": 0,
+        "rate_iv_rows": 374,
+        "integrity": "ok",
+        "live_trading": false,
+        "factor_version": "ten-domains-v4",
+        "native_rv_factor": 0.00020657461439137396,
+        "page_title": "Market Evolution Lab｜量化研究實驗室",
+        "critical_markers": {
+          "id=\"main\"": true,
+          "data/public.js?v=20261211-seven-engineering-r2": true,
+          "engineering.js?v=20261211-seven-engineering-r2": true,
+          "app.js?v=20261211-seven-engineering-r2": true
+        },
+        "canonical_text_retained_fraction": 1,
+        "html_bytes": 2746,
+        "canonical_html_bytes": 1625
+      },
+      "browser_visual_verified": false
+    },
+    "data_and_script_bytes_match": true,
+    "root_canonical_text_retained": true,
+    "note": "Same-origin index -> root redirect; all canonical HTML text retained with extra host markup. Data/scripts exactly match canonical. Browser visual not verified."
+  },
+  "no_paid_external_services": true,
+  "live_trading": false,
+  "summary": {
+    "canonical_commit": "7faecad328e626c62c3c97d3f2eb25101f8b3cd5",
+    "base_date": "2026-12-11",
+    "vix_value": 42.69,
+    "audit_days": 32,
+    "audit_series": 211209,
+    "review_series": 12,
+    "numeric_price_differences": 0,
+    "rate_iv_rows": 374,
+    "touch_dates": 32,
+    "tail_slices": 5,
+    "share_changes": 11,
+    "settlement_rows": 1663
+  },
+  "numerical_note": "Independent tail check permits probability roundoff down to -1e-10; observed minimum -6.88e-15. No market Q/P or execution flag enabled.",
+  "reproducible_command": "python tools/verify_seven_engineering.py",
+  "overall_full_project_acceptance": false,
+  "status": "engineering_subitems_verified_full_project_partial",
+  "verified_at_taipei": "2026-12-12T00:09:08+08:00",
+  "acceptance_by_item": {
+    "E1": "engineering_pass; multi-day timeliness partial (1/3 observed batches within 20-minute readiness target)",
+    "E2": "engineering_pass; 12 price-unverifiable series retained; not all-series-matched",
+    "E3": "research_scenario_pass; credit reference not full risk-free/funding/dividend model",
+    "E4": "evidence_pipeline_pass; effective index coefficients and dates still unverified",
+    "E5": "historical_engineering_pass; prospective touch/quote execution unvalidated",
+    "E6": "hypothetical_tail_numeric_pass; full market Q/P/executable EV disabled",
+    "E7": "matrix_engineering_pass; earlier calendars, temporary closures and historical effective versions incomplete"
+  },
+  "reproducible_commands": [
+    "python -m pytest tests -q",
+    "python tools/verify_seven_engineering.py",
+    "node tools/check_ui.cjs"
+  ]
+}

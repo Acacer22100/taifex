@@ -1,0 +1,20 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=require('node:path').resolve(__dirname,'..');
+const data=JSON.parse(fs.readFileSync(process.argv[2]||root+'/data/public.json','utf8'));
+const nodes=new Map();
+function node(s){if(s==='#vix-file')return null;if(!nodes.has(s))nodes.set(s,{innerHTML:'',textContent:'',value:'',classList:{toggle(){},remove(){}}});return nodes.get(s);}
+const context=vm.createContext({window:{MEL_DATA:data,addEventListener(){},scrollTo(){}},document:{querySelector:node,querySelectorAll:()=>[],body:{classList:{remove(){},toggle(){}}}},location:{hash:'#publicdata',protocol:'file:'},console,Intl,Date,Number,String,Math,Set,Map});
+vm.runInContext(fs.readFileSync(root+'/engineering.js','utf8'),context);
+vm.runInContext(fs.readFileSync(root+'/app.js','utf8'),context);
+for(const text of ['完整對帳','月末缺價','首次觸價','假設 Q 尾端','歷史日曆','完整市場 Q、P 與可成交期望值仍未啟用'])assert.ok(node('#main').innerHTML.includes(text),text);
+assert.ok(!node('#main').innerHTML.includes('undefined'));
+context.location.hash='#options';vm.runInContext('render()',context);
+const valid=data.options.chain.find(r=>r.observed_rate_scenario?.status==='research_scenario');assert.ok(valid,'actual observed-rate priced row required');
+node('#chain-contract').value=valid.contract;node('#chain-session').value=valid.session;node('#chain-kind').value='all';node('#chain-rate').value='observed';
+vm.runInContext('drawChain()',context);
+assert.ok(node('#chain-table').innerHTML.includes('research_scenario')||node('#chain-table').innerHTML.includes('unavailable'));
+assert.ok(!node('#chain-table').innerHTML.includes('undefined'));
+node('#chain-rate').value='zero';vm.runInContext('drawChain()',context);assert.ok(node('#chain-table').innerHTML.includes('零利率'));
+console.log(JSON.stringify({engineering_page:'passed',observed_rate_selector:'passed',zero_rate_selector:'passed',quote_rows:data.options.rows,full_audit_rows:data.intraday_full_audit.series_checked}));
+
+context.location.hash='#factors';vm.runInContext('render()',context);assert.ok(node('#main').innerHTML.includes('tx_adjacent_minute_rv_single_book'));console.log('native RV factor render passed; browser visual is still unverified');
