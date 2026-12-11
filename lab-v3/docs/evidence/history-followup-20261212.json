@@ -1,0 +1,318 @@
+{
+  "invariants": {
+    "canonical_data_commit": "805f2517e11ac2b2c6e7829b8c55a2b3419c5b08",
+    "all_30_prior_formal_forecasts_exact": true,
+    "total_formal_forecasts": 30,
+    "prior_17387_event_prefix_unchanged": true,
+    "reviewed_sources": 22,
+    "reviewed_artifact_errors": 0,
+    "observed_futures_product_year_ranges_matched": 23,
+    "remaining_index_calendar_dates": [
+      "2019-08-09",
+      "2019-09-30"
+    ],
+    "full_historical_audit_passed": false,
+    "audit_days": 32,
+    "audit_series": 211209,
+    "unpriced_review_cases": 12,
+    "live_trading": false,
+    "vix_date": "2026-12-11",
+    "vix_value": 42.69,
+    "ledger_integrity": {
+      "events": 17888,
+      "head": "89be8656b802457501292ddd865e16d5822d223a67d553eea3e4762ac4afc321",
+      "integrity": "ok",
+      "tamper_resistance": "local hash chain; privileged operators can rewrite; external checkpoint recommended"
+    }
+  },
+  "public_http": {
+    "canonical_data_commit": "805f2517e11ac2b2c6e7829b8c55a2b3419c5b08",
+    "checks": [
+      {
+        "path": "index.html",
+        "http": 200,
+        "sha256": "befa6673136bdf86bdfa0a66acb80b1cc0eb7678ffc1b7e2ce6c5c52373a14dc",
+        "matches": true
+      },
+      {
+        "path": "app.js",
+        "http": 200,
+        "sha256": "03ebb250f836a5b3fe629412d0509c559b147a479f4a79c8c02785a7f76b762d",
+        "matches": true
+      },
+      {
+        "path": "engineering.js",
+        "http": 200,
+        "sha256": "54691cf9011e37394cf3c5fbf5745143d0fbdd6c6531356dcdadc5b640a52d41",
+        "matches": true
+      },
+      {
+        "path": "data/public.json",
+        "http": 200,
+        "sha256": "9e273ea4d520e154583b6087f4df245aac158c43dafaba896404d9d6cf9a0acc",
+        "matches": true
+      },
+      {
+        "path": "data/public.js",
+        "http": 200,
+        "sha256": "a40c10a5bbb885a97410c55ab0637fc34acf0277e801af846c8a070e633f0c4a",
+        "matches": true
+      }
+    ],
+    "all_match": true,
+    "browser_visual_verified": false
+  },
+  "private_http": {
+    "checks": [
+      {
+        "path": "data/public.json",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "9e273ea4d520e154583b6087f4df245aac158c43dafaba896404d9d6cf9a0acc",
+        "matches_canonical": true
+      },
+      {
+        "path": "app.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "03ebb250f836a5b3fe629412d0509c559b147a479f4a79c8c02785a7f76b762d",
+        "matches_canonical": true
+      },
+      {
+        "path": "engineering.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "54691cf9011e37394cf3c5fbf5745143d0fbdd6c6531356dcdadc5b640a52d41",
+        "matches_canonical": true
+      },
+      {
+        "path": "data/public.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "a40c10a5bbb885a97410c55ab0637fc34acf0277e801af846c8a070e633f0c4a",
+        "matches_canonical": true
+      },
+      {
+        "path": "index.html",
+        "initial_http": 307,
+        "http": 200,
+        "sha256": "1bb3717c245501acc9915af67ded9be946c7fdc1b96756f70f27484006e07779",
+        "matches_canonical": false
+      }
+    ],
+    "all_canonical_bytes_match": false,
+    "summary": {
+      "base_date": "2026-12-11",
+      "vix_date": "2026-12-11",
+      "vix_value": 42.69,
+      "full_audit_days": 32,
+      "source_pending": 0,
+      "rate_iv_rows": 374,
+      "integrity": "ok",
+      "live_trading": false,
+      "factor_version": "ten-domains-v4",
+      "native_rv_factor": 0.00020657461439137396,
+      "page_title": "Market Evolution Lab｜量化研究實驗室",
+      "critical_markers": {
+        "id=\"main\"": true,
+        "data/public.js?v=20261212-history-r4": true,
+        "engineering.js?v=20261212-history-r4": true,
+        "app.js?v=20261212-history-r4": true
+      },
+      "canonical_text_retained_fraction": 1,
+      "html_bytes": 2709,
+      "canonical_html_bytes": 1595
+    },
+    "browser_visual_verified": false
+  },
+  "audit_volume_bad": 0,
+  "formal_guard_hashes": {
+    "config/policy.json": "f9aa5803c434cf65c2dee8bf06b9cfe84e00f3ff14dc0b0c625370a0762b64f9",
+    "config/products.json": "81a719308b00f2f9ff6b2218bbe545fde8fd5f2250113d8711b20b36be12f905",
+    "docs/CONSTITUTION.md": "76e9efd5d6cee241c0cc601b0a78d77e151c31d318215e9a2d7fe16f9427a3fa"
+  },
+  "champion": "empirical-horizon-v1",
+  "reviewed_source_ids": [
+    "calendar2017",
+    "calendar2018",
+    "settlement2018",
+    "closure20190809",
+    "closure20230803",
+    "closure2024100203",
+    "closure20240724",
+    "closure20241031",
+    "closure20260710",
+    "closure20261023",
+    "twseclosure20240725",
+    "taiex_methodology",
+    "settlement_revision2008",
+    "twseclosure20240724",
+    "twseclosure20241031",
+    "twseclosure20260710",
+    "twseclosure20261023",
+    "closure20190930",
+    "closure2024072425",
+    "twseclosure20230803",
+    "twseclosure20241002",
+    "twseclosure20241003"
+  ],
+  "at": "2026-12-12T02:41:00+08:00",
+  "new_checked_items": [
+    "A3b",
+    "A3c"
+  ],
+  "full_project_acceptance": false,
+  "original_13_core_subitems_accepted": false,
+  "browser_visual_verified": false,
+  "sources": {
+    "a": "8c8bab5d13a6becd1509a1cddd9635ea0559df98",
+    "b": "5bdd57b69884409b5967a2ca7101e216bbe3955a",
+    "c": "35a73d05a0d5bf6c53a6f0528c2e52b392682abb",
+    "d": "1027e387623d3c3f71a0713aab52658f3c7cdc46",
+    "final_data": "805f2517e11ac2b2c6e7829b8c55a2b3419c5b08"
+  },
+  "workflow_runs": [
+    {
+      "id": 48842597865,
+      "tests": 162,
+      "status": "success",
+      "scope": "first11 sources"
+    },
+    {
+      "id": 48843245036,
+      "tests": 162,
+      "status": "success_but_incomplete_artifact_acceptance",
+      "missing_sources": 6,
+      "retained_sources": 11
+    },
+    {
+      "id": 48845756044,
+      "tests": 163,
+      "status": "success",
+      "real_concurrent_write_retained_22_config_blobs_at": "48ee2e6ab661569db93ee1c1a2066e2c9ab0d1d3"
+    },
+    {
+      "id": 48846652137,
+      "tests": 164,
+      "status": "success",
+      "reviewed_sources": 22,
+      "source_errors": 0
+    },
+    {
+      "id": 48848218495,
+      "name": "Pages",
+      "status": "success",
+      "head": "805f2517e11ac2b2c6e7829b8c55a2b3419c5b08"
+    }
+  ],
+  "regression": {
+    "cause": "Older checkout git-adds the complete data/ tree; six source artifacts added by a newer commit were removed from current data tree.",
+    "fix": "Immutable reviewed inputs live in config/reference-evidence/; new committed-registry integration test checks every decompressed SHA. Original artifacts remain in local files and prior Git commits.",
+    "final_errors": 0,
+    "no_forecasts_lost": true
+  },
+  "private_deployment": {
+    "id": "appgdep_6b1c425bd6608191b714c1cda6f37af1",
+    "project_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41",
+    "title": "Market Evolution Lab V3.0",
+    "version_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41~appgver_c424968d19e0819192f791c00fb5912e",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://market-evolution-lab-chris-v3.jacky999254.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "release---6b16bf01d93c8191858c64527ff5bb46",
+    "failure_message": null,
+    "env_set_revision": 0,
+    "updated_at": "2026-12-11T18:35:24.453772+00:00"
+  },
+  "private_source_commit": "7aac47af744f5051b8c46575f72164e7692a2254",
+  "private_access": {
+    "version": 12,
+    "role": "owner",
+    "access_mode": "custom",
+    "owners": 1,
+    "users": 1,
+    "groups": 0,
+    "external": 0
+  },
+  "local_tests": 164,
+  "render_checks": {
+    "vm_only": true,
+    "observed_rate_selector": "passed",
+    "zero_rate_selector": "passed",
+    "native_rv_factor": "passed",
+    "every_registered_source_rendered": "passed",
+    "release_gate_failed_on_old_6_error_payload": true,
+    "release_gate_passed_on_final_payload": true,
+    "browser_visual_verified": false
+  },
+  "replay": {
+    "tool": "tools/verify_reviewed_history.py",
+    "read_only_ledger": true,
+    "observed_product_year_comparisons": 33,
+    "matched": 32,
+    "remaining_market": "TAIEX",
+    "remaining_year": 2019,
+    "remaining_dates": [
+      "2019-08-09",
+      "2019-09-30"
+    ],
+    "calendar_source_years": "2017-2027",
+    "missing_calendar_years": "2006-2016",
+    "full_historical_audit_passed": false
+  },
+  "price_diagnosis": {
+    "report": "reports/unpriced-series-diagnosis.json",
+    "canonical_case_data": "7faecad328e626c62c3c97d3f2eb25101f8b3cd5",
+    "cases": 12,
+    "zero_native_volume": 12,
+    "official_high_low_missing": 12,
+    "open_equals_close": 12,
+    "prior_or_supplemental_settlement_equal": 12,
+    "protocol_rule_found": true,
+    "daily_csv_mapping_and_per_case_opening_reference_certified": false,
+    "review_required_cases": 12,
+    "coverage_not_reduced": true
+  },
+  "next_checks": {
+    "existing_batch_date": "2026-12-14",
+    "timezone": "Asia/Taipei",
+    "existing_batch_times": [
+      "06:20",
+      "16:20",
+      "18:20"
+    ],
+    "twenty_minute_readiness_targets": [
+      "06:40",
+      "16:40",
+      "18:40"
+    ],
+    "must_measure_actual_website_visibility_separately": true,
+    "latest_forward_target_dates": [
+      "2026-12-14",
+      "2026-12-18",
+      "2027-01-12"
+    ],
+    "minimum_effective_training_origins_unchanged": 200
+  },
+  "remaining": [
+    "Browser desktop/narrow visual inspection and options rate selector",
+    "2006-2016 calendars and historical specification/fee/tax/settlement source text and versions",
+    "TWSE2019 two closure originals",
+    "Twelve native-price cases still reference-rule review required",
+    "Four index effective coefficients/daily effective shares/base and unannounced dividends",
+    "True cross-day timeliness; no manual run used as proof",
+    "Synchronous two-sided depth and real-quote paper execution",
+    "Mature true-forward multi-factor outcomes and full Q/P/executable EV"
+  ],
+  "boundaries": {
+    "zero_paid": true,
+    "live_trading": false,
+    "new_schedules": false,
+    "schedule_changes": false,
+    "request_cap_changes": false,
+    "promotion_threshold_changes": false,
+    "private_audience_changed": false
+  }
+}

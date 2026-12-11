@@ -8,6 +8,13 @@ vm.runInContext(fs.readFileSync(root+'/engineering.js','utf8'),context);
 vm.runInContext(fs.readFileSync(root+'/app.js','utf8'),context);
 for(const text of ['完整對帳','月末缺價','首次觸價','假設 Q 尾端','歷史日曆','完整市場 Q、P 與可成交期望值仍未啟用'])assert.ok(node('#main').innerHTML.includes(text),text);
 assert.ok(!node('#main').innerHTML.includes('undefined'));
+// A passing test job alone did not catch missing concurrently published inputs.
+// This release check ties the actual public payload to all reviewed inputs.
+const reviewed=JSON.parse(fs.readFileSync(root+'/config/reviewed-history.json','utf8')).sources;
+assert.equal(data.institution_audit.reviewed_history_errors?.length,0,'published reviewed-history artifacts must have no errors');
+assert.deepEqual(data.institution_audit.reviewed_history_sources.map(x=>x.id).sort(),reviewed.map(x=>x.id).sort(),'published payload must contain every registered reviewed source');
+for(const entry of reviewed)assert.ok(node('#main').innerHTML.includes(entry.id),'rendered historical source '+entry.id);
+assert.ok(node('#main').innerHTML.includes('unpriced-series-diagnosis.json'));
 context.location.hash='#options';vm.runInContext('render()',context);
 const valid=data.options.chain.find(r=>r.observed_rate_scenario?.status==='research_scenario');assert.ok(valid,'actual observed-rate priced row required');
 node('#chain-contract').value=valid.contract;node('#chain-session').value=valid.session;node('#chain-kind').value='all';node('#chain-rate').value='observed';
