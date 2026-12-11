@@ -1,0 +1,866 @@
+{
+  "at": "2026-12-12T02:07:19.628390+08:00",
+  "ledger_events": 17387,
+  "source_count": 17,
+  "results": [
+    {
+      "product": "TAIEX",
+      "year": 2017,
+      "before": {
+        "year": 2017,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2017-01-03",
+        "compared_to": "2017-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2017,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2017-01-03",
+        "compared_to": "2017-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2017,
+      "before": {
+        "year": 2017,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2017-01-03",
+        "compared_to": "2017-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2017,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2017-01-03",
+        "compared_to": "2017-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2017,
+      "before": {
+        "year": 2017,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2017-01-03",
+        "compared_to": "2017-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2017,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2017-01-03",
+        "compared_to": "2017-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2018,
+      "before": {
+        "year": 2018,
+        "status": "observed_date_range_matches",
+        "actual_dates": 247,
+        "compared_from": "2018-01-02",
+        "compared_to": "2018-12-28",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2018,
+        "status": "observed_date_range_matches",
+        "actual_dates": 247,
+        "compared_from": "2018-01-02",
+        "compared_to": "2018-12-28",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2018,
+      "before": {
+        "year": 2018,
+        "status": "observed_date_range_matches",
+        "actual_dates": 247,
+        "compared_from": "2018-01-02",
+        "compared_to": "2018-12-28",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2018,
+        "status": "observed_date_range_matches",
+        "actual_dates": 247,
+        "compared_from": "2018-01-02",
+        "compared_to": "2018-12-28",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2018,
+      "before": {
+        "year": 2018,
+        "status": "observed_date_range_matches",
+        "actual_dates": 247,
+        "compared_from": "2018-01-02",
+        "compared_to": "2018-12-28",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2018,
+        "status": "observed_date_range_matches",
+        "actual_dates": 247,
+        "compared_from": "2018-01-02",
+        "compared_to": "2018-12-28",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2019,
+      "before": {
+        "year": 2019,
+        "status": "date_differences_require_review",
+        "actual_dates": 242,
+        "compared_from": "2019-01-02",
+        "compared_to": "2019-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2019-08-09",
+          "2019-09-30"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2019,
+        "status": "date_differences_require_review",
+        "actual_dates": 242,
+        "compared_from": "2019-01-02",
+        "compared_to": "2019-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2019-08-09",
+          "2019-09-30"
+        ],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2019,
+      "before": {
+        "year": 2019,
+        "status": "date_differences_require_review",
+        "actual_dates": 242,
+        "compared_from": "2019-01-02",
+        "compared_to": "2019-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2019-08-09",
+          "2019-09-30"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2019,
+        "status": "date_differences_require_review",
+        "actual_dates": 242,
+        "compared_from": "2019-01-02",
+        "compared_to": "2019-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2019-09-30"
+        ],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2019,
+      "before": {
+        "year": 2019,
+        "status": "date_differences_require_review",
+        "actual_dates": 242,
+        "compared_from": "2019-01-02",
+        "compared_to": "2019-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2019-08-09",
+          "2019-09-30"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2019,
+        "status": "date_differences_require_review",
+        "actual_dates": 242,
+        "compared_from": "2019-01-02",
+        "compared_to": "2019-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2019-09-30"
+        ],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2020,
+      "before": {
+        "year": 2020,
+        "status": "observed_date_range_matches",
+        "actual_dates": 245,
+        "compared_from": "2020-01-02",
+        "compared_to": "2020-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2020,
+        "status": "observed_date_range_matches",
+        "actual_dates": 245,
+        "compared_from": "2020-01-02",
+        "compared_to": "2020-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2020,
+      "before": {
+        "year": 2020,
+        "status": "observed_date_range_matches",
+        "actual_dates": 245,
+        "compared_from": "2020-01-02",
+        "compared_to": "2020-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2020,
+        "status": "observed_date_range_matches",
+        "actual_dates": 245,
+        "compared_from": "2020-01-02",
+        "compared_to": "2020-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2020,
+      "before": {
+        "year": 2020,
+        "status": "observed_date_range_matches",
+        "actual_dates": 245,
+        "compared_from": "2020-01-02",
+        "compared_to": "2020-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2020,
+        "status": "observed_date_range_matches",
+        "actual_dates": 245,
+        "compared_from": "2020-01-02",
+        "compared_to": "2020-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2021,
+      "before": {
+        "year": 2021,
+        "status": "observed_date_range_matches",
+        "actual_dates": 244,
+        "compared_from": "2021-01-04",
+        "compared_to": "2021-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2021,
+        "status": "observed_date_range_matches",
+        "actual_dates": 244,
+        "compared_from": "2021-01-04",
+        "compared_to": "2021-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2021,
+      "before": {
+        "year": 2021,
+        "status": "observed_date_range_matches",
+        "actual_dates": 244,
+        "compared_from": "2021-01-04",
+        "compared_to": "2021-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2021,
+        "status": "observed_date_range_matches",
+        "actual_dates": 244,
+        "compared_from": "2021-01-04",
+        "compared_to": "2021-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2021,
+      "before": {
+        "year": 2021,
+        "status": "observed_date_range_matches",
+        "actual_dates": 244,
+        "compared_from": "2021-01-04",
+        "compared_to": "2021-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2021,
+        "status": "observed_date_range_matches",
+        "actual_dates": 244,
+        "compared_from": "2021-01-04",
+        "compared_to": "2021-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2022,
+      "before": {
+        "year": 2022,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2022-01-03",
+        "compared_to": "2022-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2022,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2022-01-03",
+        "compared_to": "2022-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2022,
+      "before": {
+        "year": 2022,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2022-01-03",
+        "compared_to": "2022-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2022,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2022-01-03",
+        "compared_to": "2022-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2022,
+      "before": {
+        "year": 2022,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2022-01-03",
+        "compared_to": "2022-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2022,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2022-01-03",
+        "compared_to": "2022-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2023,
+      "before": {
+        "year": 2023,
+        "status": "date_differences_require_review",
+        "actual_dates": 239,
+        "compared_from": "2023-01-03",
+        "compared_to": "2023-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2023-08-03"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2023,
+        "status": "date_differences_require_review",
+        "actual_dates": 239,
+        "compared_from": "2023-01-03",
+        "compared_to": "2023-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2023-08-03"
+        ],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2023,
+      "before": {
+        "year": 2023,
+        "status": "date_differences_require_review",
+        "actual_dates": 239,
+        "compared_from": "2023-01-03",
+        "compared_to": "2023-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2023-08-03"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2023,
+        "status": "observed_date_range_matches",
+        "actual_dates": 239,
+        "compared_from": "2023-01-03",
+        "compared_to": "2023-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2023,
+      "before": {
+        "year": 2023,
+        "status": "date_differences_require_review",
+        "actual_dates": 239,
+        "compared_from": "2023-01-03",
+        "compared_to": "2023-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2023-08-03"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2023,
+        "status": "observed_date_range_matches",
+        "actual_dates": 239,
+        "compared_from": "2023-01-03",
+        "compared_to": "2023-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2024,
+      "before": {
+        "year": 2024,
+        "status": "date_differences_require_review",
+        "actual_dates": 242,
+        "compared_from": "2024-01-02",
+        "compared_to": "2024-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2024-07-24",
+          "2024-07-25",
+          "2024-10-02",
+          "2024-10-03",
+          "2024-10-31"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2024,
+        "status": "date_differences_require_review",
+        "actual_dates": 242,
+        "compared_from": "2024-01-02",
+        "compared_to": "2024-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2024-10-02",
+          "2024-10-03"
+        ],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2024,
+      "before": {
+        "year": 2024,
+        "status": "date_differences_require_review",
+        "actual_dates": 242,
+        "compared_from": "2024-01-02",
+        "compared_to": "2024-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2024-07-24",
+          "2024-07-25",
+          "2024-10-02",
+          "2024-10-03",
+          "2024-10-31"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2024,
+        "status": "date_differences_require_review",
+        "actual_dates": 242,
+        "compared_from": "2024-01-02",
+        "compared_to": "2024-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2024-07-25"
+        ],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2024,
+      "before": {
+        "year": 2024,
+        "status": "date_differences_require_review",
+        "actual_dates": 242,
+        "compared_from": "2024-01-02",
+        "compared_to": "2024-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2024-07-24",
+          "2024-07-25",
+          "2024-10-02",
+          "2024-10-03",
+          "2024-10-31"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2024,
+        "status": "date_differences_require_review",
+        "actual_dates": 242,
+        "compared_from": "2024-01-02",
+        "compared_to": "2024-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2024-07-25"
+        ],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TMF",
+      "year": 2024,
+      "before": {
+        "year": 2024,
+        "status": "date_differences_require_review",
+        "actual_dates": 107,
+        "compared_from": "2024-07-29",
+        "compared_to": "2024-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2024-10-02",
+          "2024-10-03",
+          "2024-10-31"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2024,
+        "status": "observed_date_range_matches",
+        "actual_dates": 107,
+        "compared_from": "2024-07-29",
+        "compared_to": "2024-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2025,
+      "before": {
+        "year": 2025,
+        "status": "observed_date_range_matches",
+        "actual_dates": 243,
+        "compared_from": "2025-01-02",
+        "compared_to": "2025-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2025,
+        "status": "observed_date_range_matches",
+        "actual_dates": 243,
+        "compared_from": "2025-01-02",
+        "compared_to": "2025-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2025,
+      "before": {
+        "year": 2025,
+        "status": "observed_date_range_matches",
+        "actual_dates": 243,
+        "compared_from": "2025-01-02",
+        "compared_to": "2025-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2025,
+        "status": "observed_date_range_matches",
+        "actual_dates": 243,
+        "compared_from": "2025-01-02",
+        "compared_to": "2025-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2025,
+      "before": {
+        "year": 2025,
+        "status": "observed_date_range_matches",
+        "actual_dates": 243,
+        "compared_from": "2025-01-02",
+        "compared_to": "2025-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2025,
+        "status": "observed_date_range_matches",
+        "actual_dates": 243,
+        "compared_from": "2025-01-02",
+        "compared_to": "2025-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TMF",
+      "year": 2025,
+      "before": {
+        "year": 2025,
+        "status": "observed_date_range_matches",
+        "actual_dates": 243,
+        "compared_from": "2025-01-02",
+        "compared_to": "2025-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2025,
+        "status": "observed_date_range_matches",
+        "actual_dates": 243,
+        "compared_from": "2025-01-02",
+        "compared_to": "2025-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2026,
+      "before": {
+        "year": 2026,
+        "status": "date_differences_require_review",
+        "actual_dates": 228,
+        "compared_from": "2026-01-02",
+        "compared_to": "2026-12-11",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2026-07-10",
+          "2026-10-23"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2026,
+        "status": "observed_date_range_matches",
+        "actual_dates": 228,
+        "compared_from": "2026-01-02",
+        "compared_to": "2026-12-11",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2026,
+      "before": {
+        "year": 2026,
+        "status": "date_differences_require_review",
+        "actual_dates": 228,
+        "compared_from": "2026-01-02",
+        "compared_to": "2026-12-11",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2026-07-10",
+          "2026-10-23"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2026,
+        "status": "observed_date_range_matches",
+        "actual_dates": 228,
+        "compared_from": "2026-01-02",
+        "compared_to": "2026-12-11",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2026,
+      "before": {
+        "year": 2026,
+        "status": "date_differences_require_review",
+        "actual_dates": 228,
+        "compared_from": "2026-01-02",
+        "compared_to": "2026-12-11",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2026-07-10",
+          "2026-10-23"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2026,
+        "status": "observed_date_range_matches",
+        "actual_dates": 228,
+        "compared_from": "2026-01-02",
+        "compared_to": "2026-12-11",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TMF",
+      "year": 2026,
+      "before": {
+        "year": 2026,
+        "status": "date_differences_require_review",
+        "actual_dates": 228,
+        "compared_from": "2026-01-02",
+        "compared_to": "2026-12-11",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2026-07-10",
+          "2026-10-23"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2026,
+        "status": "observed_date_range_matches",
+        "actual_dates": 228,
+        "compared_from": "2026-01-02",
+        "compared_to": "2026-12-11",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    }
+  ],
+  "formal_ledger_read_only": true,
+  "full_historical_audit_passed": false
+}

@@ -6,7 +6,9 @@ from pathlib import Path
 def read_snapshot(root,spec):
     sha=spec['sha256']
     if not re.fullmatch('[0-9a-f]{64}',sha):raise ValueError('invalid evidence checksum')
-    path=Path(root)/'data/reference-evidence'/f'{sha}.gz'
+    # These reviewed artifacts are source inputs. data/ is replaced by each
+    # canonical data writer and must not own concurrently published inputs.
+    path=Path(root)/'config/reference-evidence'/f'{sha}.gz'
     blob=gzip.decompress(path.read_bytes())
     if hashlib.sha256(blob).hexdigest()!=sha:raise ValueError('reviewed official evidence changed')
     if spec.get('format')=='pdf' and not blob.startswith(b'%PDF-'):raise ValueError('not a reviewed PDF')

@@ -9,6 +9,7 @@ function engineeringPanel(){
  notice(`來源待補 ${n(a.source_pending_files,0)}；${esc(a.status||'尚未啟用')}。成交量另扣指定日期官方鉅額；單式委託簿價格與分配腿價分列。`)+
  table(['交易日','組合','成交量相符','零成交','價格／資料待審'],(a.days||[]).map(x=>[x.trade_date,n(x.series,0),n(x.regular_volume_matches,0),n(x.inactive_series,0),n(x.review_series,0)]))+
  `<p>${link('data/curated/intraday-full-audit.parquet','完整逐列對帳')} · ${link('reports/intraday-full-audit.json','差異與來源報告')}</p>`+
+ `<p>${link('reports/unpriced-series-diagnosis.json','12 組無單式成交價格的逐案補證')}：已找到官方行情參考值規則，仍保留日表對應與每組開盤參考價待驗；參考值不視為實際成交價。</p>`+
  `<h2>期限利率定價情境</h2><p>已算出 ${n(r.iv_rows,0)} 筆情境 IV；選擇權鏈可切換零利率與觀測信用利率。這不是無風險曲線。</p>`+
  table(['商品／契約','利率日','期限年率','持有成本','已公告除息到期值','殘差','完整股利'],(r.carry_scenarios||[]).map(x=>[esc(x.product+' '+x.contract),x.rate_reference?.observation_date,pct(x.rate_reference?.annual_rate,4),n(x.carry_points),n(x.announced_dividend_future_value_points),n(x.residual_points),'未知']))+
  notice((r.limitations||[]).map(esc).join('；'))+

@@ -23,8 +23,8 @@ def test_annual_missing_date_is_retained_separately_from_verified_closure():
 
 def test_evidence_corruption_and_future_observation_fail_closed(tmp_path):
     blob=b'%PDF-1.7 immutable';sha=hashlib.sha256(blob).hexdigest()
-    raw=tmp_path/'data/reference-evidence';raw.mkdir(parents=True);p=raw/f'{sha}.gz';p.write_bytes(gzip.compress(blob))
-    cfg=tmp_path/'config';cfg.mkdir()
+    raw=tmp_path/'config/reference-evidence';raw.mkdir(parents=True);p=raw/f'{sha}.gz';p.write_bytes(gzip.compress(blob))
+    cfg=tmp_path/'config'
     spec={'id':'fixture','sha256':sha,'format':'pdf','observed_at':'2026-12-12T01:00:00+08:00','year':2018,'closed_dates':['2018-02-13']}
     (cfg/'reviewed-history.json').write_text(json.dumps({'sources':[spec]}))
     assert load(tmp_path,'2026-12-12T00:59:00+08:00')==([],[])
@@ -41,3 +41,11 @@ def test_exchange_notice_is_not_reused_as_other_markets_official_proof():
     spec={'id':'twse','kind':'special_closure','year':2024,'closed_dates':['2024-07-25'],'markets':['TAIEX'],'sha256':'a'*64}
     assert len(closure_rows([spec],2024,'TAIEX'))==1
     assert closure_rows([spec],2024,'TX')==[]
+
+def test_committed_registry_resolves_every_immutable_source_artifact():
+    from mel.core import ROOT
+    registry=json.loads((ROOT/'config/reviewed-history.json').read_text('utf8'))
+    valid,errors=load(ROOT,'2100-01-01T00:00:00+08:00')
+    assert not errors,errors
+    assert len(valid)==len(registry['sources'])
+    assert {2017,2018}<=set(annual_calendars(valid))

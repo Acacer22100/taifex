@@ -1,0 +1,41 @@
+"""Offline reviewed-calendar replay against a restored read-only canonical ledger."""
+import argparse,json,sqlite3,sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from mel.core import ROOT,now
+from mel.reviewed_history import load,annual_calendars,closure_rows
+from mel.institution_audit import calendar_check
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--ledger',type=Path,required=True,help='Already restored SQLite ledger; opened mode=ro')
+    parser.add_argument('--output',type=Path,required=True,help='Separate verification JSON; cannot be the ledger')
+    args=parser.parse_args()
+    if args.output.resolve()==args.ledger.resolve():raise ValueError('output must not overwrite ledger')
+    db=sqlite3.connect(args.ledger.resolve().as_uri()+'?mode=ro',uri=True)
+    sources,errors=load(ROOT,now())
+    if errors:raise ValueError(errors)
+    datasets={}
+    for (payload,) in db.execute("SELECT payload FROM events WHERE kind='dataset' ORDER BY seq"):
+        d=json.loads(payload)
+        if d['source'].startswith('calendar_audit_'):datasets[int(d['source'].rsplit('_',1)[1])]=d['rows']
+    datasets.update({y:d['rows'] for y,d in annual_calendars(sources).items()})
+    dates={p:set() for p in ['TAIEX','TX','MTX','TMF']}
+    for (payload,) in db.execute("SELECT payload FROM events WHERE kind='price' AND key LIKE 'TAIEX:%'"):
+        dates['TAIEX'].add(json.loads(payload)['date'])
+    for (payload,) in db.execute("SELECT payload FROM events WHERE kind='futures_history_month'"):
+        d=json.loads(payload)
+        if d['product'] in dates:dates[d['product']].update(r['date'] for r in d['rows'] if r['session']=='一般' and (r.get('volume') or 0)>0)
+    results=[]
+    for year,rows in sorted(datasets.items()):
+        for product,actual in dates.items():
+            if not any(d.startswith(str(year)) for d in actual):continue
+            before=calendar_check(year,rows,actual)
+            after=calendar_check(year,rows+closure_rows(sources,year,product),actual)
+            results.append({'product':product,'year':year,'before':before,'after':after})
+    out={'at':now(),'ledger_events':db.execute('SELECT COUNT(*) FROM events').fetchone()[0],
+        'source_count':len(sources),'results':results,'formal_ledger_read_only':True,'full_historical_audit_passed':False}
+    args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf8')
+    print(json.dumps({'source_count':len(sources),'comparisons':len(results),'matched':sum(r['after']['status']=='observed_date_range_matches' for r in results),'full_historical_audit_passed':False}))
+
+if __name__=='__main__':main()
