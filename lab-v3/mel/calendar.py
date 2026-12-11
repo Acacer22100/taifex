@@ -2,6 +2,11 @@ from datetime import date,datetime,timedelta
 import re
 from .core import TPE
 
+def calendar_row_is_closed(label,notes=()):
+    text=str(label)+' '+(' '.join(map(str,notes)) if isinstance(notes,(list,tuple)) else str(notes))
+    if re.search('市場無交易|僅辦理結算交割|不交易',text):return True
+    return '開始交易' not in str(label) and '最後交易' not in str(label)
+
 class Calendar:
     def __init__(self,records):
         self.holidays=set();self.years=set();self.revisions=[]
@@ -10,7 +15,7 @@ class Calendar:
             if str(data.get('stat','')).lower()!='ok' or not data.get('data'):continue
             self.years.add(rec['year']);self.revisions.append(rec.get('_id'))
             for row in data['data']:
-                if '開始交易' not in row[1] and '最後交易' not in row[1]:self.holidays.add(row[0])
+                if calendar_row_is_closed(row[1],row[2:]):self.holidays.add(row[0])
     def is_open(self,d):
         d=date.fromisoformat(str(d))
         if d.year not in self.years:raise ValueError(f'official calendar missing: {d.year}')

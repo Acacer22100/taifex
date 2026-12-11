@@ -3,7 +3,7 @@ import pytest
 from mel.tail_scenarios import complete_tails
 
 def test_distinct_tail_completions_preserve_observed_calls_mass_and_forward():
-    # Independent finite distribution: support 0,80,100,120,200; mean 108.
+    # Independent finite distribution: support 0,80,100,120,200; mean 110.
     support=np.array([0,80,100,120,200]);mass=np.array([.1,.2,.3,.2,.2]);forward=float(support@mass)
     strikes=np.array([70.,90.,110.,130.]);calls=np.maximum(support[None,:]-strikes[:,None],0)@mass*.98
     r=complete_tails(strikes,calls,forward,.98)

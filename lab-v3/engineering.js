@@ -26,6 +26,7 @@ function engineeringPanel(){
  `<h2>歷史日曆、規格與結算稽核</h2>`+
  table(['年度','實際價格日期數','日曆／價格比較','官方表列休市但有價格','表列開市但缺價格','歷史發布版本'],(h.calendar_matrix||[]).map(x=>[x.year,x.actual_dates,esc(x.status),(x.calendar_missing_dates||[]).length,(x.calendar_only_dates||[]).length,'未認證']))+
  table(['商品','目前設定乘數','規格首次觀測','歷史規格生效日'],(h.product_versions||[]).map(x=>[x.product,x.current_config_multiplier,fmt(x.observed_at),'未知']))+
+ table(['期貨商品','年度','實際日盤日期數','日曆／成交日比較'],(h.futures_calendar_matrix||[]).filter(x=>x.actual_dates).map(x=>[x.product,x.year,x.actual_dates,esc(x.status)]))+
  table(['期貨／選擇權','年度','結算日比較','筆數'],(h.settlement_date_summary||[]).map(x=>[x.kind,x.year,esc(x.status),x.rows]))+
  notice((h.limitations||[]).map(esc).join('；'))+
  `<p>${link('reports/corporate-evidence.json','公司行動證據')} · ${link('reports/tail-scenarios.json','尾端壓力及數值檢查')} · ${link('reports/institution-audit.json','歷史制度矩陣')} · ${link('reports/settlement-date-audit-detail.json','完整結算日差異')}</p>`;

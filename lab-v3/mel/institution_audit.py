@@ -3,14 +3,14 @@ import json,re
 from datetime import date,timedelta
 from collections import Counter
 from .core import ROOT,now,num,write_json
-from .calendar import Calendar
+from .calendar import Calendar,calendar_row_is_closed
 
 VERSION='institution-coverage-audit-v1'
 
 def calendar_check(year,rows,actual_dates):
     actual=sorted(d for d in set(actual_dates) if d.startswith(str(year)))
     if not rows:return {'year':year,'status':'calendar_missing','actual_dates':len(actual),'calendar_missing_dates':actual,'calendar_only_dates':[]}
-    closed={r['Date'] for r in rows if '開始交易' not in r['label'] and '最後交易' not in r['label']}
+    closed={r['Date'] for r in rows if calendar_row_is_closed(r['label'],r.get('notes',[]))}
     if not actual:return {'year':year,'status':'no_observed_trade_dates','actual_dates':0,'calendar_missing_dates':[],'calendar_only_dates':[]}
     first=date.fromisoformat(actual[0]);last=date.fromisoformat(actual[-1]);expected=set();d=first
     while d<=last:
@@ -29,7 +29,24 @@ def run(ledger,datasets,frames,at=None):
         ds=calendars.get(y,{});row=calendar_check(y,ds.get('rows',[]),dates)
         row.update(source_id=ds.get('_id'),first_observed_at=ds.get('retrieved_at'),historical_vintage_verified=False)
         matrix.append(row)
-    cal=Calendar([{'year':y,'data':{'stat':'OK','data':[[r['Date'],r['label']] for r in ds['rows']]}} for y,ds in calendars.items()])
+    # Also compare actual day-session futures dates; do not infer missing
+    # product years as pre-listing years without an official listing notice.
+    future_dates={p:set() for p in ['TX','MTX','TMF']};month_sources={}
+    for rec in ledger.db.execute("SELECT id,payload FROM events WHERE kind='futures_history_month' ORDER BY seq"):
+        ds=json.loads(rec['payload'])
+        if ds.get('retrieved_at','')>at:continue
+        p=ds.get('product')
+        if p not in future_dates:continue
+        month_sources[(p,ds['year'],ds['month'])]=(rec['id'],ds)
+    for (p,y,m),(identity,ds) in month_sources.items():
+        future_dates[p].update(r['date'] for r in ds['rows'] if r['session']=='一般' and (r.get('volume') or 0)>0)
+    future_matrix=[]
+    for p,observed in future_dates.items():
+        for y in years:
+            row=calendar_check(y,calendars.get(y,{}).get('rows',[]),observed)
+            row.update(product=p,source_ids=[identity for (product,year,month),(identity,ds) in month_sources.items() if product==p and year==y])
+            future_matrix.append(row)
+    cal=Calendar([{'year':y,'data':{'stat':'OK','data':[[r['Date'],r['label'],' '.join(map(str,r.get('notes',[])))] for r in ds['rows']]}} for y,ds in calendars.items()])
     settlements=[]
     for key in ['future_final_history','option_final_history']:
         ds=datasets.get(key,{})
@@ -58,7 +75,7 @@ def run(ledger,datasets,frames,at=None):
     counts=Counter((r['kind'],r['date'][:4],r['status']) for r in settlements)
     summary=[{'kind':k,'year':int(y),'status':s,'rows':n} for (k,y,s),n in sorted(counts.items())]
     write_json(ROOT/'reports/settlement-date-audit-detail.json',{'at':at,'rows':settlements})
-    result={'version':VERSION,'at':at,'calendar_matrix':matrix,'product_versions':versions,'observed_fees_and_taxes':taxes,
+    result={'version':VERSION,'at':at,'calendar_matrix':matrix,'futures_calendar_matrix':future_matrix,'product_versions':versions,'observed_fees_and_taxes':taxes,
       'settlement_date_summary':summary,'settlement_rows_checked':len(settlements),
       'settlement_difference_sample':[r for r in settlements if r['status']=='historical_rule_or_calendar_difference'][:30],
       'detail_path':'reports/settlement-date-audit-detail.json','full_historical_audit_passed':False,
