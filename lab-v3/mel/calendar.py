@@ -2,9 +2,20 @@ from datetime import date,datetime,timedelta
 import re
 from .core import TPE
 
-def calendar_row_is_closed(label,notes=()):
+def calendar_row_is_closed(label,notes=(),row_date=None):
     text=str(label)+' '+(' '.join(map(str,notes)) if isinstance(notes,(list,tuple)) else str(notes))
-    if re.search('市場無交易|僅辦理結算交割|不交易',text):return True
+    closed_pattern='市場無交易|僅辦理結算交割|不交易'
+    if re.search(closed_pattern,str(label)):return True
+    if re.search(closed_pattern,text):
+        # A last-trading-day note may describe the FOLLOWING settlement-only
+        # dates (2023-01-17). Only apply a dated note to its referenced row.
+        if row_date and ('開始交易' in str(label) or '最後交易' in str(label)):
+            target=date.fromisoformat(row_date)
+            clauses=[s for s in re.split('[。；\\n]',text) if re.search(closed_pattern,s)]
+            for clause in clauses:
+                refs={(int(m),int(d)) for m,d in re.findall(r'(\d{1,2})月(\d{1,2})日',clause)}
+                if not refs or (target.month,target.day) in refs:return True
+        else:return True
     return '開始交易' not in str(label) and '最後交易' not in str(label)
 
 class Calendar:
@@ -15,7 +26,7 @@ class Calendar:
             if str(data.get('stat','')).lower()!='ok' or not data.get('data'):continue
             self.years.add(rec['year']);self.revisions.append(rec.get('_id'))
             for row in data['data']:
-                if calendar_row_is_closed(row[1],row[2:]):self.holidays.add(row[0])
+                if calendar_row_is_closed(row[1],row[2:],row[0]):self.holidays.add(row[0])
     def is_open(self,d):
         d=date.fromisoformat(str(d))
         if d.year not in self.years:raise ValueError(f'official calendar missing: {d.year}')

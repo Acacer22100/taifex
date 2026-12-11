@@ -252,6 +252,16 @@ def collect(ledger,fetch,cal,deadline):
     calendar_failures=0;calendar_budget_start=fetch.count
     evidence_path=ROOT/'config/calendar-evidence.json'
     calendar_evidence=json.loads(evidence_path.read_text('utf8')).get('years',{}) if evidence_path.exists() else {}
+    # Reviewed immutable older artifacts are imported without extra HTTP calls.
+    from .reviewed_history import load,annual_calendars
+    reviewed,review_errors=load(ROOT,now())
+    for year,spec in annual_calendars(reviewed).items():
+        key=f'calendar_audit_{year}';hashes=sorted(s['sha256'] for s in spec['sources']);prior=latest(ledger,key)
+        if prior and prior.get('metadata',{}).get('reviewed_artifact_hashes')==hashes:continue
+        identity=save_dataset(ledger,key,spec['rows'],metadata={'year':year,'reviewed_artifact_hashes':hashes,
+          'sources':spec['sources'],'first_observed_only':True,'special_closures_complete':False,'publication_time_verified':False})
+        status[key]={'status':'ok','rows':len(spec['rows']),'record_id':identity,'http_requests':0}
+    if review_errors:status['reviewed_history']={'status':'evidence_rejected','errors':review_errors}
     for year in reversed(range(2006,int(today[:4])+2)):
         key=f'calendar_audit_{year}';prior=latest(ledger,key)
         if prior and (year<int(today[:4]) or prior['retrieved_at'][:7]==today[:7]):continue

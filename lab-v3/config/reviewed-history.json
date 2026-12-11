@@ -1,0 +1,273 @@
+{
+  "version": "reviewed-official-history-v1",
+  "sources": [
+    {
+      "id": "calendar2017",
+      "year": 2017,
+      "kind": "annual_calendar",
+      "format": "pdf",
+      "url": "https://www.taifex.com.tw/eng/eng11/Newsletter_December%202016_2.pdf",
+      "sha256": "990d7f59222449dbb520643e75969cb9a6557da4da692ce283eeece99aa75d5b",
+      "observed_at": "2026-12-11T17:51:01.187485+00:00",
+      "stated_publication_date": "2016-12",
+      "historical_vintage_verified": false,
+      "closed_dates": [
+        "2017-01-02",
+        "2017-01-25",
+        "2017-01-26",
+        "2017-01-27",
+        "2017-01-30",
+        "2017-01-31",
+        "2017-02-01",
+        "2017-02-27",
+        "2017-02-28",
+        "2017-04-03",
+        "2017-04-04",
+        "2017-05-01",
+        "2017-05-29",
+        "2017-05-30",
+        "2017-10-04",
+        "2017-10-09",
+        "2017-10-10"
+      ],
+      "open_dates": [
+        "2017-02-18",
+        "2017-06-03",
+        "2017-09-30"
+      ],
+      "scope": "regular/day session dates; no inference about prior-calendar-day after-hours session",
+      "review": "PDF rendered and market-open/market-close columns visually checked; settlement-only supplement separately verified",
+      "special_closures_complete": false
+    },
+    {
+      "id": "calendar2018",
+      "year": 2018,
+      "kind": "annual_calendar",
+      "format": "pdf",
+      "url": "https://www.taifex.com.tw/eng/eng11/Newsletter_Dec%202017.pdf",
+      "sha256": "fc0181cfd355587d21b40a1fe814d025d06096b673a81523e1b0f6f910b24398",
+      "observed_at": "2026-12-11T17:51:02.441579+00:00",
+      "stated_publication_date": "2017-12",
+      "historical_vintage_verified": false,
+      "closed_dates": [
+        "2018-01-01",
+        "2018-02-15",
+        "2018-02-16",
+        "2018-02-19",
+        "2018-02-20",
+        "2018-02-28",
+        "2018-04-04",
+        "2018-04-05",
+        "2018-04-06",
+        "2018-05-01",
+        "2018-06-18",
+        "2018-09-24",
+        "2018-10-10",
+        "2018-12-31"
+      ],
+      "open_dates": [
+        "2018-03-31",
+        "2018-12-22"
+      ],
+      "scope": "regular/day session dates; no inference about prior-calendar-day after-hours session",
+      "review": "PDF rendered and market-open/market-close columns visually checked; settlement-only supplement separately verified",
+      "special_closures_complete": false
+    },
+    {
+      "id": "settlement2018",
+      "year": 2018,
+      "kind": "calendar_supplement",
+      "format": "pdf",
+      "url": "https://www.taifex.com.tw/chinese/11/attach/%E6%96%B0%E8%81%9E%E7%A8%BF%28%E7%84%A1ISO%29_%E7%AC%AC2%E6%AC%A1.pdf",
+      "sha256": "f78f1a28535cdfa802ffb97f717719ef8d9bbef7ac34b2810be9623374a71264",
+      "observed_at": "2026-12-11T17:51:02.776432+00:00",
+      "stated_publication_date": "2018-02-05",
+      "historical_vintage_verified": false,
+      "closed_dates": [
+        "2018-02-13",
+        "2018-02-14"
+      ],
+      "open_dates": [],
+      "scope": "regular/day session dates; no inference about prior-calendar-day after-hours session",
+      "review": "PDF rendered and market-open/market-close columns visually checked; settlement-only supplement separately verified",
+      "special_closures_complete": false
+    },
+    {
+      "id": "closure20190809",
+      "year": 2019,
+      "kind": "special_closure",
+      "format": "html",
+      "url": "https://www.taifex.com.tw/cht/11/newsDetail?idx=9624&newsType=1",
+      "sha256": "fb6b0429ac007c30ced897fe4a6518e700f833941fe795b8cc5818467f57c658",
+      "observed_at": "2026-12-11T17:51:03.559118+00:00",
+      "stated_publication_date": "2019-08-08",
+      "historical_vintage_verified": false,
+      "closed_dates": [
+        "2019-08-09"
+      ],
+      "open_dates": [],
+      "scope": "regular/day session dates; no inference about prior-calendar-day after-hours session",
+      "review": "Official article title/date/body checked; whole original response bytes retained",
+      "special_closures_complete": false
+    },
+    {
+      "id": "closure20230803",
+      "year": 2023,
+      "kind": "special_closure",
+      "format": "html",
+      "url": "https://www.taifex.com.tw/cht/11/newsDetail?idx=14491&newsType=1",
+      "sha256": "9ca2044088eb181f9f288c64b534b4e808aa29dabf2fce9a20b100c34c3c964a",
+      "observed_at": "2026-12-11T17:51:03.190356+00:00",
+      "stated_publication_date": "2023-08-02",
+      "historical_vintage_verified": false,
+      "closed_dates": [
+        "2023-08-03"
+      ],
+      "open_dates": [],
+      "scope": "regular/day session dates; no inference about prior-calendar-day after-hours session",
+      "review": "Official article title/date/body checked; whole original response bytes retained",
+      "special_closures_complete": false
+    },
+    {
+      "id": "closure2024100203",
+      "year": 2024,
+      "kind": "special_closure",
+      "format": "html",
+      "url": "https://www.taifex.com.tw/cht/11/newsDetail?idx=15394&newsType=1",
+      "sha256": "4fddc8d2785268dd9880eec01ec6b7312c21613a64345ef5f0fb8e9b532383c3",
+      "observed_at": "2026-12-11T17:51:03.391450+00:00",
+      "stated_publication_date": "2024-10-02",
+      "historical_vintage_verified": false,
+      "closed_dates": [
+        "2024-10-02",
+        "2024-10-03"
+      ],
+      "open_dates": [],
+      "scope": "regular/day session dates; no inference about prior-calendar-day after-hours session",
+      "review": "Official article title/date/body checked; whole original response bytes retained",
+      "special_closures_complete": false
+    },
+    {
+      "id": "closure20240724",
+      "year": 2024,
+      "kind": "special_closure",
+      "format": "html",
+      "url": "https://www.taifex.com.tw/cht/11/newsDetail?idx=15239&newsType=1",
+      "sha256": "715be811a76f2df9cb3060eff9e20ff9164b87987cc5fbc9bf757899e98e3bff",
+      "observed_at": "2026-12-11T17:56:54.873727+00:00",
+      "stated_publication_date": "2024-07-23",
+      "historical_vintage_verified": false,
+      "closed_dates": [
+        "2024-07-24"
+      ],
+      "open_dates": [],
+      "markets": [
+        "TX",
+        "MTX",
+        "TMF",
+        "TXO"
+      ],
+      "scope": "regular/day session dates; prior-calendar-day after-hours not inferred",
+      "review": "Official title/date/body checked; original response archived",
+      "special_closures_complete": false
+    },
+    {
+      "id": "closure20241031",
+      "year": 2024,
+      "kind": "special_closure",
+      "format": "html",
+      "url": "https://www.taifex.com.tw/cht/11/newsDetail?idx=15446&newsType=1",
+      "sha256": "e0adbb92f3d531b8fd9d2c5f9bf2666d78c6d1b979fd339bca816d2a25584a1a",
+      "observed_at": "2026-12-11T17:56:54.999430+00:00",
+      "stated_publication_date": "2024-10-30",
+      "historical_vintage_verified": false,
+      "closed_dates": [
+        "2024-10-31"
+      ],
+      "open_dates": [],
+      "markets": [
+        "TX",
+        "MTX",
+        "TMF",
+        "TXO"
+      ],
+      "scope": "regular/day session dates; prior-calendar-day after-hours not inferred",
+      "review": "Official title/date/body checked; original response archived",
+      "special_closures_complete": false
+    },
+    {
+      "id": "closure20260710",
+      "year": 2026,
+      "kind": "special_closure",
+      "format": "html",
+      "url": "https://www.taifex.com.tw/cht/11/newsDetail?idx=17137&newsType=1",
+      "sha256": "200b496e1d6a58f4529fc91fa48980b9cb03f6d9079cd6d04850e4637dd9eed2",
+      "observed_at": "2026-12-11T17:56:55.106857+00:00",
+      "stated_publication_date": "2026-07-09",
+      "historical_vintage_verified": false,
+      "closed_dates": [
+        "2026-07-10"
+      ],
+      "open_dates": [],
+      "markets": [
+        "TX",
+        "MTX",
+        "TMF",
+        "TXO"
+      ],
+      "scope": "regular/day session dates; prior-calendar-day after-hours not inferred",
+      "review": "Official title/date/body checked; original response archived",
+      "special_closures_complete": false
+    },
+    {
+      "id": "closure20261023",
+      "year": 2026,
+      "kind": "special_closure",
+      "format": "html",
+      "url": "https://www.taifex.com.tw/cht/11/newsDetail?idx=17441&newsType=1",
+      "sha256": "275f1c6855c54b5513b5f8dafe61b013c5de374c2457435f432d20dc31fa8da7",
+      "observed_at": "2026-12-11T17:56:55.227910+00:00",
+      "stated_publication_date": "2026-10-22",
+      "historical_vintage_verified": false,
+      "closed_dates": [
+        "2026-10-23"
+      ],
+      "open_dates": [],
+      "markets": [
+        "TX",
+        "MTX",
+        "TMF",
+        "TXO"
+      ],
+      "scope": "regular/day session dates; prior-calendar-day after-hours not inferred",
+      "review": "Official title/date/body checked; original response archived",
+      "special_closures_complete": false
+    },
+    {
+      "id": "twseclosure20240725",
+      "year": 2024,
+      "kind": "special_closure",
+      "format": "pdf",
+      "url": "https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d6906d4d340190e4a4ef640174.pdf",
+      "sha256": "8b692c24c8b7a0877206f06278ea953b70ba8155d90244bd15595b4efd820e8c",
+      "observed_at": "2026-12-11T17:56:55.957104+00:00",
+      "stated_publication_date": "2024-07-24",
+      "historical_vintage_verified": false,
+      "closed_dates": [
+        "2024-07-25"
+      ],
+      "open_dates": [],
+      "markets": [
+        "TAIEX"
+      ],
+      "scope": "regular/day session dates; prior-calendar-day after-hours not inferred",
+      "review": "Official title/date/body checked; original response archived",
+      "special_closures_complete": false
+    }
+  ],
+  "limitations": [
+    "Current retrieval is not proof of historical publication vintage",
+    "Annual schedule and subsequent closures remain separate",
+    "No formal forecast calendar or issued forecast is rewritten"
+  ]
+}

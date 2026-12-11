@@ -24,9 +24,11 @@ function engineeringPanel(){
  table(['契約','時段','狀態','通過情境','最大節點誤差','右尾二次動差上界'],(t.slices||[]).map(x=>[x.contract,x.session,esc(x.status),(x.scenarios||[]).length,n(Math.max(0,...(x.scenarios||[]).map(s=>s.max_node_repricing_error)),8),x.right_tail_second_moment_unbounded_under_assumption?'無有限上界':'依情境／未通過']))+
  notice((t.limitations||[]).map(esc).join('；'))+
  `<h2>歷史日曆、規格與結算稽核</h2>`+
- table(['年度','實際價格日期數','日曆／價格比較','官方表列休市但有價格','表列開市但缺價格','歷史發布版本'],(h.calendar_matrix||[]).map(x=>[x.year,x.actual_dates,esc(x.status),(x.calendar_missing_dates||[]).length,(x.calendar_only_dates||[]).length,'未認證']))+
+ table(['年度','實際價格日期數','日曆／價格比較','原年表缺價格日','補公告後缺價格日','表列休市但有價格','歷史發布版本'],(h.calendar_matrix||[]).map(x=>[x.year,x.actual_dates,esc(x.status),(x.annual_only_calendar_only_dates||x.calendar_only_dates||[]).length,(x.calendar_only_dates||[]).length,(x.calendar_missing_dates||[]).length,'未認證']))+
  table(['商品','目前設定乘數','規格首次觀測','歷史規格生效日'],(h.product_versions||[]).map(x=>[x.product,x.current_config_multiplier,fmt(x.observed_at),'未知']))+
- table(['期貨商品','年度','實際日盤日期數','日曆／成交日比較'],(h.futures_calendar_matrix||[]).filter(x=>x.actual_dates).map(x=>[x.product,x.year,x.actual_dates,esc(x.status)]))+
+ table(['期貨商品','年度','實際日盤日期數','日曆／成交日比較','原年表差異日','補公告後差異日'],(h.futures_calendar_matrix||[]).filter(x=>x.actual_dates).map(x=>[x.product,x.year,x.actual_dates,esc(x.status),(x.annual_only_calendar_only_dates||x.calendar_only_dates||[]).length+(x.annual_only_calendar_missing_dates||x.calendar_missing_dates||[]).length,(x.calendar_only_dates||[]).length+(x.calendar_missing_dates||[]).length]))+
+ `<p>已驗證 ${n((h.reviewed_history_sources||[]).length,0)} 份官方歷史原檔；依市場區分證據，原年表及補充公告結果分列。較早年度與完整制度版本仍待查。</p>`+
+ table(['證據','適用年度','種類','原稿標示日期','實際取得時間','官方原頁'],(h.reviewed_history_sources||[]).map(x=>[esc(x.id),x.year,esc(x.kind),esc(x.stated_publication_date),fmt(x.observed_at),`<a href="${esc(x.url)}" target="_blank" rel="noopener">來源</a>`]))+
  table(['期貨／選擇權','年度','結算日比較','筆數'],(h.settlement_date_summary||[]).map(x=>[x.kind,x.year,esc(x.status),x.rows]))+
  notice((h.limitations||[]).map(esc).join('；'))+
  `<p>${link('reports/corporate-evidence.json','公司行動證據')} · ${link('reports/tail-scenarios.json','尾端壓力及數值檢查')} · ${link('reports/institution-audit.json','歷史制度矩陣')} · ${link('reports/settlement-date-audit-detail.json','完整結算日差異')}</p>`;
