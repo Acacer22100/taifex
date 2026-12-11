@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-12T02:21:39.135370+08:00",
+  "at": "2026-12-12T02:07:19.628390+08:00",
   "ledger_events": 17387,
-  "source_count": 22,
+  "source_count": 17,
   "results": [
     {
       "product": "TAIEX",
@@ -195,12 +195,14 @@
       },
       "after": {
         "year": 2019,
-        "status": "observed_date_range_matches",
+        "status": "date_differences_require_review",
         "actual_dates": 242,
         "compared_from": "2019-01-02",
         "compared_to": "2019-12-31",
         "calendar_missing_dates": [],
-        "calendar_only_dates": [],
+        "calendar_only_dates": [
+          "2019-09-30"
+        ],
         "special_closures_certified": false
       }
     },
@@ -222,12 +224,14 @@
       },
       "after": {
         "year": 2019,
-        "status": "observed_date_range_matches",
+        "status": "date_differences_require_review",
         "actual_dates": 242,
         "compared_from": "2019-01-02",
         "compared_to": "2019-12-31",
         "calendar_missing_dates": [],
-        "calendar_only_dates": [],
+        "calendar_only_dates": [
+          "2019-09-30"
+        ],
         "special_closures_certified": false
       }
     },
@@ -464,12 +468,14 @@
       },
       "after": {
         "year": 2023,
-        "status": "observed_date_range_matches",
+        "status": "date_differences_require_review",
         "actual_dates": 239,
         "compared_from": "2023-01-03",
         "compared_to": "2023-12-29",
         "calendar_missing_dates": [],
-        "calendar_only_dates": [],
+        "calendar_only_dates": [
+          "2023-08-03"
+        ],
         "special_closures_certified": false
       }
     },
@@ -546,12 +552,15 @@
       },
       "after": {
         "year": 2024,
-        "status": "observed_date_range_matches",
+        "status": "date_differences_require_review",
         "actual_dates": 242,
         "compared_from": "2024-01-02",
         "compared_to": "2024-12-31",
         "calendar_missing_dates": [],
-        "calendar_only_dates": [],
+        "calendar_only_dates": [
+          "2024-10-02",
+          "2024-10-03"
+        ],
         "special_closures_certified": false
       }
     },
@@ -576,12 +585,14 @@
       },
       "after": {
         "year": 2024,
-        "status": "observed_date_range_matches",
+        "status": "date_differences_require_review",
         "actual_dates": 242,
         "compared_from": "2024-01-02",
         "compared_to": "2024-12-31",
         "calendar_missing_dates": [],
-        "calendar_only_dates": [],
+        "calendar_only_dates": [
+          "2024-07-25"
+        ],
         "special_closures_certified": false
       }
     },
@@ -606,12 +617,14 @@
       },
       "after": {
         "year": 2024,
-        "status": "observed_date_range_matches",
+        "status": "date_differences_require_review",
         "actual_dates": 242,
         "compared_from": "2024-01-02",
         "compared_to": "2024-12-31",
         "calendar_missing_dates": [],
-        "calendar_only_dates": [],
+        "calendar_only_dates": [
+          "2024-07-25"
+        ],
         "special_closures_certified": false
       }
     },
