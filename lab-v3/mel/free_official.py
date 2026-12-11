@@ -193,12 +193,20 @@ def reference_rate(dataset,base,expiry,at):
       observation_date=row['Date'],bracket_days=[low,high],interpolation='none' if low==high else 'linear quoted-rate interpolation; 30/60/90-day tenor approximations',
       source_record_id=dataset.get('_id'),available_at=dataset['retrieved_at'],compounding='simple ACT/365 assumption')
 
+def pdf_calendar_rows(blob,spec):
+    if not blob.startswith(b'%PDF-') or hashlib.sha256(blob).hexdigest()!=spec['sha256']:raise ValueError('reviewed official calendar PDF changed or missing')
+    dates=spec['closed_weekdays']
+    if not dates or len(dates)!=len(set(dates)):raise ValueError('invalid reviewed calendar dates')
+    if any(date.fromisoformat(d).year!=spec['year'] or date.fromisoformat(d).weekday()>4 for d in dates):raise ValueError('reviewed calendar year/weekday mismatch')
+    return [{'Date':d,'label':'官方PDF非交易日','notes':['Only visually verified non-trading weekday cells; temporary closures not certified'],
+      'historical_publication_verified':False} for d in dates]
+
 def collect(ledger,fetch,cal,deadline):
     status={};base=cal.expected_close_date(aware(now()));today=now()[:10]
     def acquire(key,url,parse,metadata=None,**options):
         if time.monotonic()>=deadline:status[key]={'status':'deferred','reason':'acquisition_deadline'};return
         try:
-            values=fetch.get(url,key,max_attempts=2,**options);rows=parse(values)
+            values=fetch.get(url,key,max_attempts=options.pop('max_attempts',2),**options);rows=parse(values)
             identity=save_dataset(ledger,key,rows,metadata=dict({'url':url,'first_observed_only':True},**(metadata or {})))
             status[key]={'status':'ok','rows':len(rows),'record_id':identity}
         except Exception as e:status[key]={'status':'failed','error':str(e)}
@@ -241,10 +249,20 @@ def collect(ledger,fetch,cal,deadline):
         url=f'https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate={year}0101&endDate={end}&response=json'
         acquire(key,url,lambda j,y=year:parse_exdiv_history(j,y),metadata={'coverage_start':f'{year}-01-01','coverage_end':base if year==int(base[:4]) else f'{year}-12-31'})
     # Annual calendars and public fee/rule sources are preserved as observed vintages.
-    calendar_failures=0
+    calendar_failures=0;calendar_budget_start=fetch.count
+    evidence_path=ROOT/'config/calendar-evidence.json'
+    calendar_evidence=json.loads(evidence_path.read_text('utf8')).get('years',{}) if evidence_path.exists() else {}
     for year in reversed(range(2006,int(today[:4])+2)):
         key=f'calendar_audit_{year}';prior=latest(ledger,key)
         if prior and (year<int(today[:4]) or prior['retrieved_at'][:7]==today[:7]):continue
+        remaining_calendar_requests=6-(fetch.count-calendar_budget_start)
+        if remaining_calendar_requests<=0:break
+        if str(year) in calendar_evidence:
+            spec=calendar_evidence[str(year)]
+            acquire(key,spec['url'],lambda blob,s=spec:pdf_calendar_rows(blob,s),binary=True,
+              max_attempts=min(2,remaining_calendar_requests),metadata={'year':year,'url':spec['url'],'pdf_sha256':spec['sha256'],
+                'extraction':spec['verification'],'special_closures_complete':False,'publication_time_verified':False})
+            continue
         def calendar_rows(j,y=year):
             if str(j.get('stat','')).upper()!='OK' or not j.get('data'):raise ValueError('official calendar missing')
             out=[]
@@ -253,7 +271,7 @@ def collect(ledger,fetch,cal,deadline):
                 if int(d[:4])!=y:raise ValueError('official calendar year mismatch')
                 out.append({'Date':d,'label':raw[1],'notes':raw[2:]})
             return out
-        acquire(key,f'https://www.twse.com.tw/rwd/zh/holidaySchedule/holidaySchedule?date={year}0101&response=json',calendar_rows)
+        acquire(key,f'https://www.twse.com.tw/rwd/zh/holidaySchedule/holidaySchedule?date={year}0101&response=json',calendar_rows,max_attempts=min(2,remaining_calendar_requests))
         calendar_failures=calendar_failures+1 if status.get(key,{}).get('status')=='failed' else 0
         if calendar_failures>=3:break
     try:
