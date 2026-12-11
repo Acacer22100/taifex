@@ -101,6 +101,10 @@ def main():
     if args.command=='public-check':
         p=read(ROOT/'reports/scheduler-plan.json',{});archive=read(ROOT/'reports/intraday-collection.json',{})
         pending=archive.get('status')!='ready' or archive.get('base_date')!=p.get('expected_base_date')
+        config=read(ROOT/'config/engineering.json',{})
+        if config.get('full_audit_enabled'):
+            audit=read(ROOT/'reports/intraday-full-audit.json',{})
+            pending=pending or audit.get('status')!='ready' or audit.get('base_date')!=p.get('expected_base_date')
         if output:=os.environ.get('GITHUB_OUTPUT'):
             with open(output,'a',encoding='utf8') as handle:handle.write(f"pending={str(pending).lower()}\n")
         print(json.dumps({'pending':pending}));return
@@ -113,6 +117,9 @@ def main():
         grant=configuration();vix_required=grant.get('enabled') is True and not rights_reasons(grant,at.isoformat())
         archive=read(ROOT/'reports/intraday-collection.json',{})
         pending=not archive or archive.get('status')!='ready' or archive.get('base_date')!=cal.expected_close_date(at)
+        if read(ROOT/'config/engineering.json',{}).get('full_audit_enabled'):
+            audit=read(ROOT/'reports/intraday-full-audit.json',{})
+            pending=pending or audit.get('status')!='ready' or audit.get('base_date')!=cal.expected_close_date(at)
         p=plan(at,state,data,cal,force=args.event in ['push','workflow_dispatch'],vix_required=vix_required,public_pending=pending)
         write_json(ROOT/'reports/scheduler-plan.json',p)
         if output:=os.environ.get('GITHUB_OUTPUT'):

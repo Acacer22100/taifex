@@ -67,7 +67,7 @@ def generate():
     write_json(ROOT/'reports/domain-coverage.json',d['domains'])
     if 'factor_research' in d:write_json(ROOT/'reports/ten-domain-factors.json',d['factor_research'])
     if 'domain_models' in d:write_json(ROOT/'reports/domain-model-readiness.json',d['domain_models'])
-    for key in ['event_routes','path_research','volatility_research','surface_research','forward_diagnostics','paper_research','operations','futures_models','adaptive_research','settlement_research','dividend_basis','public_sources','intraday_research','issuer_dividends']:
+    for key in ['event_routes','path_research','volatility_research','surface_research','forward_diagnostics','paper_research','operations','futures_models','adaptive_research','settlement_research','dividend_basis','public_sources','intraday_research','issuer_dividends','intraday_full_audit','rate_pricing_research','corporate_evidence','intraday_touch_replay','tail_scenarios','institution_audit']:
         if key in d:write_json(ROOT/f'reports/{key.replace("_","-")}.json',d[key])
     sections=re.findall(r'^### (\d+)\. (.+)$',source,re.M)
     blocked={8:'complete sources and forward validation',10:'licensed intraday streaming; daily collection operational',11:'complete historical specifications and settlement P samples',12:'historical release-time vintages',

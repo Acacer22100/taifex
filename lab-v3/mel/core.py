@@ -110,6 +110,9 @@ class Ledger:
         return identity
     def records(self,kind):
         return [dict(json.loads(r['payload']),_id=r['id'],_recorded_at=r['created_at']) for r in self.db.execute('SELECT * FROM events WHERE kind=? ORDER BY seq',(kind,))]
+    def latest_record(self,kind,key):
+        row=self.db.execute('SELECT id,created_at,payload FROM events WHERE kind=? AND key=? ORDER BY seq DESC LIMIT 1',(kind,key)).fetchone()
+        return dict(json.loads(row['payload']),_id=row['id'],_recorded_at=row['created_at']) if row else None
     def has_key(self,kind,key):return self.db.execute('SELECT 1 FROM events WHERE kind=? AND key=?',(kind,key)).fetchone() is not None
     def verify(self,db=None):
         db=db or self.db

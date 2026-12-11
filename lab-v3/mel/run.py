@@ -115,6 +115,7 @@ def option_research(datasets,cal,spot):
           'quote_timestamp':None,'iv':None,'greeks':None,'expected_pnl':None,
           'quality':'daily closing quote; no quote timestamp or execution evidence'}
         row['source_record_id']=chosen.get('_id')
+        row['first_observed_at']=chosen.get('retrieved_at')
         rows.append(row)
         if good and expiry and strike:
             groups.setdefault((row['date'],row['contract'],row['session']),{}).setdefault(strike,{})[row['kind']]=row
@@ -257,7 +258,18 @@ def build(run_research=False):
     public_sources=free_report(ledger,datasets,frames,futures)
     intraday=intraday_report(ledger)
     intraday['daily_reconciliation']=reconcile(intraday,futures,options,datasets.get('block_trades_dated'))
+    engineering=json.loads((ROOT/'config/engineering.json').read_text('utf8'))
+    from .full_audit import report as full_audit_report
+    full_audit=full_audit_report(ledger,cal) if engineering.get('full_audit_enabled') else None
     issuer_dividends=issuer_report(ledger,datasets,frames,futures,dividend_basis)
+    from .rate_pricing import run as rate_pricing_report
+    rate_pricing=rate_pricing_report(options,datasets,spot,dividend_basis)
+    from .corporate_audit import run as corporate_report
+    from .intraday_paths import run as trade_paths_report
+    from .institution_audit import run as institution_report
+    corporate_evidence=corporate_report(ledger,datasets)
+    intraday_touch=trade_paths_report(ledger)
+    institution_audit=institution_report(ledger,datasets,frames)
     divs=[]
     for r in datasets.get('dividends',{}).get('rows',[]):
         try:d=day(r['Date'])
@@ -292,6 +304,8 @@ def build(run_research=False):
     adaptive_research=run_adaptive(ledger,frames.get('TAIEX'),cal,run_research and search_phase==1,deadline,p['research']['max_candidates_per_cycle'])
     if run_research:ledger.append('research_cycle',now(),{'at':now(),'phase':search_phase,'family':'price_4_plus_volatility_2' if search_phase==0 else 'adaptive_max_6','bounded_seconds':p['research']['max_cycle_seconds'],'candidate_cap':p['research']['max_candidates_per_cycle']})
     surface_research=run_surface(options)
+    from .tail_scenarios import run as tail_report
+    tail_scenarios=tail_report(surface_research)
     from .futures_models import run as run_futures_models
     futures_models=run_futures_models(ledger,cal)
     from .settlement_models import run as run_settlement_models
@@ -336,6 +350,10 @@ def build(run_research=False):
       'futures':futures,'futures_history':futures_history,'options':options,'dividends':divs,'dividend_total':None,
       'dividend_basis':dividend_basis,
       'public_sources':public_sources,'intraday_research':intraday,'issuer_dividends':issuer_dividends,
+      'intraday_full_audit':full_audit,
+      'rate_pricing_research':rate_pricing,
+      'corporate_evidence':corporate_evidence,'intraday_touch_replay':intraday_touch,
+      'tail_scenarios':tail_scenarios,'institution_audit':institution_audit,
       'routes':{'A':'direct price-index empirical forecast active','B':'direct total-return empirical forecast active','C':'seasonal index-adjustment shadow pipeline active; formal constituent decomposition unvalidated'},
       'backtests':bt,'evaluations':ledger.records('evaluation'),'shadow_forecasts':ledger.records('shadow_forecast'),
       'shadow_evaluations':ledger.records('shadow_evaluation'),'experiments':experiments,'champion':p['initial_champion'],
@@ -373,6 +391,7 @@ def main():
         if a.collect or a.research or a.vix_only or a.public_only:parser.error('--retry-public is a separate bounded refresh')
         from .core import Fetcher
         from .intraday import collect as collect_intraday
+        from .full_audit import collect as collect_full_audit
         from .operations import resource_check
         p=policy();ledger=Ledger()
         if resource_check(ledger,p)['status']!='ok':raise RuntimeError('resource stop before bounded public retry')
@@ -383,7 +402,8 @@ def main():
         cal=Calendar(ledger.records('calendar'))
         while fetch.count<fetch.max_requests and time.monotonic()<deadline:
             result=collect_intraday(ledger,fetch,cal,deadline)
-            if result['status']=='ready':break
+            audit=collect_full_audit(ledger,fetch,cal,deadline) if config.get('full_audit_enabled') else {'status':'ready'}
+            if result['status']=='ready' and audit['status']=='ready':break
             at=datetime.now(TPE)
             only_today=result.get('pending') and all(x['trade_date']==at.date().isoformat() for x in result['pending'])
             if not only_today or not 16<=at.hour<17 or time.monotonic()>deadline-30:break
@@ -419,7 +439,12 @@ def main():
         from .intraday import collect as collect_intraday
         public_ledger=Ledger();fetch=Fetcher(public_ledger,max(0,remaining));cal=Calendar(public_ledger.records('calendar'))
         collect_public(public_ledger,fetch,cal,acquisition_deadline)
+        from .corporate_audit import collect as collect_corporate
+        collect_corporate(public_ledger,fetch,acquisition_deadline)
         collect_intraday(public_ledger,fetch,cal,acquisition_deadline)
+        if json.loads((ROOT/'config/engineering.json').read_text('utf8')).get('full_audit_enabled'):
+            from .full_audit import collect as collect_full_audit
+            collect_full_audit(public_ledger,fetch,cal,acquisition_deadline)
         write_json(ROOT/'reports/acquisition-budget.json',{'at':now(),'requests':policy()['research']['max_requests']-remaining+fetch.count,'limit':policy()['research']['max_requests']})
         public_ledger.db.close()
     build(a.research)

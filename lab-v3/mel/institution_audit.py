@@ -1,0 +1,70 @@
+"""Calendar and settlement-rule diagnostics, with explicit historical version gaps."""
+import json,re
+from datetime import date,timedelta
+from collections import Counter
+from .core import ROOT,now,num,write_json
+from .calendar import Calendar
+
+VERSION='institution-coverage-audit-v1'
+
+def calendar_check(year,rows,actual_dates):
+    actual=sorted(d for d in set(actual_dates) if d.startswith(str(year)))
+    if not rows:return {'year':year,'status':'calendar_missing','actual_dates':len(actual),'calendar_missing_dates':actual,'calendar_only_dates':[]}
+    closed={r['Date'] for r in rows if '開始交易' not in r['label'] and '最後交易' not in r['label']}
+    if not actual:return {'year':year,'status':'no_observed_trade_dates','actual_dates':0,'calendar_missing_dates':[],'calendar_only_dates':[]}
+    first=date.fromisoformat(actual[0]);last=date.fromisoformat(actual[-1]);expected=set();d=first
+    while d<=last:
+        if d.weekday()<5 and d.isoformat() not in closed:expected.add(d.isoformat())
+        d+=timedelta(days=1)
+    return {'year':year,'status':'date_differences_require_review' if expected!=set(actual) else 'observed_date_range_matches',
+      'actual_dates':len(actual),'compared_from':actual[0],'compared_to':actual[-1],
+      'calendar_missing_dates':sorted(set(actual)-expected),'calendar_only_dates':sorted(expected-set(actual)),
+      'special_closures_certified':False}
+
+def run(ledger,datasets,frames,at=None):
+    at=at or now();calendars={int(k.rsplit('_',1)[-1]):v for k,v in datasets.items() if k.startswith('calendar_audit_')}
+    dates=set(frames.get('TAIEX',{}).get('date',[]));matrix=[]
+    years=range(2006,int(at[:4])+2)
+    for y in years:
+        ds=calendars.get(y,{});row=calendar_check(y,ds.get('rows',[]),dates)
+        row.update(source_id=ds.get('_id'),first_observed_at=ds.get('retrieved_at'),historical_vintage_verified=False)
+        matrix.append(row)
+    cal=Calendar([{'year':y,'data':{'stat':'OK','data':[[r['Date'],r['label']] for r in ds['rows']]}} for y,ds in calendars.items()])
+    settlements=[]
+    for key in ['future_final_history','option_final_history']:
+        ds=datasets.get(key,{})
+        for r in ds.get('rows',[]):
+            row={'date':r['Date'],'contract':r['contract'],'kind':r['kind'],'source_id':ds['_id'],'historical_rule_certified':False}
+            try:
+                hypothetical=cal.expiry(r['contract']);row.update(current_rule_backcast_date=hypothetical,
+                  status='current_rule_backcast_matches' if hypothetical==r['Date'] else 'historical_rule_or_calendar_difference')
+            except ValueError:row.update(current_rule_backcast_date=None,status='calendar_or_contract_rule_unavailable')
+            settlements.append(row)
+    specs={}
+    for r in ledger.records('official_spec'):
+        if r['observed_at']<=at:specs[r['product']]=r
+    products=json.loads((ROOT/'config/products.json').read_text('utf8'))['products'];versions=[]
+    for p in products:
+        r=specs.get(p['symbol'],{})
+        versions.append({'product':p['symbol'],'current_config_multiplier':p['multiplier'],'url':p['source'],
+          'observed_source_id':r.get('_id'),'observed_at':r.get('observed_at'),'historical_valid_from':r.get('historical_valid_from'),
+          'historical_multiplier_certified':False,'historical_fee_schedule_certified':False,'historical_tax_history_certified':False})
+    fees=datasets.get('official_fees',{});taxes=[]
+    for r in fees.get('rows',[]):
+        cells=r['official_cells'];tax=num(cells[-1]) if cells else None
+        taxes.append({'product_label':r['product_label'],'observed_trade_tax_rate':tax if tax is not None and 0<=tax<.1 else None,
+          'raw_cells':cells,'source_id':fees.get('_id'),'observed_at':fees.get('retrieved_at'),'effective_from':None,
+          'fee_is_broker_commission':False,'rounding_and_expiry_tax_certified':False})
+    counts=Counter((r['kind'],r['date'][:4],r['status']) for r in settlements)
+    summary=[{'kind':k,'year':int(y),'status':s,'rows':n} for (k,y,s),n in sorted(counts.items())]
+    write_json(ROOT/'reports/settlement-date-audit-detail.json',{'at':at,'rows':settlements})
+    result={'version':VERSION,'at':at,'calendar_matrix':matrix,'product_versions':versions,'observed_fees_and_taxes':taxes,
+      'settlement_date_summary':summary,'settlement_rows_checked':len(settlements),
+      'settlement_difference_sample':[r for r in settlements if r['status']=='historical_rule_or_calendar_difference'][:30],
+      'detail_path':'reports/settlement-date-audit-detail.json','full_historical_audit_passed':False,
+      'limitations':['年度表為目前觀測版本，非歷史當時發布版本；比對只及有實際價格的起訖範圍',
+        '日曆與成交日差異仍須分辨缺資料與特殊休市，不能自動改成交易日',
+        '當前到期規則回推僅供找差異，不認證歷史星期、順延或商品上市制度',
+        '日結算、最後結算與收盤不同；未用收盤價格替代最後結算',
+        '現行規格與費稅觀測不回填生效日；仍缺歷史乘數、稅率沿革、捨入與券商費用證據']}
+    write_json(ROOT/'reports/institution-audit.json',result);return result

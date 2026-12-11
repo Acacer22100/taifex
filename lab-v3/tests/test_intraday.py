@@ -34,6 +34,17 @@ def test_option_source_order_and_side_volume_are_not_deduplicated():
     assert bars.volume.sum()==1 and bars.iloc[0]['kind']=='C'
     assert bars.iloc[0]['strike']==100 and meta['raw_selected_rows']==2
 
+def test_spread_attributed_prices_are_separated_without_losing_leg_volume():
+    from mel.intraday import summarize
+    text='成交日期,商品代號,到期月份(週別),成交時間,成交價格,成交數量(B+S),近月價格,遠月價格,開盤集合競價\n'
+    text+='20261208,TX,202612,084500,100,2,-,-,\n'
+    text+='20261208,TX,202612/202701,084520,10,4,200,210,\n'
+    bars,_=parse_tick_zip(blob(text),'futures','2026-12-08',cal())
+    rows=summarize(bars);near=next(r for r in rows if r['contract']=='202612');far=next(r for r in rows if r['contract']=='202701')
+    assert near['high']==200 and near['volume']==2
+    assert near['outright_high']==100 and near['outright_volume']==1
+    assert far['volume']==1 and far['outright_volume']==0 and far['outright_open'] is None
+
 def test_untrusted_archive_paths_and_mismatched_trade_dates_are_rejected():
     with pytest.raises(ValueError):parse_tick_zip(blob('x','../unsafe.csv'),'futures','2026-12-08',cal())
     text='成交日期,商品代號,到期月份(週別),成交時間,成交價格,成交數量(B+S),近月價格,遠月價格,開盤集合競價\n20261209,TX,202612,084500,100,2,-,-,\n'

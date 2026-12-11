@@ -1,17 +1,34 @@
 """Official post-session ticks -> minute trade bars. Never executable quotes."""
 from __future__ import annotations
-import io,re,zipfile,time,hashlib,math
+import io,re,zipfile,time,hashlib,math,gzip,json
 from datetime import datetime,date,timedelta
 from pathlib import PurePosixPath
 import numpy as np,pandas as pd
 from .core import ROOT,now,TPE,atomic_bytes,write_json,digest
 from .calendar import night_trade_date
 
-VERSION='official-trade-minute-v1'
+VERSION='official-trade-minute-v2'
+SUPPORTED_VERSIONS={'official-trade-minute-v1',VERSION}
 PAGES={'futures':'https://www.taifex.com.tw/cht/3/dlFutPrevious30DaysSalesData',
        'options':'https://www.taifex.com.tw/cht/3/dlOptPrevious30DaysSalesData'}
 PREFIXES={'futures':'https://www.taifex.com.tw/file/taifex/Dailydownload/DailydownloadCSV/Daily_',
           'options':'https://www.taifex.com.tw/file/taifex/Dailydownload/OptionsDailydownloadCSV/OptionsDaily_'}
+
+def saved_raw(root,sha):
+    """Read one original snapshot without restoring the entire raw archive."""
+    if not re.fullmatch(r'[0-9a-f]{64}',sha):raise ValueError('invalid raw digest')
+    path=root/'data/raw'/f'{sha}.gz'
+    if path.exists():compressed=path.read_bytes()
+    else:
+        directory=root/'data/raw-archives';manifest=directory/'manifest.json'
+        if not manifest.exists():return None
+        name=json.loads(manifest.read_text('utf8'))['files'].get(sha+'.gz')
+        if not name:return None
+        if not re.fullmatch(r'[A-Za-z0-9_.-]+\.zip',name):raise ValueError('unsafe raw archive name')
+        with zipfile.ZipFile(directory/name) as archive:compressed=archive.read(sha+'.gz')
+    blob=gzip.decompress(compressed)
+    if hashlib.sha256(blob).hexdigest()!=sha:raise ValueError('cached source digest mismatch')
+    return blob
 
 def discover_files(html,family,base_date):
     # Inspect each table row so the 05:15 night-only version cannot be treated
@@ -98,6 +115,11 @@ def parse_tick_zip(blob,family,trade_date,cal):
     keys=['product','contract','kind','strike','session','minute']
     bars=ticks.groupby(keys,sort=True,dropna=False).agg(open=('price','first'),high=('price','max'),low=('price','min'),close=('price','last'),
       volume=('volume','sum'),source_rows=('price','size'),spread_leg_rows=('_spread_leg','sum')).reset_index()
+    native=ticks[ticks.book=='single'].groupby(keys,sort=True,dropna=False).agg(
+      outright_open=('price','first'),outright_high=('price','max'),outright_low=('price','min'),
+      outright_close=('price','last'),outright_volume=('volume','sum')).reset_index()
+    bars=bars.merge(native,on=keys,how='left',validate='one_to_one')
+    bars['outright_volume']=bars.outright_volume.fillna(0.)
     bars['trade_date']=trade_date
     return bars,{'version':VERSION,'raw_selected_rows':raw_rows,'spread_rows':spread_rows,'excluded_non_single_rows':other_rows,
       'minute_rows':len(bars),'duplicate_rows_removed':0,'timestamp_resolution_seconds':1,'quote_timestamps_available':False,
@@ -122,12 +144,25 @@ def summarize(bars):
           adjacent_minute_rv=float(np.sum(adjacent**2)),gap_returns_excluded=int(np.sum(gaps>60)),
           max_no_trade_gap_minutes=float(np.nanmax(gaps)/60) if len(gaps) else None,
           touch=touch_summary(g,float(g.iloc[0]['open'])))
+        entry['price_basis']='all books, including attributed calendar-spread leg prices'
+        if 'outright_volume' in g:
+            native=g[g.outright_volume>0]
+            entry['outright_volume']=float(g.outright_volume.sum())
+            for field,op in [('open','first'),('high','max'),('low','min'),('close','last')]:
+                values=native['outright_'+field]
+                entry['outright_'+field]=None if values.empty else float(values.iloc[0] if op=='first' else values.iloc[-1] if op=='last' else getattr(values,op)())
+            if not native.empty:
+                native=native.copy()
+                for field in ['open','high','low','close']:native[field]=native['outright_'+field]
+                entry['outright_touch']=touch_summary(native,float(native.iloc[0]['open']))
+                dt=pd.to_datetime(native.minute).diff().dt.total_seconds().to_numpy()[1:]
+                entry['outright_adjacent_minute_rv']=float(np.sum(np.diff(np.log(native.close.to_numpy(float)))[dt==60]**2))
         out.append(entry)
     return out
 
 def collect(ledger,fetch,cal,deadline,root=None):
     root=root or ROOT;base=cal.expected_close_date(datetime.now(TPE));today=now()[:10]
-    records=ledger.records('intraday_archive');existing={(r['family'],r['trade_date']):r for r in records if r['version']==VERSION}
+    records=ledger.records('intraday_archive');existing={(r['family'],r['trade_date']):r for r in records if r['version'] in SUPPORTED_VERSIONS}
     checks={(r['family'],r['trade_date']):r for r in ledger.records('intraday_check')}
     expected=[];errors=[];new=[];listing=[]
     for family,url in PAGES.items():
@@ -137,6 +172,11 @@ def collect(ledger,fetch,cal,deadline,root=None):
             expected.extend((family,r['trade_date']) for r in files)
             if base not in {r['trade_date'] for r in files}:expected.append((family,base))
         except Exception as e:errors.append({'family':family,'error':str(e)})
+    # Retain saved dates outside the rolling download window during parser migration.
+    listed={(r['family'],r['trade_date']) for r in listing}
+    for key,r in existing.items():
+        if key[0]=='futures' and r['version']!=VERSION and key not in listed:
+            listing.append(dict(family=key[0],trade_date=key[1],url=r['url'],final_day_file=True));expected.append(key)
     for item in sorted(listing,key=lambda x:(x['trade_date'],x['family']),reverse=True):
         key=(item['family'],item['trade_date']);prior=existing.get(key)
         if not item['final_day_file']:continue
@@ -146,19 +186,25 @@ def collect(ledger,fetch,cal,deadline,root=None):
             valid_prior=path.exists() and hashlib.sha256(path.read_bytes()).hexdigest()==prior['minute_sha256']
             if not valid_prior:existing.pop(key,None)
         recent=item['trade_date']>=cal.advance(base,-1)
-        if valid_prior and (not recent or checks.get(key,{}).get('checked_at','')[:10]==today):continue
+        migration=bool(prior and key[0]=='futures' and prior['version']!=VERSION)
+        if valid_prior and not migration and (not recent or checks.get(key,{}).get('checked_at','')[:10]==today):continue
         if time.monotonic()>deadline-12:break
         try:
-            blob=fetch.get(item['url'],'intraday_zip_'+item['family']+'_'+item['trade_date'],binary=True,max_attempts=2)
+            blob=saved_raw(root,prior['raw_sha256']) if migration and not recent else None
+            cached=blob is not None
+            if not cached:blob=fetch.get(item['url'],'intraday_zip_'+item['family']+'_'+item['trade_date'],binary=True,max_attempts=2)
             sha=hashlib.sha256(blob).hexdigest();checked_at=now()
-            ledger.append('intraday_check',':'.join(key),{'family':key[0],'trade_date':key[1],'checked_at':checked_at,'raw_sha256':sha})
-            if valid_prior and sha==prior['raw_sha256']:continue
+            if cached and sha!=prior['raw_sha256']:raise ValueError('cached source digest mismatch')
+            if not cached:ledger.append('intraday_check',':'.join(key),{'family':key[0],'trade_date':key[1],'checked_at':checked_at,'raw_sha256':sha})
+            if valid_prior and not migration and sha==prior['raw_sha256']:continue
             bars,meta=parse_tick_zip(blob,item['family'],item['trade_date'],cal);summary=summarize(bars)
             stream=io.BytesIO();bars.to_parquet(stream,index=False,compression='zstd');data=stream.getvalue()
-            path=root/'data/curated/intraday'/f'{key[0]}-{key[1]}-{sha[:16]}.parquet';atomic_bytes(path,data)
+            path=root/'data/curated/intraday'/f'{key[0]}-{key[1]}-{sha[:16]}-v2.parquet';atomic_bytes(path,data)
             payload=dict(meta,family=key[0],trade_date=key[1],available_at=checked_at,url=item['url'],raw_sha256=sha,
               raw_bytes=len(blob),minute_path=str(path.relative_to(root)).replace('\\','/'),minute_sha256=hashlib.sha256(data).hexdigest(),
-              summary=summary,historical_publication_verified=False)
+              summary=summary,historical_publication_verified=False,
+              source_observed_at=prior.get('source_observed_at',prior['available_at']) if cached else checked_at,
+              rematerialized_from_saved_raw=bool(cached))
             ledger.append('intraday_archive',':'.join(key)+':'+VERSION,payload);existing[key]=payload;new.append(key)
             if len(new)%6==0:
                 from .operations import resource_check
@@ -167,7 +213,7 @@ def collect(ledger,fetch,cal,deadline,root=None):
         except Exception as e:
             failure={'family':key[0],'trade_date':key[1],'error':str(e)};errors.append(failure)
             ledger.append('source_failure','intraday:'+':'.join(key),dict(failure,at=now()))
-    pending=[{'family':f,'trade_date':d} for f,d in sorted(set(expected)) if (f,d) not in existing]
+    pending=[{'family':f,'trade_date':d} for f,d in sorted(set(expected)) if (f,d) not in existing or (f=='futures' and existing[(f,d)]['version']!=VERSION)]
     result={'at':now(),'base_date':base,'new_archives':len(new),'available_closed_files':sum(r['final_day_file'] for r in listing),
       'expected_files':len(set(expected)),'backfill_pending_files':len(pending),'pending':pending,'errors':errors,
       'status':'ready' if not pending and not errors else 'backfill_pending' if pending else 'partial'}
@@ -199,7 +245,7 @@ def reconcile(intraday,futures,options,blocks=None):
 def report(ledger,at=None):
     at=at or now();current={}
     for r in ledger.records('intraday_archive'):
-        if r['version']==VERSION and r['available_at']<=at:current[(r['family'],r['trade_date'])]=r
+        if r['version'] in SUPPORTED_VERSIONS and r['available_at']<=at:current[(r['family'],r['trade_date'])]=r
     runs=ledger.records('intraday_collection');state=runs[-1] if runs else {'status':'not_collected','backfill_pending_files':None}
     days=[]
     for r in current.values():
@@ -221,12 +267,13 @@ def report(ledger,at=None):
         selected=[]
         for (family,d),r in sorted(current.items()):
             if family!='futures':continue
-            candidates=[s for s in r['summary'] if s['product']==product and s['session']=='一般' and re.fullmatch(r'\d{6}',s['contract'])]
+            candidates=[s for s in r['summary'] if s['product']==product and s['session']=='一般' and re.fullmatch(r'\d{6}',s['contract']) and s.get('outright_touch')]
             if not candidates:continue
             front=min(candidates,key=lambda x:x['contract']);selected.append(dict(front,trade_date=d))
         if selected:
-            paths.append({'product':product,'sessions':len(selected),'observed_above_1pct_frequency':sum(s['touch']['observed_above_1pct'] for s in selected)/len(selected),
-              'observed_below_1pct_frequency':sum(s['touch']['observed_below_1pct'] for s in selected)/len(selected),
+            paths.append({'product':product,'sessions':len(selected),'observed_above_1pct_frequency':sum(s['outright_touch']['observed_above_1pct'] for s in selected)/len(selected),
+              'observed_below_1pct_frequency':sum(s['outright_touch']['observed_below_1pct'] for s in selected)/len(selected),
+              'price_basis':'single-book trades only; legacy archives excluded until migration',
               'historical_sample_only':True,'forecast_probability':None,'executable':False})
     return {'version':VERSION,'at':at,'collection':state,'coverage':sorted(days,key=lambda x:(x['trade_date'],x['family'])),
       'latest_dates':latest_dates,'minute_rows':sum(x['minute_rows'] for x in days),'raw_selected_rows':sum(x['raw_selected_rows'] for x in days),

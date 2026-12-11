@@ -47,8 +47,7 @@ def parse_bls(j,retrieved_at):
     return sorted(rows,key=lambda r:(r['Date'],r['series']))
 
 def latest(ledger,source):
-    records=[r for r in ledger.records('dataset') if r['source']==source]
-    return records[-1] if records else None
+    return ledger.latest_record('dataset',source)
 
 def save_dataset(ledger,source,rows,at=None,metadata=None):
     # Unchanged large datasets are not duplicated; each HTTP acquisition still has a snapshot.

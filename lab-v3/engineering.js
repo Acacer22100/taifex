@@ -1,0 +1,32 @@
+'use strict';
+function engineeringPanel(){
+ const a=D.intraday_full_audit||{},r=D.rate_pricing_research||{},c=D.corporate_evidence||{},p=D.intraday_touch_replay||{},t=D.tail_scenarios||{},h=D.institution_audit||{};
+ const root='https://acacer22100.github.io/taifex/lab-v3/';
+ const link=(path,label)=>`<a href="${root}${esc(path)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+ return `<div class="section-head"><h2>工程驗收與資料邊界</h2><span>研究功能與完整模型驗收分開</span></div>`+
+ notice('排程已加入提前發布與補救；實際延遲仍須跨日核對。'+link('reports/scheduler-latency.json','批次準備延遲紀錄')+'。這是提交前的準備時間，並非網站可見時間。')+
+ `<h2>所有已保存日期的完整對帳</h2><div class="grid three">${metric('已查核交易日',n(a.audited_days,0),'全部已保存契約、履約價與日夜盤')}${metric('契約／時段組合',n(a.series_checked,0),'包含官方零成交列')}${metric('待審價格或資料組合',n(a.review_series,0),'差異保留；已查核不等於全相符')}</div>`+
+ notice(`來源待補 ${n(a.source_pending_files,0)}；${esc(a.status||'尚未啟用')}。成交量另扣指定日期官方鉅額；單式委託簿價格與分配腿價分列。`)+
+ table(['交易日','組合','成交量相符','零成交','價格／資料待審'],(a.days||[]).map(x=>[x.trade_date,n(x.series,0),n(x.regular_volume_matches,0),n(x.inactive_series,0),n(x.review_series,0)]))+
+ `<p>${link('data/curated/intraday-full-audit.parquet','完整逐列對帳')} · ${link('reports/intraday-full-audit.json','差異與來源報告')}</p>`+
+ `<h2>期限利率定價情境</h2><p>已算出 ${n(r.iv_rows,0)} 筆情境 IV；選擇權鏈可切換零利率與觀測信用利率。這不是無風險曲線。</p>`+
+ table(['商品／契約','利率日','期限年率','持有成本','已公告除息到期值','殘差','完整股利'],(r.carry_scenarios||[]).map(x=>[esc(x.product+' '+x.contract),x.rate_reference?.observation_date,pct(x.rate_reference?.annual_rate,4),n(x.carry_points),n(x.announced_dividend_future_value_points),n(x.residual_points),'未知']))+
+ notice((r.limitations||[]).map(esc).join('；'))+
+ `<h2>月末缺價與股數異動證據</h2>`+
+ table(['公司','月末','官方月表結果','當日成交股數','前次有收盤價日期','前次價格（不代填）'],(c.missing_anchor_prices||[]).map(x=>[esc(x.code+' '+x.name),x.anchor_date,esc(x.status),n(x.official_anchor_row?.volume_shares,0),x.prior_observed_close?.Date,n(x.prior_observed_close?.close)]))+
+ table(['公司','先前普通股數','新普通股數','前次觀測','本次觀測','指數生效日'],(c.observed_share_changes||[]).map(x=>[esc(x.code+' '+x.name),n(x.before,0),n(x.after,0),fmt(x.observed_after),fmt(x.observed_by),'未證實']))+
+ notice((c.limitations||[]).map(esc).join('；'))+
+ `<h2>多門檻首次觸價與缺口</h2><p>已處理 ${n(p.audited_trade_dates,0)} 日；${esc(p.status)}。下表為最早可見月份的歷史樣本，固定早／晚切分日 ${esc(p.fixed_split_date)}，兩段都屬歷史重播。</p>`+
+ table(['商品','時段','門檻','歷史區段','樣本數','向上觸價比例','向下觸價比例','同分鐘雙向'],(p.summary||[]).map(x=>[x.product,x.session,pct(x.threshold,1),x.historical_split==='earlier'?'較早':'較晚',x.sessions,pct(x.up_frequency),pct(x.down_frequency),x.ambiguous_same_minute]))+
+ table(['最新交易日／商品','契約','時段','門檻','首次上觸分鐘','首次下觸分鐘','先後','同契約前日缺口'],(p.latest_front_rows||[]).map(x=>[x.trade_date+' '+x.product,x.contract,x.session,pct(x.threshold,1),x.up_first_minute,x.down_first_minute,esc(x.order),pct(x.open_gap_from_previous_day_close)]))+
+ notice((p.limitations||[]).map(esc).join('；'))+`<p>${link('data/curated/intraday-touch-replay.parquet','完整觸價明細')}</p>`+
+ `<h2>假設 Q 尾端情境</h2><p>通過節點重定價、質量與均值檢查的曲線：${n(t.validated_slices,0)}；完整市場 Q、P 與可成交期望值仍未啟用。</p>`+
+ table(['契約','時段','狀態','通過情境','最大節點誤差','右尾二次動差上界'],(t.slices||[]).map(x=>[x.contract,x.session,esc(x.status),(x.scenarios||[]).length,n(Math.max(0,...(x.scenarios||[]).map(s=>s.max_node_repricing_error)),8),x.right_tail_second_moment_unbounded_under_assumption?'無有限上界':'依情境／未通過']))+
+ notice((t.limitations||[]).map(esc).join('；'))+
+ `<h2>歷史日曆、規格與結算稽核</h2>`+
+ table(['年度','實際價格日期數','日曆／價格比較','官方表列休市但有價格','表列開市但缺價格','歷史發布版本'],(h.calendar_matrix||[]).map(x=>[x.year,x.actual_dates,esc(x.status),(x.calendar_missing_dates||[]).length,(x.calendar_only_dates||[]).length,'未認證']))+
+ table(['商品','目前設定乘數','規格首次觀測','歷史規格生效日'],(h.product_versions||[]).map(x=>[x.product,x.current_config_multiplier,fmt(x.observed_at),'未知']))+
+ table(['期貨／選擇權','年度','結算日比較','筆數'],(h.settlement_date_summary||[]).map(x=>[x.kind,x.year,esc(x.status),x.rows]))+
+ notice((h.limitations||[]).map(esc).join('；'))+
+ `<p>${link('reports/corporate-evidence.json','公司行動證據')} · ${link('reports/tail-scenarios.json','尾端壓力及數值檢查')} · ${link('reports/institution-audit.json','歷史制度矩陣')} · ${link('reports/settlement-date-audit-detail.json','完整結算日差異')}</p>`;
+}

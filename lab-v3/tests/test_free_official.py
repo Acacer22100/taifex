@@ -54,6 +54,12 @@ def test_empty_block_report_date_remains_distinct_and_block_volume_is_one_sided(
     b=save_dataset(db,'block_trades_dated',[],metadata={'base_date':'2026-12-09'})
     assert a!=b
 
+def test_block_empty_html_requires_exact_official_message_and_utf8_decoding():
+    from mel.free_official import parse_block_daily
+    html='<!DOCTYPE HTML><html><script>alert("查無資料"); window.location.replace("dlProductOrderView");</script></html>'
+    assert parse_block_daily(html.encode('utf8'),'2026-12-10')==[]
+    with pytest.raises(ValueError):parse_block_daily(b'<!DOCTYPE HTML><html>service unavailable</html>','2026-12-10')
+
 def test_large_raw_backfill_is_partitioned_and_manifest_remains_verifiable(tmp_path,monkeypatch):
     import gzip,hashlib,json,os,zipfile
     import mel.core as core

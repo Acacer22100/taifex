@@ -150,6 +150,14 @@ def parse_options_daily(text,base):
     return out
 
 def parse_block_daily(text,base):
+    if isinstance(text,bytes):
+        text=text.decode('utf-8-sig') if text.lstrip().startswith((b'<!DOCTYPE',b'<html',b'\xef\xbb\xbf')) else text.decode('cp950')
+    if '<html' in text.lower() or '<!doctype' in text.lower():
+        scripts=re.findall(r'<script[^>]*>(.*?)</script>',text,re.S|re.I)
+        # Accept only the exact official no-result redirect, never generic HTML.
+        expected=r'\s*alert\(["\']查無資料["\']\);\s*window\.location\.replace\(["\']dlProductOrderView["\']\);\s*'
+        if len(scripts)==1 and re.fullmatch(expected,scripts[0]):return []
+        raise ValueError('block trade returned unrecognized HTML, not a certified empty result')
     reader=csv.DictReader(io.StringIO(text.lstrip('\ufeff')))
     if not {'交易日期','契約','到期月份(週別)','成交數量','交易時段'}.issubset(reader.fieldnames or []):raise ValueError('block trade schema mismatch')
     out=[]
@@ -202,7 +210,7 @@ def collect(ledger,fetch,cal,deadline):
     d=base.replace('-','/')
     acquire('options_dated',f'https://www.taifex.com.tw/cht/3/optDataDown?down_type=1&commodity_id=TXO&queryStartDate={d}&queryEndDate={d}',lambda x:parse_options_daily(x,base),json_data=False,encoding='cp950')
     acquire('block_trades_dated',f'https://www.taifex.com.tw/cht/3/dlProductOrderDown?queryStartDate={d}&queryEndDate={d}',lambda x:parse_block_daily(x,base),
-      metadata={'base_date':base,'quantity_convention':'official one-sided contracts; no division by two'},json_data=False,encoding='cp950')
+      metadata={'base_date':base,'quantity_convention':'official one-sided contracts; no division by two'},binary=True)
     rate_issues=[]
     acquire('money_market_rates',CBC_CSV,lambda text:parse_money_rates(text,rate_issues),json_data=False,encoding='utf-8-sig')
     if rate_issues:
