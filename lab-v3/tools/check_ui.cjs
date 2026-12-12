@@ -26,7 +26,17 @@ assert.equal(data.institution_audit.index_sampling_history?.contract_dates_match
 assert.equal(data.institution_audit.index_sampling_history?.native_last_days_matched,8);
 assert.equal(data.institution_audit.index_sampling_history?.price_recalculation_certified,false);
 assert.equal(data.institution_audit.index_sampling_history?.later_revision_lead?.attachment_verified,false);
+assert.equal(data.institution_audit.index_sampling_history?.later_revision_lead?.attachment_obtained,true);
+assert.equal(data.institution_audit.index_sampling_history?.later_revision_lead?.domestic_formula_comparison_verified,true);
 for(const text of ['2012／2014 指數取樣版本','未倒填5秒','201402W4','2019 法令修訂線索'])assert.ok(node('#main').innerHTML.includes(text));
+const interruptions=data.institution_audit.market_interruption_history;
+assert.equal(interruptions.threshold_rule_evidence_complete,true);
+assert.equal(interruptions.observed_outage_cases,0);assert.equal(interruptions.market_prices_recomputed,0);
+assert.equal(interruptions.domestic_formula_comparison.clauses.length,8);
+assert.equal(interruptions.domestic_formula_comparison.reviewed_clauses_match,true);
+assert.equal(interruptions.domestic_formula_comparison.full_attachment_verified,false);
+assert.ok(interruptions.synthetic_boundary_examples.every(x=>x.synthetic_only));
+for(const text of ['系統中斷與個股停牌版本','合成14:59','合成15:00','2015-12-21','2016-01-15','另公告／尚未驗證'])assert.ok(node('#main').innerHTML.includes(text));
 assert.ok(node('#main').innerHTML.includes('unpriced-series-diagnosis.json'));
 context.location.hash='#options';vm.runInContext('render()',context);
 const valid=data.options.chain.find(r=>r.observed_rate_scenario?.status==='research_scenario');assert.ok(valid,'actual observed-rate priced row required');

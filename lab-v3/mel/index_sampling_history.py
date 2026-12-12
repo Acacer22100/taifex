@@ -74,12 +74,16 @@ def audit(sources,datasets,native_contract_dates):
                     'explicit_first_in_notice':year==2014 and phase=='first_named_weekly',
                     'rule_source_id':source['id'],'rule_source_sha256':source['sha256'],
                     'index_timestamp_records_obtained':False,'actual_delayed_auction_observed':False,'price_recomputed':False})
-    lead=available.get('sampling2019_lead')
-    return {'version':'index-sampling-history-v1','scope':'TX/MTX/TXO selected 2012 and 2014 boundaries only',
+    lead=available.get('sampling2019_lead');attachment=available.get('revision2019_attachment')
+    from .market_interruption_history import audit as interruption_audit
+    comparison=interruption_audit(sources)['domestic_formula_comparison']
+    return {'version':'index-sampling-history-v2','scope':'TX/MTX/TXO selected 2012 and 2014 boundaries only',
         'rules':rules,'boundary_rows':rows,'contract_dates_matched':sum(r['contract_date_matches'] for r in rows),
         'native_last_days_matched':sum(r['native_last_day_matches'] is True for r in rows),
         'later_revision_lead':{'source_id':lead['id'],'publication_date':lead['stated_publication_date'],
-            'effective_date':lead['effective_date'],'url':lead['url'],'attachment_verified':False,'is_closure_evidence':False} if lead else None,
+            'effective_date':lead['effective_date'],'url':lead['url'],'attachment_verified':False,
+            'attachment_obtained':bool(attachment),'domestic_formula_comparison_verified':comparison['reviewed_clauses_match'],
+            'attachment_source_id':attachment['id'] if attachment else None,'full_attachment_verified':False,'is_closure_evidence':False} if lead else None,
         'price_recalculation_certified':False,'all_historical_versions_certified':False,
         'limitations':['日期核對不是價格復算；缺2012／2014實際時間戳指數流、延後收盤事件與當時tick實證',
             '2012來源證實固定15秒及延後收盤處理，未證實15秒首次引入日；修訂前取樣／捨入沿革不以2008規則代填',
@@ -87,4 +91,4 @@ def audit(sources,datasets,native_contract_dates):
             '正常取樣13:00不含至13:25含，再加明確官方收盤指數；延後收盤只按原件處理最後收盤觀測，不用分鐘OHLC近似',
             '2012／2014為最接近適用期貨tick、中點向上；股票契約60分鐘窗口及其他商品不在本批認證範圍',
             '2012首個觀測後續月契約與2014公告指定首個週契約分開；官方共用指數結算表不當成獨立逐筆證據',
-            '2019idx1920為法令修訂線索，附件未審；不是證交所颱風休市公告，也不認證其後取樣制度']}
+            '2019原附件國內計算段落已限定比對，其餘附件及立即前版未驗；仍非TWSE颱風原件' if comparison['reviewed_clauses_match'] else '2019idx1920為法令線索，附件未審；不是TWSE颱風原件']}
