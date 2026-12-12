@@ -1,0 +1,2735 @@
+{
+  "at": "2026-12-12T11:56:29.416648+08:00",
+  "ledger_events": 18525,
+  "source_count": 61,
+  "results": [
+    {
+      "product": "TAIEX",
+      "year": 2012,
+      "before": {
+        "year": 2012,
+        "status": "date_differences_require_review",
+        "actual_dates": 250,
+        "compared_from": "2012-01-02",
+        "compared_to": "2012-12-28",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2012-08-02"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2012,
+        "status": "date_differences_require_review",
+        "actual_dates": 250,
+        "compared_from": "2012-01-02",
+        "compared_to": "2012-12-28",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2012-08-02"
+        ],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2012,
+      "before": {
+        "year": 2012,
+        "status": "date_differences_require_review",
+        "actual_dates": 250,
+        "compared_from": "2012-01-02",
+        "compared_to": "2012-12-28",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2012-08-02"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2012,
+        "status": "date_differences_require_review",
+        "actual_dates": 250,
+        "compared_from": "2012-01-02",
+        "compared_to": "2012-12-28",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2012-08-02"
+        ],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2012,
+      "before": {
+        "year": 2012,
+        "status": "date_differences_require_review",
+        "actual_dates": 250,
+        "compared_from": "2012-01-02",
+        "compared_to": "2012-12-28",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2012-08-02"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2012,
+        "status": "date_differences_require_review",
+        "actual_dates": 250,
+        "compared_from": "2012-01-02",
+        "compared_to": "2012-12-28",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2012-08-02"
+        ],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2013,
+      "before": {
+        "year": 2013,
+        "status": "date_differences_require_review",
+        "actual_dates": 246,
+        "compared_from": "2013-01-02",
+        "compared_to": "2013-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2013-08-21"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2013,
+        "status": "date_differences_require_review",
+        "actual_dates": 246,
+        "compared_from": "2013-01-02",
+        "compared_to": "2013-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2013-08-21"
+        ],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2013,
+      "before": {
+        "year": 2013,
+        "status": "date_differences_require_review",
+        "actual_dates": 246,
+        "compared_from": "2013-01-02",
+        "compared_to": "2013-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2013-08-21"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2013,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2013-01-02",
+        "compared_to": "2013-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2013,
+      "before": {
+        "year": 2013,
+        "status": "date_differences_require_review",
+        "actual_dates": 246,
+        "compared_from": "2013-01-02",
+        "compared_to": "2013-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2013-08-21"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2013,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2013-01-02",
+        "compared_to": "2013-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2014,
+      "before": {
+        "year": 2014,
+        "status": "date_differences_require_review",
+        "actual_dates": 248,
+        "compared_from": "2014-01-02",
+        "compared_to": "2014-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2014-07-23"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2014,
+        "status": "date_differences_require_review",
+        "actual_dates": 248,
+        "compared_from": "2014-01-02",
+        "compared_to": "2014-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2014-07-23"
+        ],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2014,
+      "before": {
+        "year": 2014,
+        "status": "date_differences_require_review",
+        "actual_dates": 248,
+        "compared_from": "2014-01-02",
+        "compared_to": "2014-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2014-07-23"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2014,
+        "status": "observed_date_range_matches",
+        "actual_dates": 248,
+        "compared_from": "2014-01-02",
+        "compared_to": "2014-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2014,
+      "before": {
+        "year": 2014,
+        "status": "date_differences_require_review",
+        "actual_dates": 248,
+        "compared_from": "2014-01-02",
+        "compared_to": "2014-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2014-07-23"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2014,
+        "status": "observed_date_range_matches",
+        "actual_dates": 248,
+        "compared_from": "2014-01-02",
+        "compared_to": "2014-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2015,
+      "before": {
+        "year": 2015,
+        "status": "date_differences_require_review",
+        "actual_dates": 244,
+        "compared_from": "2015-01-05",
+        "compared_to": "2015-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2015-07-10",
+          "2015-09-29"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2015,
+        "status": "date_differences_require_review",
+        "actual_dates": 244,
+        "compared_from": "2015-01-05",
+        "compared_to": "2015-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2015-07-10",
+          "2015-09-29"
+        ],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2015,
+      "before": {
+        "year": 2015,
+        "status": "date_differences_require_review",
+        "actual_dates": 244,
+        "compared_from": "2015-01-05",
+        "compared_to": "2015-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2015-07-10",
+          "2015-09-29"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2015,
+        "status": "observed_date_range_matches",
+        "actual_dates": 244,
+        "compared_from": "2015-01-05",
+        "compared_to": "2015-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2015,
+      "before": {
+        "year": 2015,
+        "status": "date_differences_require_review",
+        "actual_dates": 244,
+        "compared_from": "2015-01-05",
+        "compared_to": "2015-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2015-07-10",
+          "2015-09-29"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2015,
+        "status": "observed_date_range_matches",
+        "actual_dates": 244,
+        "compared_from": "2015-01-05",
+        "compared_to": "2015-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2016,
+      "before": {
+        "year": 2016,
+        "status": "date_differences_require_review",
+        "actual_dates": 244,
+        "compared_from": "2016-01-04",
+        "compared_to": "2016-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2016-07-08",
+          "2016-09-27",
+          "2016-09-28"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2016,
+        "status": "date_differences_require_review",
+        "actual_dates": 244,
+        "compared_from": "2016-01-04",
+        "compared_to": "2016-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2016-07-08",
+          "2016-09-27",
+          "2016-09-28"
+        ],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2016,
+      "before": {
+        "year": 2016,
+        "status": "date_differences_require_review",
+        "actual_dates": 244,
+        "compared_from": "2016-01-04",
+        "compared_to": "2016-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2016-07-08",
+          "2016-09-27",
+          "2016-09-28"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2016,
+        "status": "observed_date_range_matches",
+        "actual_dates": 244,
+        "compared_from": "2016-01-04",
+        "compared_to": "2016-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2016,
+      "before": {
+        "year": 2016,
+        "status": "date_differences_require_review",
+        "actual_dates": 244,
+        "compared_from": "2016-01-04",
+        "compared_to": "2016-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2016-07-08",
+          "2016-09-27",
+          "2016-09-28"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2016,
+        "status": "observed_date_range_matches",
+        "actual_dates": 244,
+        "compared_from": "2016-01-04",
+        "compared_to": "2016-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2017,
+      "before": {
+        "year": 2017,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2017-01-03",
+        "compared_to": "2017-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2017,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2017-01-03",
+        "compared_to": "2017-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2017,
+      "before": {
+        "year": 2017,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2017-01-03",
+        "compared_to": "2017-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2017,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2017-01-03",
+        "compared_to": "2017-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2017,
+      "before": {
+        "year": 2017,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2017-01-03",
+        "compared_to": "2017-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2017,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2017-01-03",
+        "compared_to": "2017-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2018,
+      "before": {
+        "year": 2018,
+        "status": "observed_date_range_matches",
+        "actual_dates": 247,
+        "compared_from": "2018-01-02",
+        "compared_to": "2018-12-28",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2018,
+        "status": "observed_date_range_matches",
+        "actual_dates": 247,
+        "compared_from": "2018-01-02",
+        "compared_to": "2018-12-28",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2018,
+      "before": {
+        "year": 2018,
+        "status": "observed_date_range_matches",
+        "actual_dates": 247,
+        "compared_from": "2018-01-02",
+        "compared_to": "2018-12-28",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2018,
+        "status": "observed_date_range_matches",
+        "actual_dates": 247,
+        "compared_from": "2018-01-02",
+        "compared_to": "2018-12-28",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2018,
+      "before": {
+        "year": 2018,
+        "status": "observed_date_range_matches",
+        "actual_dates": 247,
+        "compared_from": "2018-01-02",
+        "compared_to": "2018-12-28",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2018,
+        "status": "observed_date_range_matches",
+        "actual_dates": 247,
+        "compared_from": "2018-01-02",
+        "compared_to": "2018-12-28",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2019,
+      "before": {
+        "year": 2019,
+        "status": "date_differences_require_review",
+        "actual_dates": 242,
+        "compared_from": "2019-01-02",
+        "compared_to": "2019-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2019-08-09",
+          "2019-09-30"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2019,
+        "status": "date_differences_require_review",
+        "actual_dates": 242,
+        "compared_from": "2019-01-02",
+        "compared_to": "2019-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2019-08-09",
+          "2019-09-30"
+        ],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2019,
+      "before": {
+        "year": 2019,
+        "status": "date_differences_require_review",
+        "actual_dates": 242,
+        "compared_from": "2019-01-02",
+        "compared_to": "2019-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2019-08-09",
+          "2019-09-30"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2019,
+        "status": "observed_date_range_matches",
+        "actual_dates": 242,
+        "compared_from": "2019-01-02",
+        "compared_to": "2019-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2019,
+      "before": {
+        "year": 2019,
+        "status": "date_differences_require_review",
+        "actual_dates": 242,
+        "compared_from": "2019-01-02",
+        "compared_to": "2019-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2019-08-09",
+          "2019-09-30"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2019,
+        "status": "observed_date_range_matches",
+        "actual_dates": 242,
+        "compared_from": "2019-01-02",
+        "compared_to": "2019-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2020,
+      "before": {
+        "year": 2020,
+        "status": "observed_date_range_matches",
+        "actual_dates": 245,
+        "compared_from": "2020-01-02",
+        "compared_to": "2020-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2020,
+        "status": "observed_date_range_matches",
+        "actual_dates": 245,
+        "compared_from": "2020-01-02",
+        "compared_to": "2020-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2020,
+      "before": {
+        "year": 2020,
+        "status": "observed_date_range_matches",
+        "actual_dates": 245,
+        "compared_from": "2020-01-02",
+        "compared_to": "2020-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2020,
+        "status": "observed_date_range_matches",
+        "actual_dates": 245,
+        "compared_from": "2020-01-02",
+        "compared_to": "2020-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2020,
+      "before": {
+        "year": 2020,
+        "status": "observed_date_range_matches",
+        "actual_dates": 245,
+        "compared_from": "2020-01-02",
+        "compared_to": "2020-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2020,
+        "status": "observed_date_range_matches",
+        "actual_dates": 245,
+        "compared_from": "2020-01-02",
+        "compared_to": "2020-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2021,
+      "before": {
+        "year": 2021,
+        "status": "observed_date_range_matches",
+        "actual_dates": 244,
+        "compared_from": "2021-01-04",
+        "compared_to": "2021-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2021,
+        "status": "observed_date_range_matches",
+        "actual_dates": 244,
+        "compared_from": "2021-01-04",
+        "compared_to": "2021-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2021,
+      "before": {
+        "year": 2021,
+        "status": "observed_date_range_matches",
+        "actual_dates": 244,
+        "compared_from": "2021-01-04",
+        "compared_to": "2021-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2021,
+        "status": "observed_date_range_matches",
+        "actual_dates": 244,
+        "compared_from": "2021-01-04",
+        "compared_to": "2021-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2021,
+      "before": {
+        "year": 2021,
+        "status": "observed_date_range_matches",
+        "actual_dates": 244,
+        "compared_from": "2021-01-04",
+        "compared_to": "2021-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2021,
+        "status": "observed_date_range_matches",
+        "actual_dates": 244,
+        "compared_from": "2021-01-04",
+        "compared_to": "2021-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2022,
+      "before": {
+        "year": 2022,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2022-01-03",
+        "compared_to": "2022-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2022,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2022-01-03",
+        "compared_to": "2022-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2022,
+      "before": {
+        "year": 2022,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2022-01-03",
+        "compared_to": "2022-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2022,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2022-01-03",
+        "compared_to": "2022-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2022,
+      "before": {
+        "year": 2022,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2022-01-03",
+        "compared_to": "2022-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2022,
+        "status": "observed_date_range_matches",
+        "actual_dates": 246,
+        "compared_from": "2022-01-03",
+        "compared_to": "2022-12-30",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2023,
+      "before": {
+        "year": 2023,
+        "status": "date_differences_require_review",
+        "actual_dates": 239,
+        "compared_from": "2023-01-03",
+        "compared_to": "2023-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2023-08-03"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2023,
+        "status": "observed_date_range_matches",
+        "actual_dates": 239,
+        "compared_from": "2023-01-03",
+        "compared_to": "2023-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2023,
+      "before": {
+        "year": 2023,
+        "status": "date_differences_require_review",
+        "actual_dates": 239,
+        "compared_from": "2023-01-03",
+        "compared_to": "2023-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2023-08-03"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2023,
+        "status": "observed_date_range_matches",
+        "actual_dates": 239,
+        "compared_from": "2023-01-03",
+        "compared_to": "2023-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2023,
+      "before": {
+        "year": 2023,
+        "status": "date_differences_require_review",
+        "actual_dates": 239,
+        "compared_from": "2023-01-03",
+        "compared_to": "2023-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2023-08-03"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2023,
+        "status": "observed_date_range_matches",
+        "actual_dates": 239,
+        "compared_from": "2023-01-03",
+        "compared_to": "2023-12-29",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2024,
+      "before": {
+        "year": 2024,
+        "status": "date_differences_require_review",
+        "actual_dates": 242,
+        "compared_from": "2024-01-02",
+        "compared_to": "2024-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2024-07-24",
+          "2024-07-25",
+          "2024-10-02",
+          "2024-10-03",
+          "2024-10-31"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2024,
+        "status": "observed_date_range_matches",
+        "actual_dates": 242,
+        "compared_from": "2024-01-02",
+        "compared_to": "2024-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2024,
+      "before": {
+        "year": 2024,
+        "status": "date_differences_require_review",
+        "actual_dates": 242,
+        "compared_from": "2024-01-02",
+        "compared_to": "2024-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2024-07-24",
+          "2024-07-25",
+          "2024-10-02",
+          "2024-10-03",
+          "2024-10-31"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2024,
+        "status": "observed_date_range_matches",
+        "actual_dates": 242,
+        "compared_from": "2024-01-02",
+        "compared_to": "2024-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2024,
+      "before": {
+        "year": 2024,
+        "status": "date_differences_require_review",
+        "actual_dates": 242,
+        "compared_from": "2024-01-02",
+        "compared_to": "2024-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2024-07-24",
+          "2024-07-25",
+          "2024-10-02",
+          "2024-10-03",
+          "2024-10-31"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2024,
+        "status": "observed_date_range_matches",
+        "actual_dates": 242,
+        "compared_from": "2024-01-02",
+        "compared_to": "2024-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TMF",
+      "year": 2024,
+      "before": {
+        "year": 2024,
+        "status": "date_differences_require_review",
+        "actual_dates": 107,
+        "compared_from": "2024-07-29",
+        "compared_to": "2024-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2024-10-02",
+          "2024-10-03",
+          "2024-10-31"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2024,
+        "status": "observed_date_range_matches",
+        "actual_dates": 107,
+        "compared_from": "2024-07-29",
+        "compared_to": "2024-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2025,
+      "before": {
+        "year": 2025,
+        "status": "observed_date_range_matches",
+        "actual_dates": 243,
+        "compared_from": "2025-01-02",
+        "compared_to": "2025-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2025,
+        "status": "observed_date_range_matches",
+        "actual_dates": 243,
+        "compared_from": "2025-01-02",
+        "compared_to": "2025-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2025,
+      "before": {
+        "year": 2025,
+        "status": "observed_date_range_matches",
+        "actual_dates": 243,
+        "compared_from": "2025-01-02",
+        "compared_to": "2025-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2025,
+        "status": "observed_date_range_matches",
+        "actual_dates": 243,
+        "compared_from": "2025-01-02",
+        "compared_to": "2025-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2025,
+      "before": {
+        "year": 2025,
+        "status": "observed_date_range_matches",
+        "actual_dates": 243,
+        "compared_from": "2025-01-02",
+        "compared_to": "2025-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2025,
+        "status": "observed_date_range_matches",
+        "actual_dates": 243,
+        "compared_from": "2025-01-02",
+        "compared_to": "2025-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TMF",
+      "year": 2025,
+      "before": {
+        "year": 2025,
+        "status": "observed_date_range_matches",
+        "actual_dates": 243,
+        "compared_from": "2025-01-02",
+        "compared_to": "2025-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2025,
+        "status": "observed_date_range_matches",
+        "actual_dates": 243,
+        "compared_from": "2025-01-02",
+        "compared_to": "2025-12-31",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TAIEX",
+      "year": 2026,
+      "before": {
+        "year": 2026,
+        "status": "date_differences_require_review",
+        "actual_dates": 228,
+        "compared_from": "2026-01-02",
+        "compared_to": "2026-12-11",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2026-07-10",
+          "2026-10-23"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2026,
+        "status": "observed_date_range_matches",
+        "actual_dates": 228,
+        "compared_from": "2026-01-02",
+        "compared_to": "2026-12-11",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TX",
+      "year": 2026,
+      "before": {
+        "year": 2026,
+        "status": "date_differences_require_review",
+        "actual_dates": 228,
+        "compared_from": "2026-01-02",
+        "compared_to": "2026-12-11",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2026-07-10",
+          "2026-10-23"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2026,
+        "status": "observed_date_range_matches",
+        "actual_dates": 228,
+        "compared_from": "2026-01-02",
+        "compared_to": "2026-12-11",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "MTX",
+      "year": 2026,
+      "before": {
+        "year": 2026,
+        "status": "date_differences_require_review",
+        "actual_dates": 228,
+        "compared_from": "2026-01-02",
+        "compared_to": "2026-12-11",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2026-07-10",
+          "2026-10-23"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2026,
+        "status": "observed_date_range_matches",
+        "actual_dates": 228,
+        "compared_from": "2026-01-02",
+        "compared_to": "2026-12-11",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    },
+    {
+      "product": "TMF",
+      "year": 2026,
+      "before": {
+        "year": 2026,
+        "status": "date_differences_require_review",
+        "actual_dates": 228,
+        "compared_from": "2026-01-02",
+        "compared_to": "2026-12-11",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [
+          "2026-07-10",
+          "2026-10-23"
+        ],
+        "special_closures_certified": false
+      },
+      "after": {
+        "year": 2026,
+        "status": "observed_date_range_matches",
+        "actual_dates": 228,
+        "compared_from": "2026-01-02",
+        "compared_to": "2026-12-11",
+        "calendar_missing_dates": [],
+        "calendar_only_dates": [],
+        "special_closures_certified": false
+      }
+    }
+  ],
+  "formal_ledger_read_only": true,
+  "full_historical_audit_passed": false,
+  "planned_calendar_audit": [
+    {
+      "product": "TX",
+      "date": "2016-09-28",
+      "planned_open": true,
+      "observed_trade": false,
+      "status": "planned_open_later_suspended",
+      "plan_source_id": "adjustment2016",
+      "plan_sha256": "4c4cb753e582aacd551e396cbe84ef026bb908ec0b478498a192ca7110bac06e",
+      "later_closure_source_ids": [
+        "closure7407"
+      ],
+      "later_closure_sha256": [
+        "2cd5114a9711ba58cf25f337c59355a69cbd774ca1ebdd7a5d7f4acbe3897f25"
+      ],
+      "historical_availability_certified": false
+    },
+    {
+      "product": "TX",
+      "date": "2016-10-25",
+      "planned_open": true,
+      "observed_trade": true,
+      "status": "planned_open_observed",
+      "plan_source_id": "adjustment2016",
+      "plan_sha256": "4c4cb753e582aacd551e396cbe84ef026bb908ec0b478498a192ca7110bac06e",
+      "later_closure_source_ids": [],
+      "later_closure_sha256": [],
+      "historical_availability_certified": false
+    },
+    {
+      "product": "TX",
+      "date": "2016-10-31",
+      "planned_open": true,
+      "observed_trade": true,
+      "status": "planned_open_observed",
+      "plan_source_id": "adjustment2016",
+      "plan_sha256": "4c4cb753e582aacd551e396cbe84ef026bb908ec0b478498a192ca7110bac06e",
+      "later_closure_source_ids": [],
+      "later_closure_sha256": [],
+      "historical_availability_certified": false
+    },
+    {
+      "product": "TX",
+      "date": "2016-11-12",
+      "planned_open": false,
+      "observed_trade": false,
+      "status": "planned_closed_no_observed_trade",
+      "plan_source_id": "adjustment2016",
+      "plan_sha256": "4c4cb753e582aacd551e396cbe84ef026bb908ec0b478498a192ca7110bac06e",
+      "later_closure_source_ids": [],
+      "later_closure_sha256": [],
+      "historical_availability_certified": false
+    },
+    {
+      "product": "TX",
+      "date": "2016-12-25",
+      "planned_open": false,
+      "observed_trade": false,
+      "status": "planned_closed_no_observed_trade",
+      "plan_source_id": "adjustment2016",
+      "plan_sha256": "4c4cb753e582aacd551e396cbe84ef026bb908ec0b478498a192ca7110bac06e",
+      "later_closure_source_ids": [],
+      "later_closure_sha256": [],
+      "historical_availability_certified": false
+    },
+    {
+      "product": "MTX",
+      "date": "2016-09-28",
+      "planned_open": true,
+      "observed_trade": false,
+      "status": "planned_open_later_suspended",
+      "plan_source_id": "adjustment2016",
+      "plan_sha256": "4c4cb753e582aacd551e396cbe84ef026bb908ec0b478498a192ca7110bac06e",
+      "later_closure_source_ids": [
+        "closure7407"
+      ],
+      "later_closure_sha256": [
+        "2cd5114a9711ba58cf25f337c59355a69cbd774ca1ebdd7a5d7f4acbe3897f25"
+      ],
+      "historical_availability_certified": false
+    },
+    {
+      "product": "MTX",
+      "date": "2016-10-25",
+      "planned_open": true,
+      "observed_trade": true,
+      "status": "planned_open_observed",
+      "plan_source_id": "adjustment2016",
+      "plan_sha256": "4c4cb753e582aacd551e396cbe84ef026bb908ec0b478498a192ca7110bac06e",
+      "later_closure_source_ids": [],
+      "later_closure_sha256": [],
+      "historical_availability_certified": false
+    },
+    {
+      "product": "MTX",
+      "date": "2016-10-31",
+      "planned_open": true,
+      "observed_trade": true,
+      "status": "planned_open_observed",
+      "plan_source_id": "adjustment2016",
+      "plan_sha256": "4c4cb753e582aacd551e396cbe84ef026bb908ec0b478498a192ca7110bac06e",
+      "later_closure_source_ids": [],
+      "later_closure_sha256": [],
+      "historical_availability_certified": false
+    },
+    {
+      "product": "MTX",
+      "date": "2016-11-12",
+      "planned_open": false,
+      "observed_trade": false,
+      "status": "planned_closed_no_observed_trade",
+      "plan_source_id": "adjustment2016",
+      "plan_sha256": "4c4cb753e582aacd551e396cbe84ef026bb908ec0b478498a192ca7110bac06e",
+      "later_closure_source_ids": [],
+      "later_closure_sha256": [],
+      "historical_availability_certified": false
+    },
+    {
+      "product": "MTX",
+      "date": "2016-12-25",
+      "planned_open": false,
+      "observed_trade": false,
+      "status": "planned_closed_no_observed_trade",
+      "plan_source_id": "adjustment2016",
+      "plan_sha256": "4c4cb753e582aacd551e396cbe84ef026bb908ec0b478498a192ca7110bac06e",
+      "later_closure_source_ids": [],
+      "later_closure_sha256": [],
+      "historical_availability_certified": false
+    }
+  ],
+  "settlement_reform_2008": {
+    "scope": "TX/MTX/TXO 200811 and 200812 boundary only",
+    "rows": [
+      {
+        "product": "TX",
+        "contract": "200811",
+        "regime": "prior_opening_window",
+        "rule_last_trade_date": "2008-11-19",
+        "observed_last_trade_date": "2008-11-19",
+        "last_trade_date_matches": true,
+        "expected_final_settlement_date": "2008-11-20",
+        "official_final_settlement_date": "2008-11-20",
+        "settlement_date_matches": true,
+        "current_same_day_backcast_matches": false,
+        "official_final_settlement": 4127.0,
+        "official_result_source_id": "a5578547813d3c0963c8b31e7a2c486be9b5504f956565194e6dcd1b8a522865",
+        "cutoff_taipei_from_rule": "13:45",
+        "cutoff_observed": false,
+        "product_rule_pages": [
+          5,
+          6
+        ],
+        "price_recalculated": false,
+        "historical_availability_certified": false
+      },
+      {
+        "product": "MTX",
+        "contract": "200811",
+        "regime": "prior_opening_window",
+        "rule_last_trade_date": "2008-11-19",
+        "observed_last_trade_date": "2008-11-19",
+        "last_trade_date_matches": true,
+        "expected_final_settlement_date": "2008-11-20",
+        "official_final_settlement_date": "2008-11-20",
+        "settlement_date_matches": true,
+        "current_same_day_backcast_matches": false,
+        "official_final_settlement": 4127.0,
+        "official_result_source_id": "a5578547813d3c0963c8b31e7a2c486be9b5504f956565194e6dcd1b8a522865",
+        "cutoff_taipei_from_rule": "13:45",
+        "cutoff_observed": false,
+        "product_rule_pages": [
+          20,
+          21
+        ],
+        "price_recalculated": false,
+        "historical_availability_certified": false
+      },
+      {
+        "product": "TXO",
+        "contract": "200811",
+        "regime": "prior_opening_window",
+        "rule_last_trade_date": "2008-11-19",
+        "observed_last_trade_date": null,
+        "last_trade_date_matches": null,
+        "expected_final_settlement_date": "2008-11-20",
+        "official_final_settlement_date": "2008-11-20",
+        "settlement_date_matches": true,
+        "current_same_day_backcast_matches": false,
+        "official_final_settlement": 4127.0,
+        "official_result_source_id": "be8ad0dd1866a10483f1a22dfe6351a8fe59f70d96b43f82ab6d7ec2799c5a60",
+        "cutoff_taipei_from_rule": "13:45",
+        "cutoff_observed": false,
+        "product_rule_pages": [
+          44,
+          45
+        ],
+        "price_recalculated": false,
+        "historical_availability_certified": false
+      },
+      {
+        "product": "TX",
+        "contract": "200812",
+        "regime": "revised_closing_window",
+        "rule_last_trade_date": "2008-12-17",
+        "observed_last_trade_date": "2008-12-17",
+        "last_trade_date_matches": true,
+        "expected_final_settlement_date": "2008-12-17",
+        "official_final_settlement_date": "2008-12-17",
+        "settlement_date_matches": true,
+        "current_same_day_backcast_matches": true,
+        "official_final_settlement": 4667.0,
+        "official_result_source_id": "a5578547813d3c0963c8b31e7a2c486be9b5504f956565194e6dcd1b8a522865",
+        "cutoff_taipei_from_rule": "13:30",
+        "cutoff_observed": false,
+        "product_rule_pages": [
+          5,
+          6
+        ],
+        "price_recalculated": false,
+        "historical_availability_certified": false
+      },
+      {
+        "product": "MTX",
+        "contract": "200812",
+        "regime": "revised_closing_window",
+        "rule_last_trade_date": "2008-12-17",
+        "observed_last_trade_date": "2008-12-17",
+        "last_trade_date_matches": true,
+        "expected_final_settlement_date": "2008-12-17",
+        "official_final_settlement_date": "2008-12-17",
+        "settlement_date_matches": true,
+        "current_same_day_backcast_matches": true,
+        "official_final_settlement": 4667.0,
+        "official_result_source_id": "a5578547813d3c0963c8b31e7a2c486be9b5504f956565194e6dcd1b8a522865",
+        "cutoff_taipei_from_rule": "13:30",
+        "cutoff_observed": false,
+        "product_rule_pages": [
+          20,
+          21
+        ],
+        "price_recalculated": false,
+        "historical_availability_certified": false
+      },
+      {
+        "product": "TXO",
+        "contract": "200812",
+        "regime": "revised_closing_window",
+        "rule_last_trade_date": "2008-12-17",
+        "observed_last_trade_date": null,
+        "last_trade_date_matches": null,
+        "expected_final_settlement_date": "2008-12-17",
+        "official_final_settlement_date": "2008-12-17",
+        "settlement_date_matches": true,
+        "current_same_day_backcast_matches": true,
+        "official_final_settlement": 4667.0,
+        "official_result_source_id": "be8ad0dd1866a10483f1a22dfe6351a8fe59f70d96b43f82ab6d7ec2799c5a60",
+        "cutoff_taipei_from_rule": "13:30",
+        "cutoff_observed": false,
+        "product_rule_pages": [
+          44,
+          45
+        ],
+        "price_recalculated": false,
+        "historical_availability_certified": false
+      }
+    ],
+    "source_id": "settlement_reform2008_attachment",
+    "source_sha256": "b76646f1efc95e7e006d6582214e8c90907f5f8468762dadd53be718e3ddd1ec",
+    "historical_price_recalculation_certified": false,
+    "all_products_and_versions_certified": false,
+    "historical_availability_certified": false,
+    "limitations": [
+      "僅核對 200811／200812 日期適用邊界；不認證其他月份、商品或後續修訂",
+      "TX／MTX 使用各契約實際日盤成交日期；TXO 尚無當時選擇權最後成交日實證",
+      "最後結算價僅列官方結果；缺當時成分股開盤成交與分鐘指數，不宣稱獨立重算",
+      "13:45／13:30 為規章文字，未以 2008 逐筆成交驗證收盤時間；現行混合商品表頭不證明 TMF 當時存在"
+    ],
+    "publication_date": "2008-11-07",
+    "effective_date": "2008-11-21",
+    "first_revised_final_price_contract": "200812",
+    "settlement_dates_matched": 6,
+    "native_last_trade_dates_matched": 4
+  },
+  "historical_cost_boundary": {
+    "version": "historical-cost-research-v1",
+    "scope": "TX/MTX 2013-03-29 and 2013-04-01 research only",
+    "boundary_rows": [
+      {
+        "product": "TX",
+        "date": "2013-03-29",
+        "contract": "201304",
+        "observed_trade": true,
+        "observed_daily_close": 7923.0,
+        "observed_volume": 73177.0,
+        "trade_source_id": "ebfe7f399c4b54deecde69be25d5294ab523370531a9d6ba4cf060d42fe108cd",
+        "fee_components_by_purpose": {
+          "transaction": {
+            "version_id": "fee2013_before",
+            "purpose": "transaction",
+            "value_twd": 14.4,
+            "unit": "TWD per contract per side, by purpose; not retail commission",
+            "source_id": "fee2013",
+            "source_sha256": "202af03787aacce50172ba65f6ef7fa6ed8aafa76c6edc138d116d70397c0fb8",
+            "broker_commission": false,
+            "automatically_added_to_a_close": false,
+            "historical_availability_certified": false
+          },
+          "clearing": {
+            "version_id": "fee2013_before",
+            "purpose": "clearing",
+            "value_twd": 9.6,
+            "unit": "TWD per contract per side, by purpose; not retail commission",
+            "source_id": "fee2013",
+            "source_sha256": "202af03787aacce50172ba65f6ef7fa6ed8aafa76c6edc138d116d70397c0fb8",
+            "broker_commission": false,
+            "automatically_added_to_a_close": false,
+            "historical_availability_certified": false
+          },
+          "delivery": {
+            "version_id": "fee2013_before",
+            "purpose": "delivery",
+            "value_twd": 9.6,
+            "unit": "TWD per contract per side, by purpose; not retail commission",
+            "source_id": "fee2013",
+            "source_sha256": "202af03787aacce50172ba65f6ef7fa6ed8aafa76c6edc138d116d70397c0fb8",
+            "broker_commission": false,
+            "automatically_added_to_a_close": false,
+            "historical_availability_certified": false
+          }
+        },
+        "tax_version": {
+          "id": "equity_tax_2008",
+          "valid_from": "2008-10-06",
+          "valid_to": "2013-03-31",
+          "rate": 4e-05,
+          "source_ids": [
+            "fsc_tax2008",
+            "association201304"
+          ],
+          "evidence_class": "official_retrospective_and_association",
+          "original_approval_obtained": false,
+          "primary_order_obtained": false,
+          "tax_twd_per_million_contract_amount_per_side": 40.0,
+          "tax_base": "contract amount for an equity future trade, per side",
+          "source_sha256": [
+            "3c6574afdb798315a12ce59fec24f4294324b3081e3b113a5897eca36d7a25b6",
+            "31785bd55c940beded9ff10f69316b326c2f6970b4694e455b3a6e8156f8e968"
+          ],
+          "actual_tax_paid_known": false,
+          "historical_availability_certified": false,
+          "evidence_available": true
+        },
+        "delivery_fee_automatically_included": false,
+        "aggregate_customer_cost": null,
+        "actual_tax_paid": null,
+        "broker_commission_known": false,
+        "historical_multiplier_assumed": false,
+        "status": "observed_trade_boundary_research"
+      },
+      {
+        "product": "TX",
+        "date": "2013-04-01",
+        "contract": "201304",
+        "observed_trade": true,
+        "observed_daily_close": 7920.0,
+        "observed_volume": 45554.0,
+        "trade_source_id": "51c92b8ef967fdcdd231799d45373d80d7f03fd1e092e409e8a7b81e08706f33",
+        "fee_components_by_purpose": {
+          "transaction": {
+            "version_id": "fee2013_after",
+            "purpose": "transaction",
+            "value_twd": 12.0,
+            "unit": "TWD per contract per side, by purpose; not retail commission",
+            "source_id": "fee2013",
+            "source_sha256": "202af03787aacce50172ba65f6ef7fa6ed8aafa76c6edc138d116d70397c0fb8",
+            "broker_commission": false,
+            "automatically_added_to_a_close": false,
+            "historical_availability_certified": false
+          },
+          "clearing": {
+            "version_id": "fee2013_after",
+            "purpose": "clearing",
+            "value_twd": 8.0,
+            "unit": "TWD per contract per side, by purpose; not retail commission",
+            "source_id": "fee2013",
+            "source_sha256": "202af03787aacce50172ba65f6ef7fa6ed8aafa76c6edc138d116d70397c0fb8",
+            "broker_commission": false,
+            "automatically_added_to_a_close": false,
+            "historical_availability_certified": false
+          },
+          "delivery": {
+            "version_id": "fee2013_after",
+            "purpose": "delivery",
+            "value_twd": 8.0,
+            "unit": "TWD per contract per side, by purpose; not retail commission",
+            "source_id": "fee2013",
+            "source_sha256": "202af03787aacce50172ba65f6ef7fa6ed8aafa76c6edc138d116d70397c0fb8",
+            "broker_commission": false,
+            "automatically_added_to_a_close": false,
+            "historical_availability_certified": false
+          }
+        },
+        "tax_version": {
+          "id": "equity_tax_2013",
+          "valid_from": "2013-04-01",
+          "valid_to": "2015-12-31",
+          "rate": 2e-05,
+          "source_ids": [
+            "taxbook2015",
+            "association201304"
+          ],
+          "evidence_class": "government_handbook_and_association",
+          "original_approval_obtained": false,
+          "approval_reference": "2013-03-28 院臺財字第1020017890號",
+          "primary_order_obtained": false,
+          "tax_twd_per_million_contract_amount_per_side": 20.0,
+          "tax_base": "contract amount for an equity future trade, per side",
+          "source_sha256": [
+            "084f977bf6805b13383c940f3e3cfbe09f40b12b30255f65f5cdb4b1f4e13c56",
+            "31785bd55c940beded9ff10f69316b326c2f6970b4694e455b3a6e8156f8e968"
+          ],
+          "actual_tax_paid_known": false,
+          "historical_availability_certified": false,
+          "evidence_available": true
+        },
+        "delivery_fee_automatically_included": false,
+        "aggregate_customer_cost": null,
+        "actual_tax_paid": null,
+        "broker_commission_known": false,
+        "historical_multiplier_assumed": false,
+        "status": "observed_trade_boundary_research"
+      },
+      {
+        "product": "MTX",
+        "date": "2013-03-29",
+        "contract": "201304",
+        "observed_trade": true,
+        "observed_daily_close": 7926.0,
+        "observed_volume": 40812.0,
+        "trade_source_id": "c7fc4b12a6d478e7145d3ee395ea218011790260c5f8f8b3523f6cae9b2d6303",
+        "fee_components_by_purpose": {
+          "transaction": {
+            "version_id": "fee2013_before",
+            "purpose": "transaction",
+            "value_twd": 9.0,
+            "unit": "TWD per contract per side, by purpose; not retail commission",
+            "source_id": "fee2013",
+            "source_sha256": "202af03787aacce50172ba65f6ef7fa6ed8aafa76c6edc138d116d70397c0fb8",
+            "broker_commission": false,
+            "automatically_added_to_a_close": false,
+            "historical_availability_certified": false
+          },
+          "clearing": {
+            "version_id": "fee2013_before",
+            "purpose": "clearing",
+            "value_twd": 6.0,
+            "unit": "TWD per contract per side, by purpose; not retail commission",
+            "source_id": "fee2013",
+            "source_sha256": "202af03787aacce50172ba65f6ef7fa6ed8aafa76c6edc138d116d70397c0fb8",
+            "broker_commission": false,
+            "automatically_added_to_a_close": false,
+            "historical_availability_certified": false
+          },
+          "delivery": {
+            "version_id": "fee2013_before",
+            "purpose": "delivery",
+            "value_twd": 6.0,
+            "unit": "TWD per contract per side, by purpose; not retail commission",
+            "source_id": "fee2013",
+            "source_sha256": "202af03787aacce50172ba65f6ef7fa6ed8aafa76c6edc138d116d70397c0fb8",
+            "broker_commission": false,
+            "automatically_added_to_a_close": false,
+            "historical_availability_certified": false
+          }
+        },
+        "tax_version": {
+          "id": "equity_tax_2008",
+          "valid_from": "2008-10-06",
+          "valid_to": "2013-03-31",
+          "rate": 4e-05,
+          "source_ids": [
+            "fsc_tax2008",
+            "association201304"
+          ],
+          "evidence_class": "official_retrospective_and_association",
+          "original_approval_obtained": false,
+          "primary_order_obtained": false,
+          "tax_twd_per_million_contract_amount_per_side": 40.0,
+          "tax_base": "contract amount for an equity future trade, per side",
+          "source_sha256": [
+            "3c6574afdb798315a12ce59fec24f4294324b3081e3b113a5897eca36d7a25b6",
+            "31785bd55c940beded9ff10f69316b326c2f6970b4694e455b3a6e8156f8e968"
+          ],
+          "actual_tax_paid_known": false,
+          "historical_availability_certified": false,
+          "evidence_available": true
+        },
+        "delivery_fee_automatically_included": false,
+        "aggregate_customer_cost": null,
+        "actual_tax_paid": null,
+        "broker_commission_known": false,
+        "historical_multiplier_assumed": false,
+        "status": "observed_trade_boundary_research"
+      },
+      {
+        "product": "MTX",
+        "date": "2013-04-01",
+        "contract": "201304",
+        "observed_trade": true,
+        "observed_daily_close": 7920.0,
+        "observed_volume": 26945.0,
+        "trade_source_id": "7eed1a75c018169ea290e1fa670bbadeebe8ff1bef1c852ebe2314411ae44410",
+        "fee_components_by_purpose": {
+          "transaction": {
+            "version_id": "fee2013_after",
+            "purpose": "transaction",
+            "value_twd": 7.5,
+            "unit": "TWD per contract per side, by purpose; not retail commission",
+            "source_id": "fee2013",
+            "source_sha256": "202af03787aacce50172ba65f6ef7fa6ed8aafa76c6edc138d116d70397c0fb8",
+            "broker_commission": false,
+            "automatically_added_to_a_close": false,
+            "historical_availability_certified": false
+          },
+          "clearing": {
+            "version_id": "fee2013_after",
+            "purpose": "clearing",
+            "value_twd": 5.0,
+            "unit": "TWD per contract per side, by purpose; not retail commission",
+            "source_id": "fee2013",
+            "source_sha256": "202af03787aacce50172ba65f6ef7fa6ed8aafa76c6edc138d116d70397c0fb8",
+            "broker_commission": false,
+            "automatically_added_to_a_close": false,
+            "historical_availability_certified": false
+          },
+          "delivery": {
+            "version_id": "fee2013_after",
+            "purpose": "delivery",
+            "value_twd": 5.0,
+            "unit": "TWD per contract per side, by purpose; not retail commission",
+            "source_id": "fee2013",
+            "source_sha256": "202af03787aacce50172ba65f6ef7fa6ed8aafa76c6edc138d116d70397c0fb8",
+            "broker_commission": false,
+            "automatically_added_to_a_close": false,
+            "historical_availability_certified": false
+          }
+        },
+        "tax_version": {
+          "id": "equity_tax_2013",
+          "valid_from": "2013-04-01",
+          "valid_to": "2015-12-31",
+          "rate": 2e-05,
+          "source_ids": [
+            "taxbook2015",
+            "association201304"
+          ],
+          "evidence_class": "government_handbook_and_association",
+          "original_approval_obtained": false,
+          "approval_reference": "2013-03-28 院臺財字第1020017890號",
+          "primary_order_obtained": false,
+          "tax_twd_per_million_contract_amount_per_side": 20.0,
+          "tax_base": "contract amount for an equity future trade, per side",
+          "source_sha256": [
+            "084f977bf6805b13383c940f3e3cfbe09f40b12b30255f65f5cdb4b1f4e13c56",
+            "31785bd55c940beded9ff10f69316b326c2f6970b4694e455b3a6e8156f8e968"
+          ],
+          "actual_tax_paid_known": false,
+          "historical_availability_certified": false,
+          "evidence_available": true
+        },
+        "delivery_fee_automatically_included": false,
+        "aggregate_customer_cost": null,
+        "actual_tax_paid": null,
+        "broker_commission_known": false,
+        "historical_multiplier_assumed": false,
+        "status": "observed_trade_boundary_research"
+      }
+    ],
+    "observed_trade_rows": 4,
+    "fee_components_supported": 12,
+    "tax_versions": [
+      {
+        "id": "equity_tax_2006",
+        "valid_from": "2006-01-01",
+        "valid_to": "2008-10-05",
+        "rate": 0.0001,
+        "source_ids": [
+          "fsc_tax2008"
+        ],
+        "evidence_class": "official_retrospective",
+        "original_approval_obtained": false,
+        "primary_order_obtained": false,
+        "tax_twd_per_million_contract_amount_per_side": 100.0,
+        "tax_base": "contract amount for an equity future trade, per side",
+        "source_sha256": [
+          "3c6574afdb798315a12ce59fec24f4294324b3081e3b113a5897eca36d7a25b6"
+        ],
+        "actual_tax_paid_known": false,
+        "historical_availability_certified": false,
+        "evidence_available": true
+      },
+      {
+        "id": "equity_tax_2008",
+        "valid_from": "2008-10-06",
+        "valid_to": "2013-03-31",
+        "rate": 4e-05,
+        "source_ids": [
+          "fsc_tax2008",
+          "association201304"
+        ],
+        "evidence_class": "official_retrospective_and_association",
+        "original_approval_obtained": false,
+        "primary_order_obtained": false,
+        "tax_twd_per_million_contract_amount_per_side": 40.0,
+        "tax_base": "contract amount for an equity future trade, per side",
+        "source_sha256": [
+          "3c6574afdb798315a12ce59fec24f4294324b3081e3b113a5897eca36d7a25b6",
+          "31785bd55c940beded9ff10f69316b326c2f6970b4694e455b3a6e8156f8e968"
+        ],
+        "actual_tax_paid_known": false,
+        "historical_availability_certified": false,
+        "evidence_available": true
+      },
+      {
+        "id": "equity_tax_2013",
+        "valid_from": "2013-04-01",
+        "valid_to": "2015-12-31",
+        "rate": 2e-05,
+        "source_ids": [
+          "taxbook2015",
+          "association201304"
+        ],
+        "evidence_class": "government_handbook_and_association",
+        "original_approval_obtained": false,
+        "approval_reference": "2013-03-28 院臺財字第1020017890號",
+        "primary_order_obtained": false,
+        "tax_twd_per_million_contract_amount_per_side": 20.0,
+        "tax_base": "contract amount for an equity future trade, per side",
+        "source_sha256": [
+          "084f977bf6805b13383c940f3e3cfbe09f40b12b30255f65f5cdb4b1f4e13c56",
+          "31785bd55c940beded9ff10f69316b326c2f6970b4694e455b3a6e8156f8e968"
+        ],
+        "actual_tax_paid_known": false,
+        "historical_availability_certified": false,
+        "evidence_available": true
+      },
+      {
+        "id": "equity_tax_2016",
+        "valid_from": "2016-01-01",
+        "valid_to": "2018-12-31",
+        "rate": 2e-05,
+        "source_ids": [
+          "mof_tax2015"
+        ],
+        "evidence_class": "official_mof_order",
+        "original_approval_obtained": null,
+        "primary_order_obtained": true,
+        "tax_twd_per_million_contract_amount_per_side": 20.0,
+        "tax_base": "contract amount for an equity future trade, per side",
+        "source_sha256": [
+          "8a7a2a4a41ffc6d97ef0e95ef83a1c66ec338c40739c2f89e7fc3358ac61e74c"
+        ],
+        "actual_tax_paid_known": false,
+        "historical_availability_certified": false,
+        "evidence_available": true
+      },
+      {
+        "id": "equity_tax_2019",
+        "valid_from": "2019-01-01",
+        "valid_to": null,
+        "applicability_verified_through": "2019-01-01",
+        "rate": 2e-05,
+        "source_ids": [
+          "mof_tax2018_html"
+        ],
+        "evidence_class": "official_gazette_order",
+        "original_approval_obtained": null,
+        "primary_order_obtained": true,
+        "tax_twd_per_million_contract_amount_per_side": 20.0,
+        "tax_base": "contract amount for an equity future trade, per side",
+        "source_sha256": [
+          "df77c83876bcd5083c01e978bfaa78a3aedcbe9fb82ffdf0626efe03ee6b5e3b"
+        ],
+        "actual_tax_paid_known": false,
+        "historical_availability_certified": false,
+        "evidence_available": true
+      }
+    ],
+    "full_historical_costs_certified": false,
+    "original_2008_2013_tax_approvals_obtained": false,
+    "limitations": [
+      "交易經手、結算、交割費按用途分列，均為每口每邊交易所費用；不把三者機械加成一般平倉成本",
+      "不是券商手續費，也未驗證使用者實際付費、稅額、歷史乘數或捨入；不回填到交易或紙上成交模型",
+      "稅額示例僅每一百萬元契約金額、每邊的數學換算；日表收盤不是本人的實際成交價",
+      "2008／2013 核准原函未取得；官方回顧、政府手冊及公會轉述分類保留，不能認證完整制度",
+      "同為0.00002的2013、2016、2019版本仍分列；2019僅核對起始日，未向後推定所有後續日期",
+      "只及TX／MTX股價類期貨；TXO權利金、交割稅與其他商品未知，不填零"
+    ]
+  },
+  "index_sampling_history": {
+    "version": "index-sampling-history-v2",
+    "scope": "TX/MTX/TXO selected 2012 and 2014 boundaries only",
+    "rules": [
+      {
+        "id": "sampling2012",
+        "publication_date": "2011-10-13",
+        "effective_date": "2012-02-20",
+        "first_expiry_explicit_in_notice": null,
+        "first_observed_post_monthly_cohort": {
+          "contract": "201203",
+          "date": "2012-03-21",
+          "products": [
+            "TX",
+            "MTX",
+            "TXO"
+          ]
+        },
+        "source_sha256": "4413e7b197804c483bc92e1e3dec15ee55e9c5a6ab448f9a24fd8e867178e458",
+        "url": "https://www.taifex.com.tw/file/taifex/CHINESE/6/attach/10003009560.pdf",
+        "observed_at": "2026-12-12T01:51:40.493593+00:00",
+        "definition": {
+          "mode": "fixed_15_second",
+          "window_start_exclusive": "13:00:00",
+          "window_end_inclusive": "13:25:00",
+          "fixed_seconds": 15,
+          "official_closing_index_required": true,
+          "delayed_closing_index_after_extended_auction": true,
+          "rounding": "nearest applicable futures tick; exact midpoint upward",
+          "first_introduction_of_15_seconds_verified": false,
+          "prior_to_effective_sampling_certified": false
+        },
+        "historical_availability_certified": false
+      },
+      {
+        "id": "sampling2014",
+        "publication_date": "2014-02-05",
+        "effective_date": "2014-02-24",
+        "first_expiry_explicit_in_notice": {
+          "products": [
+            "MTX",
+            "TXO"
+          ],
+          "contract": "201402W4",
+          "date": "2014-02-26"
+        },
+        "first_observed_post_monthly_cohort": {
+          "contract": "201403",
+          "date": "2014-03-19",
+          "products": [
+            "TX"
+          ]
+        },
+        "source_sha256": "7c293fe81efe2102fdf867ce364f08a8c2290a3e2182ee8949751f1a84c68d65",
+        "url": "https://www.taifex.com.tw/chinese/11/attach/台期結字第10300002640號函.pdf",
+        "observed_at": "2026-12-12T01:51:41.092817+00:00",
+        "definition": {
+          "mode": "each_index_disclosure",
+          "window_start_exclusive": "13:00:00",
+          "window_end_inclusive": "13:25:00",
+          "fixed_seconds": null,
+          "rollout_disclosure_seconds_stated": 10,
+          "later_5_seconds_anticipated_only": true,
+          "official_closing_index_required": true,
+          "delayed_closing_index_after_extended_auction": true,
+          "rounding": "nearest applicable futures tick; exact midpoint upward"
+        },
+        "historical_availability_certified": false
+      }
+    ],
+    "boundary_rows": [
+      {
+        "revision_year": 2012,
+        "phase": "before",
+        "product": "TX",
+        "contract": "201202",
+        "expected_contract_settlement_date": "2012-02-15",
+        "official_settlement_date": "2012-02-15",
+        "official_result_source_id": "a5578547813d3c0963c8b31e7a2c486be9b5504f956565194e6dcd1b8a522865",
+        "official_final_settlement_not_recomputed": 8005.0,
+        "contract_date_matches": true,
+        "observed_last_native_day": "2012-02-15",
+        "native_last_day_matches": true,
+        "sampling_mode": "prior_sampling_not_certified",
+        "extended_close_clause_in_applicable_evidence": false,
+        "explicit_first_in_notice": false,
+        "rule_source_id": "sampling2012",
+        "rule_source_sha256": "4413e7b197804c483bc92e1e3dec15ee55e9c5a6ab448f9a24fd8e867178e458",
+        "index_timestamp_records_obtained": false,
+        "actual_delayed_auction_observed": false,
+        "price_recomputed": false
+      },
+      {
+        "revision_year": 2012,
+        "phase": "before",
+        "product": "MTX",
+        "contract": "201202",
+        "expected_contract_settlement_date": "2012-02-15",
+        "official_settlement_date": "2012-02-15",
+        "official_result_source_id": "a5578547813d3c0963c8b31e7a2c486be9b5504f956565194e6dcd1b8a522865",
+        "official_final_settlement_not_recomputed": 8005.0,
+        "contract_date_matches": true,
+        "observed_last_native_day": "2012-02-15",
+        "native_last_day_matches": true,
+        "sampling_mode": "prior_sampling_not_certified",
+        "extended_close_clause_in_applicable_evidence": false,
+        "explicit_first_in_notice": false,
+        "rule_source_id": "sampling2012",
+        "rule_source_sha256": "4413e7b197804c483bc92e1e3dec15ee55e9c5a6ab448f9a24fd8e867178e458",
+        "index_timestamp_records_obtained": false,
+        "actual_delayed_auction_observed": false,
+        "price_recomputed": false
+      },
+      {
+        "revision_year": 2012,
+        "phase": "before",
+        "product": "TXO",
+        "contract": "201202",
+        "expected_contract_settlement_date": "2012-02-15",
+        "official_settlement_date": "2012-02-15",
+        "official_result_source_id": "be8ad0dd1866a10483f1a22dfe6351a8fe59f70d96b43f82ab6d7ec2799c5a60",
+        "official_final_settlement_not_recomputed": 8005.0,
+        "contract_date_matches": true,
+        "observed_last_native_day": null,
+        "native_last_day_matches": null,
+        "sampling_mode": "prior_sampling_not_certified",
+        "extended_close_clause_in_applicable_evidence": false,
+        "explicit_first_in_notice": false,
+        "rule_source_id": "sampling2012",
+        "rule_source_sha256": "4413e7b197804c483bc92e1e3dec15ee55e9c5a6ab448f9a24fd8e867178e458",
+        "index_timestamp_records_obtained": false,
+        "actual_delayed_auction_observed": false,
+        "price_recomputed": false
+      },
+      {
+        "revision_year": 2012,
+        "phase": "after",
+        "product": "TX",
+        "contract": "201203",
+        "expected_contract_settlement_date": "2012-03-21",
+        "official_settlement_date": "2012-03-21",
+        "official_result_source_id": "a5578547813d3c0963c8b31e7a2c486be9b5504f956565194e6dcd1b8a522865",
+        "official_final_settlement_not_recomputed": 7980.0,
+        "contract_date_matches": true,
+        "observed_last_native_day": "2012-03-21",
+        "native_last_day_matches": true,
+        "sampling_mode": "fixed_15_second",
+        "extended_close_clause_in_applicable_evidence": true,
+        "explicit_first_in_notice": false,
+        "rule_source_id": "sampling2012",
+        "rule_source_sha256": "4413e7b197804c483bc92e1e3dec15ee55e9c5a6ab448f9a24fd8e867178e458",
+        "index_timestamp_records_obtained": false,
+        "actual_delayed_auction_observed": false,
+        "price_recomputed": false
+      },
+      {
+        "revision_year": 2012,
+        "phase": "after",
+        "product": "MTX",
+        "contract": "201203",
+        "expected_contract_settlement_date": "2012-03-21",
+        "official_settlement_date": "2012-03-21",
+        "official_result_source_id": "a5578547813d3c0963c8b31e7a2c486be9b5504f956565194e6dcd1b8a522865",
+        "official_final_settlement_not_recomputed": 7980.0,
+        "contract_date_matches": true,
+        "observed_last_native_day": "2012-03-21",
+        "native_last_day_matches": true,
+        "sampling_mode": "fixed_15_second",
+        "extended_close_clause_in_applicable_evidence": true,
+        "explicit_first_in_notice": false,
+        "rule_source_id": "sampling2012",
+        "rule_source_sha256": "4413e7b197804c483bc92e1e3dec15ee55e9c5a6ab448f9a24fd8e867178e458",
+        "index_timestamp_records_obtained": false,
+        "actual_delayed_auction_observed": false,
+        "price_recomputed": false
+      },
+      {
+        "revision_year": 2012,
+        "phase": "after",
+        "product": "TXO",
+        "contract": "201203",
+        "expected_contract_settlement_date": "2012-03-21",
+        "official_settlement_date": "2012-03-21",
+        "official_result_source_id": "be8ad0dd1866a10483f1a22dfe6351a8fe59f70d96b43f82ab6d7ec2799c5a60",
+        "official_final_settlement_not_recomputed": 7980.0,
+        "contract_date_matches": true,
+        "observed_last_native_day": null,
+        "native_last_day_matches": null,
+        "sampling_mode": "fixed_15_second",
+        "extended_close_clause_in_applicable_evidence": true,
+        "explicit_first_in_notice": false,
+        "rule_source_id": "sampling2012",
+        "rule_source_sha256": "4413e7b197804c483bc92e1e3dec15ee55e9c5a6ab448f9a24fd8e867178e458",
+        "index_timestamp_records_obtained": false,
+        "actual_delayed_auction_observed": false,
+        "price_recomputed": false
+      },
+      {
+        "revision_year": 2014,
+        "phase": "before",
+        "product": "TX",
+        "contract": "201402",
+        "expected_contract_settlement_date": "2014-02-19",
+        "official_settlement_date": "2014-02-19",
+        "official_result_source_id": "a5578547813d3c0963c8b31e7a2c486be9b5504f956565194e6dcd1b8a522865",
+        "official_final_settlement_not_recomputed": 8556.0,
+        "contract_date_matches": true,
+        "observed_last_native_day": "2014-02-19",
+        "native_last_day_matches": true,
+        "sampling_mode": "fixed_15_second",
+        "extended_close_clause_in_applicable_evidence": true,
+        "explicit_first_in_notice": false,
+        "rule_source_id": "sampling2014",
+        "rule_source_sha256": "7c293fe81efe2102fdf867ce364f08a8c2290a3e2182ee8949751f1a84c68d65",
+        "index_timestamp_records_obtained": false,
+        "actual_delayed_auction_observed": false,
+        "price_recomputed": false
+      },
+      {
+        "revision_year": 2014,
+        "phase": "before",
+        "product": "MTX",
+        "contract": "201402",
+        "expected_contract_settlement_date": "2014-02-19",
+        "official_settlement_date": "2014-02-19",
+        "official_result_source_id": "a5578547813d3c0963c8b31e7a2c486be9b5504f956565194e6dcd1b8a522865",
+        "official_final_settlement_not_recomputed": 8556.0,
+        "contract_date_matches": true,
+        "observed_last_native_day": "2014-02-19",
+        "native_last_day_matches": true,
+        "sampling_mode": "fixed_15_second",
+        "extended_close_clause_in_applicable_evidence": true,
+        "explicit_first_in_notice": false,
+        "rule_source_id": "sampling2014",
+        "rule_source_sha256": "7c293fe81efe2102fdf867ce364f08a8c2290a3e2182ee8949751f1a84c68d65",
+        "index_timestamp_records_obtained": false,
+        "actual_delayed_auction_observed": false,
+        "price_recomputed": false
+      },
+      {
+        "revision_year": 2014,
+        "phase": "before",
+        "product": "TXO",
+        "contract": "201402",
+        "expected_contract_settlement_date": "2014-02-19",
+        "official_settlement_date": "2014-02-19",
+        "official_result_source_id": "be8ad0dd1866a10483f1a22dfe6351a8fe59f70d96b43f82ab6d7ec2799c5a60",
+        "official_final_settlement_not_recomputed": 8556.0,
+        "contract_date_matches": true,
+        "observed_last_native_day": null,
+        "native_last_day_matches": null,
+        "sampling_mode": "fixed_15_second",
+        "extended_close_clause_in_applicable_evidence": true,
+        "explicit_first_in_notice": false,
+        "rule_source_id": "sampling2014",
+        "rule_source_sha256": "7c293fe81efe2102fdf867ce364f08a8c2290a3e2182ee8949751f1a84c68d65",
+        "index_timestamp_records_obtained": false,
+        "actual_delayed_auction_observed": false,
+        "price_recomputed": false
+      },
+      {
+        "revision_year": 2014,
+        "phase": "first_named_weekly",
+        "product": "MTX",
+        "contract": "201402W4",
+        "expected_contract_settlement_date": "2014-02-26",
+        "official_settlement_date": "2014-02-26",
+        "official_result_source_id": "a5578547813d3c0963c8b31e7a2c486be9b5504f956565194e6dcd1b8a522865",
+        "official_final_settlement_not_recomputed": 8611.0,
+        "contract_date_matches": true,
+        "observed_last_native_day": "2014-02-26",
+        "native_last_day_matches": true,
+        "sampling_mode": "each_index_disclosure",
+        "extended_close_clause_in_applicable_evidence": true,
+        "explicit_first_in_notice": true,
+        "rule_source_id": "sampling2014",
+        "rule_source_sha256": "7c293fe81efe2102fdf867ce364f08a8c2290a3e2182ee8949751f1a84c68d65",
+        "index_timestamp_records_obtained": false,
+        "actual_delayed_auction_observed": false,
+        "price_recomputed": false
+      },
+      {
+        "revision_year": 2014,
+        "phase": "first_named_weekly",
+        "product": "TXO",
+        "contract": "201402W4",
+        "expected_contract_settlement_date": "2014-02-26",
+        "official_settlement_date": "2014-02-26",
+        "official_result_source_id": "be8ad0dd1866a10483f1a22dfe6351a8fe59f70d96b43f82ab6d7ec2799c5a60",
+        "official_final_settlement_not_recomputed": 8611.0,
+        "contract_date_matches": true,
+        "observed_last_native_day": null,
+        "native_last_day_matches": null,
+        "sampling_mode": "each_index_disclosure",
+        "extended_close_clause_in_applicable_evidence": true,
+        "explicit_first_in_notice": true,
+        "rule_source_id": "sampling2014",
+        "rule_source_sha256": "7c293fe81efe2102fdf867ce364f08a8c2290a3e2182ee8949751f1a84c68d65",
+        "index_timestamp_records_obtained": false,
+        "actual_delayed_auction_observed": false,
+        "price_recomputed": false
+      },
+      {
+        "revision_year": 2014,
+        "phase": "first_observed_tx_monthly",
+        "product": "TX",
+        "contract": "201403",
+        "expected_contract_settlement_date": "2014-03-19",
+        "official_settlement_date": "2014-03-19",
+        "official_result_source_id": "a5578547813d3c0963c8b31e7a2c486be9b5504f956565194e6dcd1b8a522865",
+        "official_final_settlement_not_recomputed": 8696.0,
+        "contract_date_matches": true,
+        "observed_last_native_day": "2014-03-19",
+        "native_last_day_matches": true,
+        "sampling_mode": "each_index_disclosure",
+        "extended_close_clause_in_applicable_evidence": true,
+        "explicit_first_in_notice": false,
+        "rule_source_id": "sampling2014",
+        "rule_source_sha256": "7c293fe81efe2102fdf867ce364f08a8c2290a3e2182ee8949751f1a84c68d65",
+        "index_timestamp_records_obtained": false,
+        "actual_delayed_auction_observed": false,
+        "price_recomputed": false
+      }
+    ],
+    "contract_dates_matched": 12,
+    "native_last_days_matched": 8,
+    "later_revision_lead": {
+      "source_id": "sampling2019_lead",
+      "publication_date": "2019-01-31",
+      "effective_date": "2019-09-30",
+      "url": "https://www.taifex.com.tw/cht/6/inforDetail?idx=1920&thetype=1",
+      "attachment_verified": false,
+      "attachment_obtained": true,
+      "domestic_formula_comparison_verified": true,
+      "attachment_source_id": "revision2019_attachment",
+      "full_attachment_verified": false,
+      "is_closure_evidence": false
+    },
+    "price_recalculation_certified": false,
+    "all_historical_versions_certified": false,
+    "limitations": [
+      "日期核對不是價格復算；缺2012／2014實際時間戳指數流、延後收盤事件與當時tick實證",
+      "2012來源證實固定15秒及延後收盤；另已保存2010／2011分鐘改15秒且向下取整原件，兩快照間捨入修訂鏈仍未驗",
+      "2014改每次發布取樣，當時公告由15秒改10秒；5秒只是後續預計，不倒填到2月",
+      "正常取樣13:00不含至13:25含，再加明確官方收盤指數；延後收盤只按原件處理最後收盤觀測，不用分鐘OHLC近似",
+      "2012／2014為最接近適用期貨tick、中點向上；股票契約60分鐘窗口及其他商品不在本批認證範圍",
+      "2012首個觀測後續月契約與2014公告指定首個週契約分開；官方共用指數結算表不當成獨立逐筆證據",
+      "2019原附件國內計算段落已限定比對，其餘附件及立即前版未驗；仍非TWSE颱風原件"
+    ]
+  },
+  "market_interruption_history": {
+    "version": "market-interruption-history-v1",
+    "versions": [
+      {
+        "id": "outage2015_amendment",
+        "label": "增修訂公告，相關施行日另公告",
+        "publication_date": "2015-08-31",
+        "effective_date": null,
+        "source_sha256": "f1758dbeeb50f1ca70f4400efd3c0eb7b3ae52c07e9a9ea245d761f9edb868e4",
+        "url": "https://www.taifex.com.tw/file/taifex/CHINESE/6/attach/10400025910.pdf",
+        "reviewed_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          40,
+          41,
+          42
+        ],
+        "historical_availability_certified": false
+      },
+      {
+        "id": "outage2015_effective",
+        "label": "證券市場系統異常規則",
+        "publication_date": "2015-10-23",
+        "effective_date": "2015-12-21",
+        "source_sha256": "cc2edc30f78d1d89c43f6aba2e256004a7befc39ab9352bbac57bf20ea14f8db",
+        "url": "https://www.taifex.com.tw/file/taifex/CHINESE/6/attach/10402016900.pdf",
+        "reviewed_pages": [
+          1
+        ],
+        "historical_availability_certified": false
+      },
+      {
+        "id": "nifty2016_amendment",
+        "label": "Nifty新增版本，施行日未驗",
+        "publication_date": "2016-09-29",
+        "effective_date": null,
+        "source_sha256": "da0518efe7162d54dabd9ffea8b58cd689fd8fd042f89fdea4d969548b7d576e",
+        "url": "https://www.taifex.com.tw/file/taifex/CHINESE/6/attach/10503009980.pdf",
+        "reviewed_pages": [
+          1,
+          8,
+          9,
+          10
+        ],
+        "historical_availability_certified": false
+      },
+      {
+        "id": "revision2019_attachment",
+        "label": "2019原附件國內公式限定比對",
+        "publication_date": "2019-01-31",
+        "effective_date": "2019-09-30",
+        "source_sha256": "cb8e7ae251acaed40c1c16c81816a686b9607c5cf72c4ac65d115556ce5f421e",
+        "url": "https://www.taifex.com.tw/file/taifex/CHINESE/6/attach/108.1.31台期結字第10803000641號.pdf",
+        "reviewed_pages": [
+          1,
+          13,
+          14,
+          15
+        ],
+        "historical_availability_certified": false
+      },
+      {
+        "id": "material_information2016",
+        "label": "個股重大訊息指定條文",
+        "publication_date": "2015-10-23",
+        "effective_date": "2016-01-15",
+        "source_sha256": "cc2edc30f78d1d89c43f6aba2e256004a7befc39ab9352bbac57bf20ea14f8db",
+        "url": "https://www.taifex.com.tw/file/taifex/CHINESE/6/attach/10402016900.pdf",
+        "reviewed_pages": [
+          1
+        ],
+        "historical_availability_certified": false
+      }
+    ],
+    "rule_scope": "Historical TWSE-linked TX/MTX/TXO expiry rule regression; stock-trigger descriptors separate",
+    "synthetic_boundary_examples": [
+      {
+        "label": "合成14:59",
+        "actual_underlying_seconds": 899,
+        "decision": "次一營業日",
+        "synthetic_only": true
+      },
+      {
+        "label": "合成15:00",
+        "actual_underlying_seconds": 900,
+        "decision": "當日；僅實際合格指數",
+        "synthetic_only": true
+      }
+    ],
+    "threshold_rule_evidence_complete": true,
+    "observed_outage_cases": 0,
+    "observed_individual_halt_cases": 0,
+    "market_prices_recomputed": 0,
+    "domestic_formula_comparison": {
+      "method": "manual visual review of hash-locked PDF pages, plus metadata consistency test",
+      "source_ids": [
+        "nifty2016_amendment",
+        "revision2019_attachment"
+      ],
+      "source_sha256": [
+        "da0518efe7162d54dabd9ffea8b58cd689fd8fd042f89fdea4d969548b7d576e",
+        "cb8e7ae251acaed40c1c16c81816a686b9607c5cf72c4ac65d115556ce5f421e"
+      ],
+      "earlier_pages": [
+        8,
+        9
+      ],
+      "later_pages": [
+        13,
+        14
+      ],
+      "clauses": [
+        {
+          "clause": "regular_sampling",
+          "earlier_snapshot": "each_index_disclosure",
+          "later_snapshot": "each_index_disclosure",
+          "matches": true
+        },
+        {
+          "clause": "window",
+          "earlier_snapshot": "13:00exclusive..13:25inclusive plus last official closing index",
+          "later_snapshot": "13:00exclusive..13:25inclusive plus last official closing index",
+          "matches": true
+        },
+        {
+          "clause": "rounding",
+          "earlier_snapshot": "nearest applicable futures tick; midpoint upward",
+          "later_snapshot": "nearest applicable futures tick; midpoint upward",
+          "matches": true
+        },
+        {
+          "clause": "extended_close",
+          "earlier_snapshot": "last closing index after extended auction",
+          "later_snapshot": "last closing index after extended auction",
+          "matches": true
+        },
+        {
+          "clause": "system_trigger",
+          "earlier_snapshot": "TWSE/TPEX system failure suspension not restored in last30minutes",
+          "later_snapshot": "TWSE/TPEX system failure suspension not restored in last30minutes",
+          "matches": true
+        },
+        {
+          "clause": "outage_anchor",
+          "earlier_snapshot": "last disclosed index timestamp inclusive",
+          "later_snapshot": "last disclosed index timestamp inclusive",
+          "matches": true
+        },
+        {
+          "clause": "outage_window",
+          "earlier_snapshot": "30minutes actual trading; use available if shorter",
+          "later_snapshot": "30minutes actual trading; use available if shorter",
+          "matches": true
+        },
+        {
+          "clause": "outage_sample_cap",
+          "earlier_snapshot": "not more than normal sample count",
+          "later_snapshot": "not more than normal sample count",
+          "matches": true
+        }
+      ],
+      "reviewed_clauses_match": true,
+      "earlier_effective_date_verified": false,
+      "immediately_prior_2019_version_verified": false,
+      "full_attachment_verified": false,
+      "is_TWSE_closure_evidence": false
+    },
+    "coverage_observations": {
+      "earlier_foreign_products": [
+        "TOPIX",
+        "Nifty50"
+      ],
+      "later_foreign_products": [
+        "TOPIX",
+        "DJIA",
+        "S&P500"
+      ],
+      "domestic_legal_basis_lists_differ": true,
+      "other_addition_removal_effective_dates_verified": false,
+      "notice2019_reason": "Nifty50停止上市；不據此推定所有跨文件清單差異的發生日"
+    },
+    "price_recalculation_certified": false,
+    "full_historical_version_chain_certified": false,
+    "limitations": [
+      "15分鐘是標的證券市場的實際交易時間；不能用期貨交易時間或第一開盤至最後收盤的牆鐘差代替",
+      "本批系統故障測例只及TWSE連動TX／MTX／TXO；TAIFEX自身故障、TPEX連動商品、外國指數及颱風須另證",
+      "系統異常、個股重大訊息停牌、颱風休市分開；個股停牌不自動暫停整個指數期貨",
+      "取樣只用實際交易區間與合格指數，最後指數為明確錨點；不填停市tick、不由301筆反推或補齊觀測",
+      "合成測例不屬歷史市場、價格或前瞻樣本；真實中斷案例及價格復算仍0",
+      "2016文件施行日另公告，未把發文日當生效日；2019僅覆核國內計算段落，完整版本鏈與其他附件內容未驗",
+      "國內計算段落相符不表示產品法源清單相同；不把2019法令當同日TWSE颱風休市原件",
+      "長區間精確左端點處理、原時間戳流、完整性及歷史tick仍需補證後才可做真實價格復算"
+    ]
+  },
+  "sampling_transition_history": {
+    "version": "sampling-transition-history-v1",
+    "scope": "TX/MTX/TXO201012/201101 rule/date evidence; one TWSE2011-01-19 data probe",
+    "sources": [
+      {
+        "id": "sampling2010",
+        "url": "https://www.taifex.com.tw/chinese/11/attach/09900132760函.pdf",
+        "sha256": "3a2b4ea25c492de37f1077563018ad71083d8c8a566307c4273507906fae7f6a",
+        "stated_publication_date": "2010-12-15",
+        "effective_date": "2010-12-16",
+        "rollout_date": null,
+        "first_expiry_date": null,
+        "first_revised_final_price_contract": "201101",
+        "reviewed_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "id": "sampling2011_taifex_rollout",
+        "url": "https://www.taifex.com.tw/file/taifex/CHINESE/10/moth/05-專題報導(1).pdf",
+        "sha256": "ff7f498e65c66e2e780ce4dbd23e2bf14b7e0b09b09fe623c35e79d9ac4bb8f7",
+        "stated_publication_date": "2010-12-15",
+        "effective_date": null,
+        "rollout_date": "2011-01-17",
+        "first_expiry_date": "2011-01-19",
+        "first_revised_final_price_contract": null,
+        "reviewed_pages": [
+          9
+        ]
+      },
+      {
+        "id": "sampling2011_twse_annual",
+        "url": "https://www.twse.com.tw/downloads/zh/about/company/annual_99.pdf",
+        "sha256": "f992a32d0f1bd95cdb89d8c48aba4542b8ae6f840c45039be4be9f0416407e1b",
+        "stated_publication_date": null,
+        "effective_date": null,
+        "rollout_date": "2011-01-17",
+        "first_expiry_date": "2011-01-19",
+        "first_revised_final_price_contract": null,
+        "reviewed_pages": [
+          9
+        ]
+      }
+    ],
+    "rule_evidence_complete": true,
+    "publication_date": "2010-12-15",
+    "effective_date": "2010-12-16",
+    "disclosure_rollout_date": "2011-01-17",
+    "first_applied_contract": "201101",
+    "first_expiry_date": "2011-01-19",
+    "definition": {
+      "prior_interval_seconds": 60,
+      "interval_seconds": 15,
+      "window_start_exclusive": "13:00:00",
+      "window_end_inclusive": "13:25:00",
+      "include_official_close": true,
+      "expected_samples": 101,
+      "rounding": "floor_to_applicable_futures_tick",
+      "affected_contract_count": 11,
+      "already_15_second": [
+        "TAIWAN50_FUTURE",
+        "MSCI_FUTURE",
+        "MSCI_OPTION"
+      ],
+      "stock_sample_count": 221
+    },
+    "boundary_rows": [
+      {
+        "product": "TX",
+        "contract": "201012",
+        "expected_date": "2010-12-15",
+        "official_date": "2010-12-15",
+        "contract_date_matches": true,
+        "official_final_settlement_not_recomputed": 8727.0,
+        "official_result_source_id": "a5578547813d3c0963c8b31e7a2c486be9b5504f956565194e6dcd1b8a522865",
+        "observed_last_native_day": "2010-12-15",
+        "native_last_day_matches": true,
+        "sampling_mode": "minute_26_floor",
+        "rule_source_id": "sampling2010",
+        "rule_source_sha256": "3a2b4ea25c492de37f1077563018ad71083d8c8a566307c4273507906fae7f6a",
+        "price_recomputed": false
+      },
+      {
+        "product": "MTX",
+        "contract": "201012",
+        "expected_date": "2010-12-15",
+        "official_date": "2010-12-15",
+        "contract_date_matches": true,
+        "official_final_settlement_not_recomputed": 8727.0,
+        "official_result_source_id": "a5578547813d3c0963c8b31e7a2c486be9b5504f956565194e6dcd1b8a522865",
+        "observed_last_native_day": "2010-12-15",
+        "native_last_day_matches": true,
+        "sampling_mode": "minute_26_floor",
+        "rule_source_id": "sampling2010",
+        "rule_source_sha256": "3a2b4ea25c492de37f1077563018ad71083d8c8a566307c4273507906fae7f6a",
+        "price_recomputed": false
+      },
+      {
+        "product": "TXO",
+        "contract": "201012",
+        "expected_date": "2010-12-15",
+        "official_date": "2010-12-15",
+        "contract_date_matches": true,
+        "official_final_settlement_not_recomputed": 8727.0,
+        "official_result_source_id": "be8ad0dd1866a10483f1a22dfe6351a8fe59f70d96b43f82ab6d7ec2799c5a60",
+        "observed_last_native_day": null,
+        "native_last_day_matches": null,
+        "sampling_mode": "minute_26_floor",
+        "rule_source_id": "sampling2010",
+        "rule_source_sha256": "3a2b4ea25c492de37f1077563018ad71083d8c8a566307c4273507906fae7f6a",
+        "price_recomputed": false
+      },
+      {
+        "product": "TX",
+        "contract": "201101",
+        "expected_date": "2011-01-19",
+        "official_date": "2011-01-19",
+        "contract_date_matches": true,
+        "official_final_settlement_not_recomputed": 9083.0,
+        "official_result_source_id": "a5578547813d3c0963c8b31e7a2c486be9b5504f956565194e6dcd1b8a522865",
+        "observed_last_native_day": "2011-01-19",
+        "native_last_day_matches": true,
+        "sampling_mode": "fifteen_second_101_floor",
+        "rule_source_id": "sampling2010",
+        "rule_source_sha256": "3a2b4ea25c492de37f1077563018ad71083d8c8a566307c4273507906fae7f6a",
+        "price_recomputed": false
+      },
+      {
+        "product": "MTX",
+        "contract": "201101",
+        "expected_date": "2011-01-19",
+        "official_date": "2011-01-19",
+        "contract_date_matches": true,
+        "official_final_settlement_not_recomputed": 9083.0,
+        "official_result_source_id": "a5578547813d3c0963c8b31e7a2c486be9b5504f956565194e6dcd1b8a522865",
+        "observed_last_native_day": "2011-01-19",
+        "native_last_day_matches": true,
+        "sampling_mode": "fifteen_second_101_floor",
+        "rule_source_id": "sampling2010",
+        "rule_source_sha256": "3a2b4ea25c492de37f1077563018ad71083d8c8a566307c4273507906fae7f6a",
+        "price_recomputed": false
+      },
+      {
+        "product": "TXO",
+        "contract": "201101",
+        "expected_date": "2011-01-19",
+        "official_date": "2011-01-19",
+        "contract_date_matches": true,
+        "official_final_settlement_not_recomputed": 9083.0,
+        "official_result_source_id": "be8ad0dd1866a10483f1a22dfe6351a8fe59f70d96b43f82ab6d7ec2799c5a60",
+        "observed_last_native_day": null,
+        "native_last_day_matches": null,
+        "sampling_mode": "fifteen_second_101_floor",
+        "rule_source_id": "sampling2010",
+        "rule_source_sha256": "3a2b4ea25c492de37f1077563018ad71083d8c8a566307c4273507906fae7f6a",
+        "price_recomputed": false
+      }
+    ],
+    "contract_dates_matched": 6,
+    "native_last_days_matched": 4,
+    "synthetic_rounding_divergence": {
+      "mean": "100.75",
+      "tick": "1",
+      "floor_result": "100",
+      "nearest_result": "101",
+      "synthetic_only": true,
+      "historical_tick_proof": false
+    },
+    "day_probe": {
+      "target_date": "2011-01-19",
+      "raw_rows": 1081,
+      "timestamp_rows_obtained": 1081,
+      "eligible_regular_rows": 100,
+      "closing_rows": 1,
+      "price_recomputed_cases": 0,
+      "historical_tick_verified": false,
+      "historical_tick": null,
+      "historical_publication_vintage_verified": false,
+      "original_archive_independently_verified": false,
+      "status": "historical_data_obtained_historical_tick_pending",
+      "errors": [],
+      "independent_closing_index": "9086.02",
+      "closing_value_matches": true,
+      "native_interval_seconds": 15,
+      "source_ids": [
+        "twse_20110119_disclosures",
+        "twse_20110119_close"
+      ],
+      "source_sha256": [
+        "08cb2dfafa4b614cde6dc41f3e46720b885c7e7601bec92081f2f553dfd13ae2",
+        "2d4d50b89e014e42f51e26957c7c5b315c577ea5ccc19d0f7dad9c8e7c75c8d1"
+      ],
+      "data_form_source_id": "twse_index_form",
+      "independent_close_form_source_id": "twse_close_form",
+      "historical_tick_gap": "No applicable dated TX/MTX tick-value original obtained in this bounded loop; do not backfill current1point or infer from official settlement9083",
+      "not_price_replay": true
+    },
+    "market_prices_recomputed": 0,
+    "intervening_rounding_version_chain_verified": false,
+    "all_historical_versions_certified": false,
+    "limitations": [
+      "2010/12/15公告、12/16生效、2011/1/17揭示切換及1/19首個到期分欄；不以生效日錯套201012",
+      "十一種契約由分鐘26筆改15秒101筆且向下取適用期貨tick；臺灣50／MSCI早已15秒，個股221筆另外列",
+      "2012原件採最接近tick，不假設2010到2012中間沒有捨入修訂；完整版本鏈仍未驗",
+      "一日官方歷史回傳與獨立收盤已保存；不是當年封存原版或歷史可知時間的獨立認證",
+      "歷史tick原件仍缺，故價格復算0；不以當前1點、官方結果反推tick或分鐘OHLC替代",
+      "單日資料不外推2012／2014或其他商品；原13項、前瞻、即時深度及實際成交門檻不變"
+    ]
+  }
+}

@@ -30,6 +30,11 @@ assert.equal(data.institution_audit.index_sampling_history?.later_revision_lead?
 assert.equal(data.institution_audit.index_sampling_history?.later_revision_lead?.domestic_formula_comparison_verified,true);
 for(const text of ['2012／2014 指數取樣版本','未倒填5秒','201402W4','2019 法令修訂線索'])assert.ok(node('#main').innerHTML.includes(text));
 const interruptions=data.institution_audit.market_interruption_history;
+const transition=data.institution_audit.sampling_transition_history;
+assert.equal(transition.rule_evidence_complete,true);assert.equal(transition.contract_dates_matched,6);assert.equal(transition.native_last_days_matched,4);
+assert.equal(transition.day_probe.timestamp_rows_obtained,1081);assert.equal(transition.day_probe.eligible_regular_rows,100);assert.equal(transition.day_probe.closing_rows,1);
+assert.equal(transition.day_probe.historical_tick_verified,false);assert.equal(transition.market_prices_recomputed,0);
+for(const text of ['2010／2011 取樣切換與單日資料探測','2010-12-16','2011-01-17','2011-01-19','歷史tick原件未驗'])assert.ok(node('#main').innerHTML.includes(text));
 assert.equal(interruptions.threshold_rule_evidence_complete,true);
 assert.equal(interruptions.observed_outage_cases,0);assert.equal(interruptions.market_prices_recomputed,0);
 assert.equal(interruptions.domestic_formula_comparison.clauses.length,8);
