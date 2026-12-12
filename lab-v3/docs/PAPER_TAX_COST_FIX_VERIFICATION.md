@@ -38,3 +38,12 @@
 新增測試涵蓋多空、買賣權、兩側不同價格、相反腿不淨額、價內／價外／平價、低額未知、缺來源／日期／參數、錯誤結算契約日期及原報價新鮮度。進場函式AST與策略目錄逐項比對基線；policy/products、validation、scheduler、workflow及derivatives原檔Git blob保持不變。
 
 基線18,886筆帳本含30筆預測、0筆紙上開倉及0筆紙上結算。本機證據：[閘門與原檔核對](evidence/paper-cost-gates-local-20261212.json)、[合成成本驗證](evidence/paper-cost-synthetic-local-20261212.json)。測試／正式資料與兩站部署成功後才勾P2b；P2／P3、A3h及原13項保持未驗。
+
+
+## 正式驗證與部署結果
+
+本機與雲端237項通過（run 48947696475 / job 150547321556），來源`a86fecd48548d1bc399bea10cfffe916f70c973f`、正式資料`81980e5a4e15edaa12668bca03aa9702967f2f38`。公開8份檔案與私人第19版7份資料／腳本／證據逐位元一致，根頁保留完整HTML文字及cost-r11標記；私人custom本人專用不變。瀏覽器目視未驗，HTTP／VM不代替目視。
+
+全30原預測及18,886筆帳本前綴完整，最新19,013筆雜湊鏈通過，真實紙上開倉／結算仍0；完整32日211,209組及12組未驗價格保留。正式cost_model_validation為純合成，不寫市場／訓練／前瞻帳本。固定清單只勾P2b，原13與P2/P3/A3h保持未驗。精確結果見[不可變部署證據](evidence/paper-cost-fix-20261212.json)。
+
+可重現：在`lab-v3`使用既有鎖定依賴執行`python -m pytest tests -q`；`node tools/check_ui.cjs <該正式commit的data/public.json>`核對來源集合、逐口成本表、利率切換與既有歷史頁。正式資料固定到上列commit，基線payload雜湊與受保護檔案Git blob在同目錄證據JSON內；不可把本機data或還原SQLite上傳正式主分支。

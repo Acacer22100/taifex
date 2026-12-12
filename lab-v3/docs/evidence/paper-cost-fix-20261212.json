@@ -1,0 +1,607 @@
+{
+  "at": "2026-12-12T15:46:55.500776+08:00",
+  "scope": "P2b current-source TXO per-contract tax rounding and full-notional cash settlement tax research only",
+  "deployment": {
+    "source_commit": "a86fecd48548d1bc399bea10cfffe916f70c973f",
+    "canonical_data_commit": "81980e5a4e15edaa12668bca03aa9702967f2f38",
+    "cloud_run": 48947696475,
+    "cloud_job": 150547321556,
+    "cloud_tests": 237,
+    "cloud_status": "success",
+    "cloud_tests_marker": "237 passed in 13.37s",
+    "pages_run": 48948349245,
+    "pages_status": "success",
+    "native_protected_files_unchanged": true,
+    "private": {
+      "version": 19,
+      "source_commit": "a676b4baec7ac006f81440ab5193ab4c598f6c3c",
+      "deployment_id": "appgdep_6b1cfb93408c8191b390d66b272e0206",
+      "version_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41~appgver_45c12813fed081919fe04fde66272d3c",
+      "status": "succeeded",
+      "url": "https://market-evolution-lab-chris-v3.jacky999254.chatgpt.site",
+      "audience": {
+        "mode": "custom",
+        "owners": 1,
+        "users": 1,
+        "groups": 0,
+        "external": 0
+      }
+    }
+  },
+  "invariants": {
+    "canonical_data_commit": "81980e5a4e15edaa12668bca03aa9702967f2f38",
+    "all_30_prior_formal_forecasts_exact": true,
+    "prior_18886_event_prefix_unchanged": true,
+    "ledger_integrity": {
+      "events": 19013,
+      "head": "37c226a2a7b281d51a0b313668d9ab58e1ca0de86f1534994079cb76cf0e55f5",
+      "integrity": "ok",
+      "tamper_resistance": "local hash chain; privileged operators can rewrite; external checkpoint recommended"
+    },
+    "reviewed_sources": 72,
+    "reviewed_artifact_errors": 0,
+    "calendar_comparisons": 48,
+    "calendar_matched": 40,
+    "futures_ranges": 33,
+    "futures_ranges_matched": 31,
+    "unresolved_future_closure": "2012-08-02 TX/MTX; no imputation",
+    "sampling_contract_dates_matched": 12,
+    "sampling_native_last_days_matched": 8,
+    "prior2012_2014_timestamp_rows_obtained": 0,
+    "january2011_timestamp_rows_obtained": 1081,
+    "prior2012_2014_sampling_prices_recomputed": 0,
+    "prior2012_2014_price_recalculation_certified": false,
+    "later2019_attachment_verified": false,
+    "prior2008_date_checks_preserved": 6,
+    "prior_fee_boundary_trades_preserved": 4,
+    "prior_fee_components_preserved": 12,
+    "tax_approval_originals_still_missing": true,
+    "audit_days": 32,
+    "audit_series": 211209,
+    "unpriced_cases": 12,
+    "prior_zero_iv_greeks_unchanged": true,
+    "full_historical_audit_passed": false,
+    "live_trading": false,
+    "vix_date": "2026-12-11",
+    "vix_value": 42.69,
+    "observed_outage_cases": 0,
+    "outage_market_prices_recomputed": 0,
+    "synthetic_boundary_cases": 2,
+    "domestic_clauses_reviewed": 8,
+    "domestic_clauses_match": true,
+    "full2019_attachment_verified": false,
+    "immediate_pre2019_version_verified": false,
+    "nifty2016_effective_date_verified": false,
+    "later2019_attachment_obtained": true,
+    "transition_contract_dates_matched": 6,
+    "transition_native_last_days_matched": 4,
+    "transition_regular_samples_obtained": 100,
+    "transition_independent_close_rows": 1,
+    "historical2011_tick_verified": false,
+    "transition_market_prices_recomputed": 0,
+    "transition_rounding_version_chain_complete": false,
+    "independent2011_close": "9086.02",
+    "official_source_artifacts": 71,
+    "derived_locked_inputs": 1,
+    "may2011_real_unique_days_recomputed": 1,
+    "may2011_real_unique_days_matched": 1,
+    "may2011_product_checks": 2,
+    "may2011_timestamp_rows_obtained": 1081,
+    "may2011_samples": 101,
+    "may2011_sum": "902348.61",
+    "may2011_mean_exact": "90234861/10100",
+    "may2011_computed": 8934,
+    "may2011_signed_differences": [
+      0,
+      0
+    ],
+    "may2011_close": "8944.84",
+    "may2011_full_history_certified": false,
+    "may2011_MTX_recomputed": false,
+    "january_tick_retroactively_certified": false,
+    "april_recomputed": false,
+    "cost_model_version": "paper-costs-per-contract-v2",
+    "cost_source_snapshots_verified": true,
+    "synthetic_only": true,
+    "synthetic_three_contract_single_side_tax": "27",
+    "synthetic_premium_two_side_tax": "60",
+    "synthetic_cash_contract_amount_tax": "27",
+    "existing_forecast_and_paper_payloads_unchanged": true,
+    "actual_paper_records": {
+      "forecast": 30,
+      "paper_open": 0,
+      "paper_settlement": 0
+    },
+    "old_settlements_recomputed": false,
+    "protected_files_unchanged": true,
+    "automatic_entries_enabled": false,
+    "full_cost_acceptance": false
+  },
+  "local_tests": 237,
+  "cloud_tests": 237,
+  "protected_evidence_files": 72,
+  "official_originals": 71,
+  "derived_locked_inputs": 1,
+  "newly_accepted_items": [
+    "P2b"
+  ],
+  "still_partial_items": [
+    "P2",
+    "P3",
+    "A3f",
+    "A3h"
+  ],
+  "original_13_core_items_unchecked": true,
+  "browser_visual_verified": false,
+  "full_project_accepted": false,
+  "public_http": {
+    "canonical_commit": "81980e5a4e15edaa12668bca03aa9702967f2f38",
+    "checks": [
+      {
+        "path": "docs/PAPER_TAX_COST_FIX_VERIFICATION.md",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/docs/PAPER_TAX_COST_FIX_VERIFICATION.md",
+        "http": 200,
+        "sha256": "7e57f24b509ec95b992d24dc74fee070d21a088422c72be2829844a479370495",
+        "matches_canonical": true
+      },
+      {
+        "path": "docs/evidence/paper-cost-gates-local-20261212.json",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/docs/evidence/paper-cost-gates-local-20261212.json",
+        "http": 200,
+        "sha256": "e37a15bf0703ec50fff3e2365711d8ef650426570e42d6b100cc4e8e35e1cbb8",
+        "matches_canonical": true
+      },
+      {
+        "path": "docs/evidence/paper-cost-synthetic-local-20261212.json",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/docs/evidence/paper-cost-synthetic-local-20261212.json",
+        "http": 200,
+        "sha256": "28f67f4d715feab77930eb6a15ced2ac00185ddfe1ff00da6ec225802cfa6e47",
+        "matches_canonical": true
+      },
+      {
+        "path": "index.html",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/index.html",
+        "http": 200,
+        "sha256": "91ed4c3532c4e4c89e2f644d489ab4e710d8b58cc86789211c14cbee838c88f6",
+        "matches_canonical": true
+      },
+      {
+        "path": "data/public.json",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/data/public.json",
+        "http": 200,
+        "sha256": "53c5ffc5db172df4a7fe3f1c599e822ca6de18b81820e492ef3d61974f2ccd17",
+        "matches_canonical": true
+      },
+      {
+        "path": "data/public.js",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/data/public.js",
+        "http": 200,
+        "sha256": "cf8be252b13106988ff83a23c0c42289fc666435fce6f4526b90f1c0acbbbd2a",
+        "matches_canonical": true
+      },
+      {
+        "path": "engineering.js",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/engineering.js",
+        "http": 200,
+        "sha256": "fe289c516f88a147fefec882816ff3fd5ca1e65ef3a065857d23c45a548025a9",
+        "matches_canonical": true
+      },
+      {
+        "path": "app.js",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/app.js",
+        "http": 200,
+        "sha256": "a59bcdc4314db5c99cffa115b61a0a4502be6447d512170241f84840d0c408a0",
+        "matches_canonical": true
+      }
+    ],
+    "all_match": true,
+    "browser_visual_verified": false
+  },
+  "private_http": {
+    "checks": [
+      {
+        "path": "data/public.json",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "53c5ffc5db172df4a7fe3f1c599e822ca6de18b81820e492ef3d61974f2ccd17",
+        "matches_canonical": true
+      },
+      {
+        "path": "data/public.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "cf8be252b13106988ff83a23c0c42289fc666435fce6f4526b90f1c0acbbbd2a",
+        "matches_canonical": true
+      },
+      {
+        "path": "app.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "a59bcdc4314db5c99cffa115b61a0a4502be6447d512170241f84840d0c408a0",
+        "matches_canonical": true
+      },
+      {
+        "path": "engineering.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "fe289c516f88a147fefec882816ff3fd5ca1e65ef3a065857d23c45a548025a9",
+        "matches_canonical": true
+      },
+      {
+        "path": "docs/PAPER_TAX_COST_FIX_VERIFICATION.md",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "7e57f24b509ec95b992d24dc74fee070d21a088422c72be2829844a479370495",
+        "matches_canonical": true
+      },
+      {
+        "path": "docs/evidence/paper-cost-gates-local-20261212.json",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "e37a15bf0703ec50fff3e2365711d8ef650426570e42d6b100cc4e8e35e1cbb8",
+        "matches_canonical": true
+      },
+      {
+        "path": "docs/evidence/paper-cost-synthetic-local-20261212.json",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "28f67f4d715feab77930eb6a15ced2ac00185ddfe1ff00da6ec225802cfa6e47",
+        "matches_canonical": true
+      }
+    ],
+    "all_canonical_bytes_match": true,
+    "summary": {
+      "base_date": "2026-12-11",
+      "vix_date": "2026-12-11",
+      "vix_value": 42.69,
+      "full_audit_days": 32,
+      "source_pending": 0,
+      "rate_iv_rows": 374,
+      "integrity": "ok",
+      "live_trading": false,
+      "factor_version": "ten-domains-v4",
+      "native_rv_factor": 0.00020657461439137396,
+      "reviewed_sources": 72,
+      "reviewed_errors": 0,
+      "reform_settlement_dates_matched": 6,
+      "native_last_trade_dates_matched": 4,
+      "fee_boundary_observed_trades": 4,
+      "fee_components_supported": 12,
+      "full_historical_costs_certified": false,
+      "sampling_contract_dates_matched": 12,
+      "sampling_native_last_days_matched": 8,
+      "observed_outage_cases": 0,
+      "domestic_clauses_match": true,
+      "transition_contract_dates_matched": 6,
+      "transition_native_last_days_matched": 4,
+      "transition_disclosure_rows": 1081,
+      "transition_historical_tick_verified": false,
+      "transition_market_prices_recomputed": 0,
+      "rounding_unique_dates": 1,
+      "rounding_matched_dates": 1,
+      "rounding_sample_count": 101,
+      "rounding_computed": 8934,
+      "rounding_full_history_certified": false,
+      "sampling_price_recalculation_certified": false,
+      "cost_model_version": "paper-costs-per-contract-v2",
+      "cost_source_snapshots_verified": true,
+      "synthetic_only": true,
+      "synthetic_scenarios": [
+        {
+          "event": "premium_exit",
+          "net_pnl_decimal": "5940",
+          "quantity": 3,
+          "side": "long",
+          "status": "calculated",
+          "synthetic_only": true,
+          "tax_total": "60"
+        },
+        {
+          "event": "cash_settlement",
+          "net_pnl_decimal": "-11304",
+          "quantity": 3,
+          "side": "long",
+          "status": "calculated",
+          "synthetic_only": true,
+          "tax_total": "54"
+        },
+        {
+          "event": "premium_exit",
+          "net_pnl_decimal": "-6060",
+          "quantity": -3,
+          "side": "short",
+          "status": "calculated",
+          "synthetic_only": true,
+          "tax_total": "60"
+        },
+        {
+          "event": "cash_settlement",
+          "net_pnl_decimal": "11196",
+          "quantity": -3,
+          "side": "short",
+          "status": "calculated",
+          "synthetic_only": true,
+          "tax_total": "54"
+        }
+      ],
+      "automatic_entries_enabled": false,
+      "old_settlements_recomputed": false
+    },
+    "browser_visual_verified": false
+  },
+  "private_index": {
+    "checks": [
+      {
+        "path": "index.html",
+        "initial_http": 307,
+        "http": 200,
+        "sha256": "6eb92511dd7b2630fc16b2caa94fff56f192c18c734af778d28c34f4a6cff68a",
+        "matches_canonical": false
+      }
+    ],
+    "all_canonical_bytes_match": false,
+    "summary": {
+      "page_title": "Market Evolution Lab｜量化研究實驗室",
+      "critical_markers": {
+        "id=\"main\"": true,
+        "data/public.js?v=20261212-cost-r11": true,
+        "engineering.js?v=20261212-cost-r11": true,
+        "app.js?v=20261212-cost-r11": true
+      },
+      "canonical_text_retained_fraction": 1.0,
+      "html_bytes": 2703,
+      "canonical_html_bytes": 1589
+    },
+    "browser_visual_verified": false
+  },
+  "synthetic_validation": {
+    "version": "paper-costs-per-contract-v2",
+    "snapshot": "tw-tax-guidance-observed-20261212",
+    "observed_date": "2026-12-12",
+    "source_ids": [
+      "tax_ntbt_20261212",
+      "tax_mof_871953260",
+      "tax_taifex_products_20261212",
+      "tax_taifex_fees_20261212"
+    ],
+    "source_artifacts_verified": true,
+    "synthetic_only": true,
+    "single_side_three_contracts": {
+      "status": "calculated",
+      "amount_per_contract": "437500",
+      "rate": "0.00002",
+      "contracts": 3,
+      "unrounded_per_contract": "8.75000",
+      "rounded_per_contract": "9",
+      "total": "27",
+      "rounding": "per_contract_TWD_half_up"
+    },
+    "entry_three_contracts": {
+      "status": "calculated",
+      "amount_per_contract": "8750",
+      "rate": "0.001",
+      "contracts": 3,
+      "unrounded_per_contract": "8.750",
+      "rounded_per_contract": "9",
+      "total": "27",
+      "rounding": "per_contract_TWD_half_up"
+    },
+    "exit_three_contracts": {
+      "status": "calculated",
+      "amount_per_contract": "10750",
+      "rate": "0.001",
+      "contracts": 3,
+      "unrounded_per_contract": "10.750",
+      "rounded_per_contract": "11",
+      "total": "33",
+      "rounding": "per_contract_TWD_half_up"
+    },
+    "cash_settlement_three_contracts": {
+      "status": "calculated",
+      "amount_per_contract": "437500",
+      "rate": "0.00002",
+      "contracts": 3,
+      "unrounded_per_contract": "8.75000",
+      "rounded_per_contract": "9",
+      "total": "27",
+      "rounding": "per_contract_TWD_half_up"
+    },
+    "scenario_checks": [
+      {
+        "event": "premium_exit",
+        "side": "long",
+        "quantity": 3,
+        "synthetic_only": true,
+        "status": "calculated",
+        "tax_total": "60",
+        "net_pnl_decimal": "5940"
+      },
+      {
+        "event": "cash_settlement",
+        "side": "long",
+        "quantity": 3,
+        "synthetic_only": true,
+        "status": "calculated",
+        "tax_total": "54",
+        "net_pnl_decimal": "-11304"
+      },
+      {
+        "event": "premium_exit",
+        "side": "short",
+        "quantity": -3,
+        "synthetic_only": true,
+        "status": "calculated",
+        "tax_total": "60",
+        "net_pnl_decimal": "-6060"
+      },
+      {
+        "event": "cash_settlement",
+        "side": "short",
+        "quantity": -3,
+        "synthetic_only": true,
+        "status": "calculated",
+        "tax_total": "54",
+        "net_pnl_decimal": "11196"
+      }
+    ],
+    "tax_basis": "TXO entry/exit premium amount; ITM cash settlement official final index times contract multiplier",
+    "rounding": "each contract and each event/side separately; then sum legs, never net quantities",
+    "unknown_low_amount": "0 < unrounded tax per contract <= 1 TWD: unresolved exemption/rounding order; net PnL unavailable",
+    "actual_tax_paid_known": false,
+    "actual_fee_tariff_known": false,
+    "historical_applicability_certified": false,
+    "historical_2008_2013_originals_obtained": false,
+    "full_cost_acceptance": false
+  },
+  "protected_gates": {
+    "at": "2026-12-12T15:29:20.110831+08:00",
+    "baseline_commit": "a8c6a2a24f821d4f8bd87024bc52456c384879d5",
+    "baseline_ledger": {
+      "events": 18886,
+      "head": "a4255488ec9c1da2acaedcb441f3f8d08bc4b2c380397428a4fd7de758624bec",
+      "integrity": "ok",
+      "tamper_resistance": "local hash chain; privileged operators can rewrite; external checkpoint recommended"
+    },
+    "baseline_sqlite": "tmpty9tenkq.sqlite",
+    "check_entry_AST_unchanged": true,
+    "check_entry_AST_sha256": "a24905aa9e0e904f42aa91d537d7054c0fea976cb3369aebb3fce89698574f9f",
+    "strategy_catalog_unchanged": true,
+    "protected_git_blobs_unchanged": {
+      ".github/workflows/market-lab-v3.yml": "865df598093917aadab79330aa1f80798648d10d",
+      "lab-v3/config/policy.json": "ed38ed58dfb4727e4eb01fdb9e00eab7feba0b25",
+      "lab-v3/config/products.json": "0a515f0e562e517cf86f72fdd1246115403aae97",
+      "lab-v3/mel/derivatives.py": "3e9bac284c5f3e031e812c1ecd830f6027c3fbb5",
+      "lab-v3/mel/scheduler.py": "ca02a475a5446da6a56386ea97fb23314af51211",
+      "lab-v3/mel/validation.py": "b6a29eba24ef699400889133c49f2eefb216c41f"
+    },
+    "existing_records": {
+      "forecast": [
+        {
+          "id": "5e5fd55c4e365f1f6a22cf017b0ae6c200363b6a3ba7300cc208cedc2c2739cd",
+          "payload_sha256": "360b8daf602a39f30848b26c0dcb161ae65ba90bb3858e7147484acdc7906ff7"
+        },
+        {
+          "id": "157024d1194539a5a6b079f550f3e783217e43db80c9e0a3cae08cf4f665d729",
+          "payload_sha256": "a19dd0cabb3dcbdb763fb8896e14075f4b74a504e883d90a9dd7b9d2c00ceccc"
+        },
+        {
+          "id": "f2f0d4554e4adfddf91df1e8233d313e7c2992371bb87add496351813c6ae792",
+          "payload_sha256": "c44ace23a175f260696182f2699bca907378c618f95089e19408f2866fb95d17"
+        },
+        {
+          "id": "1ef98103c557efa200e0139e068ec431b6c87a327f1eb1d902b416efe3eb76fc",
+          "payload_sha256": "b0e1a3218fb94e07bda8f6c9361e2dc657374b4b7a3218d6eb6a001c81077c5f"
+        },
+        {
+          "id": "e4f790a26de546441c7a3cd38034cde8ac4c975089fe3606397777b8d7103c28",
+          "payload_sha256": "30a693342ecf92b4e1c79cd36ed577319f1416c8d6a4d7dcdfb4f311a6b7b260"
+        },
+        {
+          "id": "29de518a5e012969adfae902bbb98b1caf219187b417d284ba5e6aa7bdcc07a7",
+          "payload_sha256": "6deb18ea88102f3d3d6310f27c984361c6a7ed51f1f65fadd56510e156e708c0"
+        },
+        {
+          "id": "ca5fa73cd58af83f217b76a054de1ea4609461976390fc315bb615f41eb14559",
+          "payload_sha256": "eb4360c8cca34fee502770af0ebc4d1a0566f8997b0c668f25117356c3ee95b1"
+        },
+        {
+          "id": "fec8b7f9ec95029853d87a47b3d1443414047bfb8dcf3d5289dfdd05760910e4",
+          "payload_sha256": "aa1eb34023652833c4660fc1d344ed9da070d51ddfa8b2c56090b2fdb0f3c9e2"
+        },
+        {
+          "id": "1ede2868a2751aedbc62dd0ada673e1a7c25b033460319f610a28d42d6a06e9e",
+          "payload_sha256": "3da8ab91b3bdc0dab3c48be0a201ed8aea23e0cdede315ac2805b6dae34a06fe"
+        },
+        {
+          "id": "89d0ccab51f634006eef7c01a668f782b9853cc297dbda7345525df0683a87fe",
+          "payload_sha256": "67c77a04196eaed2d00c3172d7c094bc6e2df09b3af024d75b4b62f73c8e87d0"
+        },
+        {
+          "id": "51ec0d45ff070e639c74e1bc4de7263272aae39b2a62090b61392f823eec0a5d",
+          "payload_sha256": "40fcb594de7c2dc86483f911a17ad96f1a104452759790c1888e2c0b8d70f9a3"
+        },
+        {
+          "id": "34fd461f06c0f5832dcb6298b933544236f5b79d497d787664aedea6fbc71846",
+          "payload_sha256": "9cf37cee12f905799f024bb27ec6265a0824af0e83f24f969b637adf111c92f5"
+        },
+        {
+          "id": "4bf3dfbd4bee9a635f0d4f5348720cf2ff81833688d65a4ad01642764055dd58",
+          "payload_sha256": "e58f2ea0bfd30cc95eab8960d324db3cdff560c95a6d350e8cfceb4951bd8514"
+        },
+        {
+          "id": "8db4f24a551c53bed03a490bfe22da4711259303f7164f6cae26f06c19285cfb",
+          "payload_sha256": "6cd76b1815d484b5619a80cc918b132067017e13f578ee9a1d7f53a90744a067"
+        },
+        {
+          "id": "8cc8c094accd8982ba1fadd770c036508a55a5e92e4f8d78edc368bf4957a589",
+          "payload_sha256": "3a2167d97b5c6c1bba787dc3ec9f0d292883e296c955f142bc0cd4366dbc432f"
+        },
+        {
+          "id": "b024f174e9568273d06978dab4a13a8a997b309bb0e021c8f038c0aab5c80b13",
+          "payload_sha256": "402ed05ee649fffb216563400346d94d4a68ce655d0c3179b4a7831a99ffd6f3"
+        },
+        {
+          "id": "24e3c1a8411802d580c3651d2a5968a8860aeafbc936e7ba9208a49d369ad4af",
+          "payload_sha256": "e78ab8aa11530e0c6ddeb68606f985c12abff9d9e51677b29ddfb5275397ec51"
+        },
+        {
+          "id": "5a1a2289f61f469c9a19de1ac686de7b23fc9b159d99c7c8af0b3c2edea3cd52",
+          "payload_sha256": "ee800790bc9430d8bb842dcd64c9ff0c65f5ab8abe862cda2f5b0fcb01f14bf0"
+        },
+        {
+          "id": "cf40cb229dcce6f9b9923ec5b63bad4ae37540d3ad4e46039167c802d35fb68e",
+          "payload_sha256": "f0b0c54f4262df24b7481a0c7bdced537f4beeaf2b3e768d5a529793c947532e"
+        },
+        {
+          "id": "8b04233fc6691fbf946e84567264c4fd411bfab034831c4382f5686209903aa1",
+          "payload_sha256": "1b6f142be41c0c9a4eff7d6a9a9fe72bf709c933e21e102bae0e029aec3571c9"
+        },
+        {
+          "id": "c611ee4048e563ef0b785e63a86f790f8010e4c8180827062e98b477f36d062a",
+          "payload_sha256": "6c830c0986187601a0c50b7b6669753528958ffb18ed7e6a1bcee6d6e08a76d7"
+        },
+        {
+          "id": "8acbd439d61735637c010b76a4fc4baa17465dcd62b37a27a83552d6cfe62c95",
+          "payload_sha256": "dcb9ddc1404b547ad7012e1f9d9aba1eb1c1739ad0ea909a08ee91e0a6be775c"
+        },
+        {
+          "id": "725084b4cad44b81f9da1b3b85c93eee679efb36582f85584a47ea6de045e26f",
+          "payload_sha256": "6dbedb87a68007e50c9be3ab84b181b5014c804b9c458fb3582539fc5f259c9e"
+        },
+        {
+          "id": "42b1faa37f20045b2480af36d81d7e2b881d94b114519bfc8e8e07fade8adb6e",
+          "payload_sha256": "224c161f9ef9a365da4054340aa8e9738d85cd62866ac39986e65685b69ce29e"
+        },
+        {
+          "id": "95146115551ffa60faec5b581279fbe2833b2fbdda0549440e66e869467bfabd",
+          "payload_sha256": "7da34387ce40d1d7941086b851faaeab28f996e1c7d74a856f5650c43e7b6c8c"
+        },
+        {
+          "id": "73c7632b1f0dd131a2b3f0da02349ccde95f1a4d39c139b9c1c02b030cc01961",
+          "payload_sha256": "3ffaed0b03d9643ed325942c36682e71d907c0c95249ecde951fe695e2b91f6a"
+        },
+        {
+          "id": "7d2494734b23c88d350796838b1eb14babac628b77727dac81a34da197f7ffab",
+          "payload_sha256": "f8cb85d7189c7125b9f6ec5d98794841d707a7804892d7788e5fa46b2cb285d4"
+        },
+        {
+          "id": "98b67fbcbd5bb5985a2d112304643397c2a4220105592b0e19bfb475719df50d",
+          "payload_sha256": "54791d08c6fa86a853738ecefac9e006dfb2072f56ca6f454862af34d37eba05"
+        },
+        {
+          "id": "04379c3b3f10af6cc9e01c0a2a593f6e65f7c008dcadb7a0aa720749f937ccc8",
+          "payload_sha256": "c22c6ab4fc8984f3155115ed318e67dd04c47c8f8f5c69b769a2027b4d06763d"
+        },
+        {
+          "id": "69eac70a40b506abd866d121f152bef66a1c1a5ba19b6c3a8cccec82fa6f679e",
+          "payload_sha256": "9be2cafd4f05083f782cfba3ec41dcba98cb9ee340d0019d7dff9230cb1e0888"
+        }
+      ],
+      "paper_open": [],
+      "paper_settlement": []
+    },
+    "derivatives_payoff_unchanged": true,
+    "engine_version_unchanged": "timestamped-paper-v1",
+    "cost_model_version": "paper-costs-per-contract-v2"
+  }
+}
