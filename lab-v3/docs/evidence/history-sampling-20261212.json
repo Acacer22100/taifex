@@ -1,0 +1,224 @@
+{
+  "at": "2026-12-12T10:15:24.737106+08:00",
+  "scope": "A3i/A3j rule snapshots and contract dates only",
+  "deployment": {
+    "source_commit": "481cc7ca83cb17476d2ac13bd9238318f8501a93",
+    "canonical_data_commit": "6869a3e8cff0045d6882cbe4ac5cc089899953a7",
+    "cloud_run": 48916809245,
+    "cloud_job": 150445723735,
+    "cloud_tests": 183,
+    "pages_run": 48917521587,
+    "private": {
+      "version": 15,
+      "source_commit": "ef52b9cca25232a4bc088c1be8a87d14c6934fa1",
+      "deployment_id": "appgdep_6b1cadc44bd4819180d59b358b199d67",
+      "version_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41~appgver_1d7b326386448191a97e016a6bd4cd49",
+      "status": "succeeded",
+      "url": "https://market-evolution-lab-chris-v3.jacky999254.chatgpt.site",
+      "audience": {
+        "mode": "custom",
+        "owners": 1,
+        "users": 1,
+        "groups": 0,
+        "external": 0
+      }
+    }
+  },
+  "invariants": {
+    "canonical_data_commit": "6869a3e8cff0045d6882cbe4ac5cc089899953a7",
+    "all_30_prior_formal_forecasts_exact": true,
+    "prior_18281_event_prefix_unchanged": true,
+    "ledger_integrity": {
+      "events": 18403,
+      "head": "2c80c55e1c753af7b5c4f3db9c9b39f0b64b4b057d5cff166cfe55ba19598f40",
+      "integrity": "ok",
+      "tamper_resistance": "local hash chain; privileged operators can rewrite; external checkpoint recommended"
+    },
+    "reviewed_sources": 48,
+    "reviewed_artifact_errors": 0,
+    "calendar_comparisons": 48,
+    "calendar_matched": 40,
+    "futures_ranges": 33,
+    "futures_ranges_matched": 31,
+    "unresolved_future_closure": "2012-08-02 TX/MTX; no imputation",
+    "sampling_contract_dates_matched": 12,
+    "sampling_native_last_days_matched": 8,
+    "actual_index_timestamp_rows_obtained": 0,
+    "sampling_prices_recomputed": 0,
+    "price_recalculation_certified": false,
+    "later2019_attachment_verified": false,
+    "prior2008_date_checks_preserved": 6,
+    "prior_fee_boundary_trades_preserved": 4,
+    "prior_fee_components_preserved": 12,
+    "tax_approval_originals_still_missing": true,
+    "audit_days": 32,
+    "audit_series": 211209,
+    "unpriced_cases": 12,
+    "prior_zero_iv_greeks_unchanged": true,
+    "full_historical_audit_passed": false,
+    "live_trading": false,
+    "vix_date": "2026-12-11",
+    "vix_value": 42.69
+  },
+  "public_http": {
+    "canonical_data_commit": "6869a3e8cff0045d6882cbe4ac5cc089899953a7",
+    "checks": [
+      {
+        "path": "data/public.json",
+        "http": 200,
+        "sha256": "43744fff2de3d9033605a7ae1b97946d82a4194aae892556d9052cd7cf220020",
+        "matches_canonical": true
+      },
+      {
+        "path": "data/public.js",
+        "http": 200,
+        "sha256": "ddc437593663ec0d9d52a4371fb534c4425f907d461e154ce18397877c1e79d9",
+        "matches_canonical": true
+      },
+      {
+        "path": "engineering.js",
+        "http": 200,
+        "sha256": "d976cfa74a61c8735a00811b1b948f1f9362d0a75554627270794dad7d61a8ed",
+        "matches_canonical": true
+      },
+      {
+        "path": "app.js",
+        "http": 200,
+        "sha256": "03ebb250f836a5b3fe629412d0509c559b147a479f4a79c8c02785a7f76b762d",
+        "matches_canonical": true
+      },
+      {
+        "path": "index.html",
+        "http": 200,
+        "sha256": "529330ea34ed377bd3e610b235cf50762039ab1cfd71992374ba9d634cc4e718",
+        "matches_canonical": true
+      }
+    ],
+    "all_match": true,
+    "browser_visual_verified": false
+  },
+  "private_http": {
+    "checks": [
+      {
+        "path": "data/public.json",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "43744fff2de3d9033605a7ae1b97946d82a4194aae892556d9052cd7cf220020",
+        "matches_canonical": true
+      },
+      {
+        "path": "data/public.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "ddc437593663ec0d9d52a4371fb534c4425f907d461e154ce18397877c1e79d9",
+        "matches_canonical": true
+      },
+      {
+        "path": "engineering.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "d976cfa74a61c8735a00811b1b948f1f9362d0a75554627270794dad7d61a8ed",
+        "matches_canonical": true
+      },
+      {
+        "path": "app.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "03ebb250f836a5b3fe629412d0509c559b147a479f4a79c8c02785a7f76b762d",
+        "matches_canonical": true
+      }
+    ],
+    "all_canonical_bytes_match": true,
+    "summary": {
+      "base_date": "2026-12-11",
+      "vix_date": "2026-12-11",
+      "vix_value": 42.69,
+      "full_audit_days": 32,
+      "source_pending": 0,
+      "rate_iv_rows": 374,
+      "integrity": "ok",
+      "live_trading": false,
+      "factor_version": "ten-domains-v4",
+      "native_rv_factor": 0.00020657461439137396,
+      "reviewed_sources": 48,
+      "reviewed_errors": 0,
+      "reform_settlement_dates_matched": 6,
+      "native_last_trade_dates_matched": 4,
+      "fee_boundary_observed_trades": 4,
+      "fee_components_supported": 12,
+      "full_historical_costs_certified": false,
+      "sampling_contract_dates_matched": 12,
+      "sampling_native_last_days_matched": 8,
+      "sampling_price_recalculation_certified": false
+    },
+    "browser_visual_verified": false
+  },
+  "private_index": {
+    "checks": [
+      {
+        "path": "index.html",
+        "initial_http": 307,
+        "http": 200,
+        "sha256": "ad47737e11c309cd6ee75d4ba0e3a108ae5c5243d1094ee2805cbeef4b549844",
+        "matches_canonical": false
+      }
+    ],
+    "all_canonical_bytes_match": false,
+    "summary": {
+      "page_title": "Market Evolution Lab｜量化研究實驗室",
+      "critical_markers": {
+        "id=\"main\"": true,
+        "data/public.js?v=20261212-history-r7": true,
+        "engineering.js?v=20261212-history-r7": true,
+        "app.js?v=20261212-history-r7": true
+      },
+      "canonical_text_retained_fraction": 1.0,
+      "html_bytes": 2716,
+      "canonical_html_bytes": 1595
+    },
+    "browser_visual_verified": false
+  },
+  "local_tests": 183,
+  "cloud_tests": 183,
+  "raw_originals_added": 4,
+  "newly_accepted_items": [
+    "A3i",
+    "A3j"
+  ],
+  "still_partial_items": [
+    "A3f",
+    "A3h"
+  ],
+  "original_13_core_items_unchecked": true,
+  "browser_visual_verified": false,
+  "full_project_accepted": false,
+  "no_schedule_or_request_cap_changes": true,
+  "no_policy_or_forecast_rewrites": true,
+  "source_artifacts_protected": "config/reference-evidence",
+  "readonly_replay": "docs/evidence/history-sampling-local-20261212.json",
+  "findings": [
+    "2011-10-13 notice and20-page PDF effective2012-02-20 independently verified; Flash web-reader label rejected as format evidence.",
+    "2012 snapshot fixed15s and nearest-tick/midpoint-up plus extended close. First introduction of15s/rounding remains unknown; no2008minute/floor assumption for pre2012.",
+    "2014-02-05 six-page circular effective02-24 specifies MTX/TXO201402W4 on02-26; TX separately uses observed201403monthly03-19,not shared weekly index row.",
+    "2014 changes fixed15s to each index disclosure; rollout10s.5s is anticipated later only,never backfilled toFebruary.",
+    "Regular index window13:00exclusive to13:25inclusive plus explicit official closing index; extended auction uses later official close. Stock60minutewindow excluded.",
+    "12actualcontract-datechecks,8actualfuturelastnativedays; officialsettlementvaluesreportedonly,0marketpricerecomputations.",
+    "Synthetic regression cases exercise arithmetic only; no synthetic ledger,training,price audit or forward samples.",
+    "2019idx1920islegalrevisionleadwithunreviewedattachment,notTWSEorTAIFEXtyphoonproof.",
+    "New2012Aug1-2 stop-work archivequery returnednoapplicableoriginal; categoryall verified. Earlierclosure/typhoon/no-keyword queries not mistakenforproof.",
+    "Private root includes platform markup but retains100percentcanonicaltext/r7markers. HTTP andVM are not browser visual."
+  ],
+  "remaining": {
+    "price_recomputation": "actualtimestampedindexdisclosures,completeness,officialclosingindex/delayevents,andhistoricaltickevidence;no minute OHLC approximation",
+    "early_version_chain": "exact change from2008minute/floor topre2012fixed15/nearest not fully sourced",
+    "2019_revision": "attachment changes and later versions unreviewed",
+    "A3f": "TAIFEX2012-08-02original,2006-2011calendars,andmarket-specificTWSEoriginals still missing",
+    "A3h": "2008-10-02and2013-03-28院臺財字1020017890taxapproval originals still missing",
+    "unchanged": "12unpricedcases,fourcompanyeffectivecoefficients,synchronousquotes/depth/actualfills,matureforward200origins,browservisual"
+  },
+  "next_checks": {
+    "existing_2026_12_14_batches": "06:20/16:20/18:20 Asia/Taipei; readiness06:40/16:40/18:40 assessed afterward",
+    "website_visibility": "separate actual observation; this push does not establish scheduled timeliness",
+    "forecast_targets": "2026-12-14/2026-12-18/2027-01-12;no new automation or manual substitute"
+  }
+}
