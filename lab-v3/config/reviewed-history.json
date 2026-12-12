@@ -815,6 +815,312 @@
       "stated_publication_date": "2016-07-07",
       "historical_vintage_verified": false,
       "review": "TAIFEX original notice body explicitly closes its centralized derivatives market; no substitution of bank, FX or TWSE notice."
+    },
+    {
+      "id": "calendar2012",
+      "url": "https://www.taifex.com.tw/chinese/4/2012Calendar_CH.pdf",
+      "format": "pdf",
+      "sha256": "5cdb637f8ee24e10a1fb12f188e49e49f00c720543c3566ce4e261747ed234b5",
+      "observed_at": "2026-12-12T00:47:23.174405+00:00",
+      "historical_vintage_verified": false,
+      "year": 2012,
+      "kind": "annual_calendar",
+      "closed_dates": [
+        "2012-01-19",
+        "2012-01-20",
+        "2012-01-23",
+        "2012-01-24",
+        "2012-01-25",
+        "2012-01-26",
+        "2012-01-27",
+        "2012-02-27",
+        "2012-02-28",
+        "2012-04-04",
+        "2012-05-01",
+        "2012-10-10",
+        "2012-12-31"
+      ],
+      "open_dates": [
+        "2012-02-04",
+        "2012-03-03",
+        "2012-12-22"
+      ],
+      "stated_publication_date": null,
+      "scope": "TAIFEX reference regular/day session calendar; cross-market comparisons are diagnostic only",
+      "markets": [
+        "TX",
+        "MTX",
+        "TXO"
+      ],
+      "review": "Rendered legend reviewed; all 366 date cells verified. Pink RGB 1,.6,.8 = non-trading. Product expiry fills and weekly triangle glyphs are not closures; reference calendar, historical publication version incomplete.",
+      "pdf_date_layout": {
+        "x_bands": [
+          30.3,
+          211.5,
+          388.8,
+          566.3
+        ],
+        "y_bands": [
+          20,
+          185,
+          329,
+          503,
+          670
+        ],
+        "non_trading_fill_rgb": [
+          1,
+          0.6,
+          0.8
+        ]
+      },
+      "special_closures_complete": false
+    },
+    {
+      "id": "calendar2013",
+      "url": "https://www.taifex.com.tw/chinese/4/2013Calendar_CH.pdf",
+      "format": "pdf",
+      "sha256": "510c31e3bbc1050b336fa36923a707daba7813e997cf426cc79502aebef248e6",
+      "observed_at": "2026-12-12T00:47:23.691186+00:00",
+      "historical_vintage_verified": false,
+      "year": 2013,
+      "kind": "annual_calendar",
+      "closed_dates": [
+        "2013-01-01",
+        "2013-02-07",
+        "2013-02-08",
+        "2013-02-11",
+        "2013-02-12",
+        "2013-02-13",
+        "2013-02-14",
+        "2013-02-15",
+        "2013-02-28",
+        "2013-04-04",
+        "2013-04-05",
+        "2013-05-01",
+        "2013-06-12",
+        "2013-09-19",
+        "2013-09-20",
+        "2013-10-10"
+      ],
+      "open_dates": [
+        "2013-02-23",
+        "2013-09-14"
+      ],
+      "stated_publication_date": null,
+      "scope": "TAIFEX reference regular/day session calendar; cross-market comparisons are diagnostic only",
+      "markets": [
+        "TX",
+        "MTX",
+        "TXO"
+      ],
+      "review": "Rendered legend reviewed; all 365 date cells verified. Pink RGB 1,.6,.8 = non-trading. Product expiry fills and weekly triangle glyphs are not closures; reference calendar, historical publication version incomplete.",
+      "pdf_date_layout": {
+        "x_bands": [
+          59.8,
+          223.7,
+          387.5,
+          551.6
+        ],
+        "y_bands": [
+          30,
+          196,
+          352,
+          487,
+          643
+        ],
+        "non_trading_fill_rgb": [
+          1,
+          0.6,
+          0.8
+        ]
+      },
+      "special_closures_complete": false
+    },
+    {
+      "id": "calendar2014",
+      "url": "https://www.taifex.com.tw/chinese/4/2014Calendar_CH.pdf",
+      "format": "pdf",
+      "sha256": "011d83cd3b9b100ed6ebb72163c466e89bb25d5512c006c0bbdffd1a968ca792",
+      "observed_at": "2026-12-12T00:47:24.156201+00:00",
+      "historical_vintage_verified": false,
+      "year": 2014,
+      "kind": "annual_calendar",
+      "closed_dates": [
+        "2014-01-01",
+        "2014-01-28",
+        "2014-01-29",
+        "2014-01-30",
+        "2014-01-31",
+        "2014-02-03",
+        "2014-02-04",
+        "2014-02-28",
+        "2014-04-04",
+        "2014-05-01",
+        "2014-06-02",
+        "2014-09-08",
+        "2014-10-10"
+      ],
+      "open_dates": [
+        "2014-12-27"
+      ],
+      "stated_publication_date": null,
+      "scope": "TAIFEX reference regular/day session calendar; cross-market comparisons are diagnostic only",
+      "markets": [
+        "TX",
+        "MTX",
+        "TXO"
+      ],
+      "review": "Rendered legend reviewed; all 365 date cells verified. Pink RGB 1,.6,.8 = non-trading. Product expiry fills and weekly triangle glyphs are not closures; reference calendar, historical publication version incomplete.",
+      "pdf_date_layout": {
+        "x_bands": [
+          62.3,
+          221.2,
+          380.0,
+          539.0
+        ],
+        "y_bands": [
+          28,
+          198,
+          367,
+          535,
+          705
+        ],
+        "non_trading_fill_rgb": [
+          1,
+          0.6,
+          0.8
+        ]
+      },
+      "special_closures_complete": false
+    },
+    {
+      "id": "fee2013",
+      "url": "https://www.taifex.com.tw/file/taifex/CHINESE/6/attach/10200009560.pdf",
+      "format": "pdf",
+      "sha256": "202af03787aacce50172ba65f6ef7fa6ed8aafa76c6edc138d116d70397c0fb8",
+      "observed_at": "2026-12-12T00:47:24.356212+00:00",
+      "historical_vintage_verified": false,
+      "year": 2013,
+      "kind": "fee_rule",
+      "stated_publication_date": "2013-03-29",
+      "reviewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "review": "TAIFEX original 台期交字第10200009560號; effective2013-04-01. Old/new transaction,clearing,delivery per side/contract inspected for TX/MTX only; not retail commission, not all three automatically due on a close."
+    },
+    {
+      "id": "digest201303",
+      "url": "https://www.taifex.com.tw/file/taifex/CHINESE/6/attach/每月法令彙整102年3月份.pdf",
+      "format": "pdf",
+      "sha256": "356b237b0253624267ae580216740d4987e5314722fe5531245ca8b2e5267fdd",
+      "observed_at": "2026-12-12T00:47:25.522949+00:00",
+      "historical_vintage_verified": false,
+      "year": 2013,
+      "kind": "fee_rule_support",
+      "stated_publication_date": "2013-03",
+      "reviewed_pages": [
+        1,
+        2
+      ],
+      "review": "TAIFEX regulatory digest independently separates exchange fee cuts from tax reduction; no actual trader commission."
+    },
+    {
+      "id": "fsc_tax2008",
+      "url": "https://www.fsc.gov.tw/fckdowndoc?file=%2F%E5%B0%88%E9%A1%8C%E4%B8%891011.pdf&flag=doc",
+      "format": "pdf",
+      "sha256": "3c6574afdb798315a12ce59fec24f4294324b3081e3b113a5897eca36d7a25b6",
+      "observed_at": "2026-12-12T00:47:26.841344+00:00",
+      "historical_vintage_verified": false,
+      "year": 2008,
+      "kind": "tax_history_support",
+      "stated_publication_date": "2011-11-16",
+      "reviewed_pages": [
+        12
+      ],
+      "review": "FSC-hosted Securities and Futures Monthly retrospective; PDF12/printed52, not PDF20. Reports2008-10-02approval/effective10-06 and prior2006rate; original approval letter not obtained."
+    },
+    {
+      "id": "taxbook2015",
+      "url": "https://www.kctax.gov.tw/taxbook/UploadFile/20150922114701.pdf",
+      "format": "pdf",
+      "sha256": "084f977bf6805b13383c940f3e3cfbe09f40b12b30255f65f5cdb4b1f4e13c56",
+      "observed_at": "2026-12-12T00:48:24.839300+00:00",
+      "historical_vintage_verified": false,
+      "year": 2013,
+      "kind": "tax_history_support",
+      "stated_publication_date": "2015",
+      "reviewed_pages": [
+        9
+      ],
+      "review": "Government tax handbook PDF9/printed8; equity futures0.00002 on each side contract amount,2013-04-01 through2015-12-31. Not original2013approval."
+    },
+    {
+      "id": "association201304",
+      "url": "https://www.futures.org.tw/static/uploadFile/monthly/monthly_201304_126.pdf",
+      "format": "pdf",
+      "sha256": "31785bd55c940beded9ff10f69316b326c2f6970b4694e455b3a6e8156f8e968",
+      "observed_at": "2026-12-12T00:48:27.139299+00:00",
+      "historical_vintage_verified": false,
+      "year": 2013,
+      "kind": "tax_history_corroboration",
+      "stated_publication_date": "2013-04-05",
+      "reviewed_pages": [
+        1
+      ],
+      "review": "Futures Association bulletin126, not government original. Reports2013-03-28院臺財字1020017890/effective4-01,rate0.00004to0.00002; fee table corroborates separate action."
+    },
+    {
+      "id": "mof_tax2015",
+      "url": "https://law-out.mof.gov.tw/LawContentHistory.aspx?hid=1221",
+      "format": "html",
+      "sha256": "8a7a2a4a41ffc6d97ef0e95ef83a1c66ec338c40739c2f89e7fc3358ac61e74c",
+      "observed_at": "2026-12-12T00:48:27.272541+00:00",
+      "historical_vintage_verified": false,
+      "year": 2016,
+      "kind": "tax_order",
+      "stated_publication_date": "2015-12-30",
+      "reviewed_pages": [],
+      "review": "MOF historical rule text:2016-01-01 through2018-12-31 rate0.00002. Different legal version from2013 despite same number."
+    },
+    {
+      "id": "closure5469",
+      "url": "https://www.taifex.com.tw/cht/11/newsDetail?newsType=1&idx=5469",
+      "format": "html",
+      "sha256": "cbc8848c368e4778065050d815537d7015044c36f5148f7a4b4a4a3290e70bb5",
+      "observed_at": "2026-12-12T00:51:56.438437+00:00",
+      "historical_vintage_verified": false,
+      "year": 2014,
+      "kind": "special_closure",
+      "markets": [
+        "TX",
+        "MTX",
+        "TXO"
+      ],
+      "closed_dates": [
+        "2014-07-23"
+      ],
+      "open_dates": [],
+      "stated_publication_date": "2014-07-22",
+      "review": "TAIFEX original body expressly closes its centralized futures market; not reused as TWSE proof."
+    },
+    {
+      "id": "mof_tax2018_html",
+      "url": "https://gazette2.nat.gov.tw/EG_FileManager/eguploadpub/eg024250/ch04/type1/gov30/num9/Eg.htm",
+      "format": "html",
+      "sha256": "df77c83876bcd5083c01e978bfaa78a3aedcbe9fb82ffdf0626efe03ee6b5e3b",
+      "observed_at": "2026-12-12T00:51:56.575957+00:00",
+      "historical_vintage_verified": false,
+      "year": 2019,
+      "kind": "tax_order",
+      "stated_publication_date": "2018-12-28",
+      "notice_number": "台財稅字第10704698870號",
+      "effective_date": "2019-01-01",
+      "review": "Official gazette HTML equivalent obtained after PDF transport timeout; decoded UTF8 and body read. Equity futures tax0.00002 effective2019-01-01; preserve separate version. Later complete tax history not certified."
     }
   ],
   "limitations": [

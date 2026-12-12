@@ -1,0 +1,103 @@
+{
+  "version": "historical-cost-research-v1",
+  "fee_boundary_dates": [
+    "2013-03-29",
+    "2013-04-01"
+  ],
+  "fee_source_id": "fee2013",
+  "fee_effective_date": "2013-04-01",
+  "fee_unit": "TWD per contract per side, by purpose; not retail commission",
+  "fees": {
+    "before": {
+      "TX": {
+        "transaction": "14.40",
+        "clearing": "9.60",
+        "delivery": "9.60"
+      },
+      "MTX": {
+        "transaction": "9",
+        "clearing": "6",
+        "delivery": "6"
+      }
+    },
+    "after": {
+      "TX": {
+        "transaction": "12",
+        "clearing": "8",
+        "delivery": "8"
+      },
+      "MTX": {
+        "transaction": "7.50",
+        "clearing": "5",
+        "delivery": "5"
+      }
+    }
+  },
+  "equity_futures_tax_versions": [
+    {
+      "id": "equity_tax_2006",
+      "valid_from": "2006-01-01",
+      "valid_to": "2008-10-05",
+      "rate": "0.00010",
+      "source_ids": [
+        "fsc_tax2008"
+      ],
+      "evidence_class": "official_retrospective",
+      "original_approval_obtained": false,
+      "primary_order_obtained": false
+    },
+    {
+      "id": "equity_tax_2008",
+      "valid_from": "2008-10-06",
+      "valid_to": "2013-03-31",
+      "rate": "0.00004",
+      "source_ids": [
+        "fsc_tax2008",
+        "association201304"
+      ],
+      "evidence_class": "official_retrospective_and_association",
+      "original_approval_obtained": false,
+      "primary_order_obtained": false
+    },
+    {
+      "id": "equity_tax_2013",
+      "valid_from": "2013-04-01",
+      "valid_to": "2015-12-31",
+      "rate": "0.00002",
+      "source_ids": [
+        "taxbook2015",
+        "association201304"
+      ],
+      "evidence_class": "government_handbook_and_association",
+      "original_approval_obtained": false,
+      "approval_reference": "2013-03-28 院臺財字第1020017890號",
+      "primary_order_obtained": false
+    },
+    {
+      "id": "equity_tax_2016",
+      "valid_from": "2016-01-01",
+      "valid_to": "2018-12-31",
+      "rate": "0.00002",
+      "source_ids": [
+        "mof_tax2015"
+      ],
+      "evidence_class": "official_mof_order",
+      "original_approval_obtained": null,
+      "primary_order_obtained": true
+    },
+    {
+      "id": "equity_tax_2019",
+      "valid_from": "2019-01-01",
+      "valid_to": null,
+      "applicability_verified_through": "2019-01-01",
+      "rate": "0.00002",
+      "source_ids": [
+        "mof_tax2018_html"
+      ],
+      "evidence_class": "official_gazette_order",
+      "original_approval_obtained": null,
+      "primary_order_obtained": true
+    }
+  ],
+  "full_historical_costs_certified": false
+}

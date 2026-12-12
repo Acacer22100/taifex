@@ -18,6 +18,10 @@ assert.equal(data.institution_audit.settlement_reform_2008?.settlement_dates_mat
 assert.equal(data.institution_audit.settlement_reform_2008?.native_last_trade_dates_matched,4,'actual four TX/MTX native last trade dates required');
 assert.ok(data.institution_audit.planned_calendar_audit.some(x=>x.date==='2016-09-28'&&x.status==='planned_open_later_suspended'));
 for(const text of ['計畫開市與後續實際停市','2008 年結算改制邊界','未重算'])assert.ok(node('#main').innerHTML.includes(text));
+assert.equal(data.institution_audit.historical_cost_boundary?.observed_trade_rows,4,'actual four observed boundary trades required');
+assert.equal(data.institution_audit.historical_cost_boundary?.fee_components_supported,12);
+assert.equal(data.institution_audit.historical_cost_boundary?.full_historical_costs_certified,false);
+for(const text of ['2013 費用與期交稅版本','equity_tax_2013','equity_tax_2016','equity_tax_2019','尚缺核准原函'])assert.ok(node('#main').innerHTML.includes(text));
 assert.ok(node('#main').innerHTML.includes('unpriced-series-diagnosis.json'));
 context.location.hash='#options';vm.runInContext('render()',context);
 const valid=data.options.chain.find(r=>r.observed_rate_scenario?.status==='research_scenario');assert.ok(valid,'actual observed-rate priced row required');

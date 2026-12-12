@@ -35,6 +35,10 @@ function engineeringPanel(){
  `<h3>2008 年結算改制邊界</h3><p>公告 2008/11/7、施行 11/21，新最後結算價自 200812 契約適用。僅驗證 TX／MTX／TXO 的 200811、200812 日期；不代表所有歷史制度已齊。</p>`+
  table(['商品','契約','實際最後成交日','規則最後交易日','官方最後結算日','規則最後結算日','結算日期相符','官方結算值（未重算）'],(h.settlement_reform_2008?.rows||[]).map(x=>[x.product,x.contract,x.observed_last_trade_date||'未取得',x.rule_last_trade_date,x.official_final_settlement_date,x.expected_final_settlement_date,x.settlement_date_matches?'是':'待驗',n(x.official_final_settlement)]))+
  notice((h.settlement_reform_2008?.limitations||[]).map(esc).join('；'))+
+ `<h3>2013 費用與期交稅版本</h3><p>使用 3/29、4/1 真實日盤日期；交易所交易、結算與交割費逐用途分列，均為每口每邊，不加總為一般平倉費或個人券商手續費。</p>`+
+ table(['商品／日期','日表收盤（非本人成交）','日盤量','交易經手費','結算費','交割費（用途另列）','稅率版本','每百萬元契約金額每邊稅額示例'],(h.historical_cost_boundary?.boundary_rows||[]).map(x=>[x.product+' '+x.date,n(x.observed_daily_close),n(x.observed_volume,0),n(x.fee_components_by_purpose?.transaction?.value_twd),n(x.fee_components_by_purpose?.clearing?.value_twd),n(x.fee_components_by_purpose?.delivery?.value_twd),esc(x.tax_version?.id||'缺證據'),n(x.tax_version?.tax_twd_per_million_contract_amount_per_side)]))+
+ table(['稅率版本','生效起日','迄日／核對範圍','契約金額稅率','證據層級','原始部令'],(h.historical_cost_boundary?.tax_versions||[]).map(x=>[esc(x.id),x.valid_from,x.valid_to||('僅核對 '+x.applicability_verified_through),pct(x.rate,4),esc(x.evidence_class),x.evidence_available===false?'原檔未驗':x.primary_order_obtained?'已取得':'尚缺核准原函']))+
+ notice((h.historical_cost_boundary?.limitations||[]).map(esc).join('；'))+
  table(['期貨／選擇權','年度','結算日比較','筆數'],(h.settlement_date_summary||[]).map(x=>[x.kind,x.year,esc(x.status),x.rows]))+
  notice((h.limitations||[]).map(esc).join('；'))+
  `<p>${link('reports/corporate-evidence.json','公司行動證據')} · ${link('reports/tail-scenarios.json','尾端壓力及數值檢查')} · ${link('reports/institution-audit.json','歷史制度矩陣')} · ${link('reports/settlement-date-audit-detail.json','完整結算日差異')}</p>`;

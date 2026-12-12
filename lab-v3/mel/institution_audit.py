@@ -5,7 +5,7 @@ from collections import Counter
 from .core import ROOT,now,num,write_json
 from .calendar import Calendar,calendar_row_is_closed
 
-VERSION='institution-coverage-audit-v3'
+VERSION='institution-coverage-audit-v4'
 
 def calendar_check(year,rows,actual_dates):
     actual=sorted(d for d in set(actual_dates) if d.startswith(str(year)))
@@ -99,9 +99,11 @@ def run(ledger,datasets,frames,at=None):
     summary=[{'kind':k,'year':int(y),'status':s,'rows':n} for (k,y,s),n in sorted(counts.items())]
     write_json(ROOT/'reports/settlement-date-audit-detail.json',{'at':at,'rows':settlements})
     from .historical_rules import planned_calendar_audit,settlement_reform_2008
+    from .historical_costs import boundary_audit
     result={'version':VERSION,'at':at,'calendar_matrix':matrix,'futures_calendar_matrix':future_matrix,'product_versions':versions,'observed_fees_and_taxes':taxes,
       'planned_calendar_audit':planned_calendar_audit(reviewed,future_dates),
       'settlement_reform_2008':settlement_reform_2008(reviewed,datasets,future_dates,native_contract_dates),
+      'historical_cost_boundary':boundary_audit(reviewed,month_sources),
       'reviewed_history_sources':reviewed,'reviewed_history_errors':evidence_errors,
       'settlement_date_summary':summary,'settlement_rows_checked':len(settlements),
       'settlement_difference_sample':[r for r in settlements if r['status']=='historical_rule_or_calendar_difference'][:30],
