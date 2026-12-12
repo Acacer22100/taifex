@@ -1,0 +1,256 @@
+{
+  "at": "2026-12-12T12:18:27.830691+08:00",
+  "scope": "A3m limited2010/2011rule/date verification plusone2011-01-19data acquisition;no price replay",
+  "deployment": {
+    "source_commit": "23bb5036932b833484e22ad9cb46eafd5e4d859c",
+    "initial_source_commit": "eaecb78318b18a498286c2cfa808ebd6b917fbc8",
+    "canonical_data_commit": "95664b1dadb18e2065cef77e0bbe528a222c0a61",
+    "cloud_run": 48928485304,
+    "cloud_job": 150486202082,
+    "cloud_tests": 203,
+    "pages_run": 48929615779,
+    "private": {
+      "version": 17,
+      "source_commit": "cb8524a299f447fed8e6f831cbb7496988811165",
+      "deployment_id": "appgdep_6b1ccab0941c8191bbac4c254379be13",
+      "version_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41~appgver_9ffda8e5d61081918b9eee1e28cb60e9",
+      "status": "succeeded",
+      "url": "https://market-evolution-lab-chris-v3.jacky999254.chatgpt.site",
+      "audience": {
+        "mode": "custom",
+        "owners": 1,
+        "users": 1,
+        "groups": 0,
+        "external": 0
+      }
+    }
+  },
+  "invariants": {
+    "canonical_data_commit": "95664b1dadb18e2065cef77e0bbe528a222c0a61",
+    "all_30_prior_formal_forecasts_exact": true,
+    "prior_18525_event_prefix_unchanged": true,
+    "ledger_integrity": {
+      "events": 18765,
+      "head": "525e9768b2a9d6b5440b9167161e323954243fa0556d96193a7087949a341b9c",
+      "integrity": "ok",
+      "tamper_resistance": "local hash chain; privileged operators can rewrite; external checkpoint recommended"
+    },
+    "reviewed_sources": 61,
+    "reviewed_artifact_errors": 0,
+    "calendar_comparisons": 48,
+    "calendar_matched": 40,
+    "futures_ranges": 33,
+    "futures_ranges_matched": 31,
+    "unresolved_future_closure": "2012-08-02 TX/MTX; no imputation",
+    "sampling_contract_dates_matched": 12,
+    "sampling_native_last_days_matched": 8,
+    "prior2012_2014_timestamp_rows_obtained": 0,
+    "actual2011_timestamp_rows_obtained": 1081,
+    "sampling_prices_recomputed": 0,
+    "price_recalculation_certified": false,
+    "later2019_attachment_verified": false,
+    "prior2008_date_checks_preserved": 6,
+    "prior_fee_boundary_trades_preserved": 4,
+    "prior_fee_components_preserved": 12,
+    "tax_approval_originals_still_missing": true,
+    "audit_days": 32,
+    "audit_series": 211209,
+    "unpriced_cases": 12,
+    "prior_zero_iv_greeks_unchanged": true,
+    "full_historical_audit_passed": false,
+    "live_trading": false,
+    "vix_date": "2026-12-11",
+    "vix_value": 42.69,
+    "observed_outage_cases": 0,
+    "market_prices_recomputed": 0,
+    "synthetic_boundary_cases": 2,
+    "domestic_clauses_reviewed": 8,
+    "domestic_clauses_match": true,
+    "full2019_attachment_verified": false,
+    "immediate_pre2019_version_verified": false,
+    "nifty2016_effective_date_verified": false,
+    "later2019_attachment_obtained": true,
+    "transition_contract_dates_matched": 6,
+    "transition_native_last_days_matched": 4,
+    "transition_regular_samples_obtained": 100,
+    "transition_independent_close_rows": 1,
+    "historical2011_tick_verified": false,
+    "transition_market_prices_recomputed": 0,
+    "transition_rounding_version_chain_complete": false,
+    "independent2011_close": "9086.02"
+  },
+  "local_tests": 203,
+  "cloud_tests": 203,
+  "raw_originals_added": 7,
+  "source_count": 61,
+  "readonly_replay_events": 18525,
+  "newly_accepted_items": [
+    "A3m"
+  ],
+  "still_partial_items": [
+    "A3f",
+    "A3h"
+  ],
+  "original_13_core_items_unchecked": true,
+  "browser_visual_verified": false,
+  "full_project_accepted": false,
+  "public_http": {
+    "canonical_commit": "95664b1dadb18e2065cef77e0bbe528a222c0a61",
+    "checks": [
+      {
+        "path": "index.html",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/index.html",
+        "http": 200,
+        "sha256": "09de77086429182e78dabdb4fe58a1dde4f77572de0d8eb6980f4fcbb7718a39",
+        "matches_canonical": true
+      },
+      {
+        "path": "data/public.json",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/data/public.json",
+        "http": 200,
+        "sha256": "d265a6bc5274ba74e26d44ac8121b8269aa3b274a451732ce0b38354d6d83ce6",
+        "matches_canonical": true
+      },
+      {
+        "path": "data/public.js",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/data/public.js",
+        "http": 200,
+        "sha256": "72d86a6ed6c367ddbf97e35bc0b233209df9330d0324bd624f57bf98a790e201",
+        "matches_canonical": true
+      },
+      {
+        "path": "engineering.js",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/engineering.js",
+        "http": 200,
+        "sha256": "fd28a06186db6be6b949252dc5ec74af5dfbe078a77e9695e8fdce7b7c3bcf1d",
+        "matches_canonical": true
+      },
+      {
+        "path": "app.js",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/app.js",
+        "http": 200,
+        "sha256": "03ebb250f836a5b3fe629412d0509c559b147a479f4a79c8c02785a7f76b762d",
+        "matches_canonical": true
+      }
+    ],
+    "all_match": true,
+    "browser_visual_verified": false
+  },
+  "private_http": {
+    "checks": [
+      {
+        "path": "data/public.json",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "d265a6bc5274ba74e26d44ac8121b8269aa3b274a451732ce0b38354d6d83ce6",
+        "matches_canonical": true
+      },
+      {
+        "path": "data/public.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "72d86a6ed6c367ddbf97e35bc0b233209df9330d0324bd624f57bf98a790e201",
+        "matches_canonical": true
+      },
+      {
+        "path": "engineering.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "fd28a06186db6be6b949252dc5ec74af5dfbe078a77e9695e8fdce7b7c3bcf1d",
+        "matches_canonical": true
+      },
+      {
+        "path": "app.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "03ebb250f836a5b3fe629412d0509c559b147a479f4a79c8c02785a7f76b762d",
+        "matches_canonical": true
+      }
+    ],
+    "all_canonical_bytes_match": true,
+    "summary": {
+      "base_date": "2026-12-11",
+      "vix_date": "2026-12-11",
+      "vix_value": 42.69,
+      "full_audit_days": 32,
+      "source_pending": 0,
+      "rate_iv_rows": 374,
+      "integrity": "ok",
+      "live_trading": false,
+      "factor_version": "ten-domains-v4",
+      "native_rv_factor": 0.00020657461439137396,
+      "reviewed_sources": 61,
+      "reviewed_errors": 0,
+      "reform_settlement_dates_matched": 6,
+      "native_last_trade_dates_matched": 4,
+      "fee_boundary_observed_trades": 4,
+      "fee_components_supported": 12,
+      "full_historical_costs_certified": false,
+      "sampling_contract_dates_matched": 12,
+      "sampling_native_last_days_matched": 8,
+      "observed_outage_cases": 0,
+      "domestic_clauses_match": true,
+      "transition_contract_dates_matched": 6,
+      "transition_native_last_days_matched": 4,
+      "transition_disclosure_rows": 1081,
+      "transition_historical_tick_verified": false,
+      "transition_market_prices_recomputed": 0,
+      "sampling_price_recalculation_certified": false
+    },
+    "browser_visual_verified": false
+  },
+  "private_index": {
+    "checks": [
+      {
+        "path": "index.html",
+        "initial_http": 307,
+        "http": 200,
+        "sha256": "d477e49f3bf45bb960ff33026068906bf9bf4ec527a58ec133e671c9e198d9ed",
+        "matches_canonical": false
+      }
+    ],
+    "all_canonical_bytes_match": false,
+    "summary": {
+      "page_title": "Market Evolution Lab｜量化研究實驗室",
+      "critical_markers": {
+        "id=\"main\"": true,
+        "data/public.js?v=20261212-history-r9": true,
+        "engineering.js?v=20261212-history-r9": true,
+        "app.js?v=20261212-history-r9": true
+      },
+      "canonical_text_retained_fraction": 1.0,
+      "html_bytes": 2709,
+      "canonical_html_bytes": 1595
+    },
+    "browser_visual_verified": false
+  },
+  "readonly_replay": "docs/evidence/history-transition-corrected-local-18525-20261212.json",
+  "source_artifacts_protected": "config/reference-evidence",
+  "no_schedule_or_request_cap_changes": true,
+  "no_policy_or_forecast_rewrites": true,
+  "findings": [
+    "2010-12-15台期結字09900132760original7pages fully retained/reviewed;2010-12-16effective;201101firstappliedcontract. Elevenproducts minute26 to15second101,stillfloor toapplicablefuturestick.",
+    "Taiwan50/MSCIalready15seconds;stock221 separate. No all-product or arbitrary-date extrapolation.",
+    "TAIFEX2010-12-15monthlyPDF9printed13 states2011-01-17disclosurerollout and2011-01-19firstexpiry. TWSEannual99PDF9printed15 supportsJan17 only,notJan19.",
+    "Initial annual metadata incorrectly includedfirstexpiryJan19; corrected source commit removesit and regressionchecks provenance. RawPDFsha unchanged; initialpublishedreplay retained,correctedreplay savedseparately.",
+    "201012/201101 TX/MTX/TXO6officialdates,4nativefuturelastdaysmatch. Official8727/9083 reportedonly;sharedindexresultnot3independentprices.",
+    "Syntheticmean100.75,tick1 floor100vsnearest101onlytestsselection;notmarketcaseorhistoricaltickproof. 2012nearestsnapshotdoesnotprovecompleteinterveningroundingchain.",
+    "Followedofficialform data-api andscript /rwd prefix,notguessedsearchdateURL. One2011-01-19probe returnsHTTP200OK,date20110119,historical15secondtitle,total1081,data1081,unique09:00..13:30native15sectimestamps.",
+    "100actual13:00exclusive..13:25inclusiverowsplusone13:30closecandidate. IndependentofficialFMTQIKmonthly20rowscontains100/01/19close9086.02andmatches;notselfvalidationfromsamestream.",
+    "Currentretrievalofhistoricalrecordsdoesnotindependentlycertifyoriginalarchiveorhistoricalavailability. Historicaltick-valueoriginalfor2011notobtained;pricecomputations0,noinvented5secgrid/OHLC/noinferredtickfrom9083.",
+    "61hashlockedprotectedoriginals0errors;203localandfinalcloudtests;oldcalendar48/40,futures33/31,2008dates6/4,sampling2012/14dates12/8,cost4/12andfull32day211209seriescoveragepreserved.",
+    "Public5normalURLsbyte-identical. Private17nativepublicationowneronly,4data/scriptsbyte-identical;roothostingmarkupretains100percentcanonicaltext/r9markers. HTTP/VMnotbrowservisual."
+  ],
+  "remaining": {
+    "next_minimal_2011_price_gate": "Obtain officialdatedTX/MTXtickoriginalapplicable2011-01-19; revalidate capturedsame-daystream,independentclose,andformula;onlythenone-dayresearchrepriceagainstofficialresult.",
+    "historical_vintage": "Originalcontemporaneousarchive/versionandpublication-timeproofremainuncertified.",
+    "version_chain": "Exactfloor-to-nearestinterveningrevision,2016Niftyeffectivedate,immediatepre2019andcompletehistoricalversions.",
+    "A3f": "TAIFEX2012-08-02closureoriginal,2006-2011calendars,andmarket-specificTWSEoriginals.",
+    "A3h": "Original2008/2013taxapprovals.",
+    "other_core": "12unpricedcases,fourcompanyeffectivecoefficients,synchronousquotes/depth/actualpaperfills,200matureforwardorigins,browservisual."
+  },
+  "next_checks": {
+    "existing_2026_12_14_batches": "06:20/16:20/18:20 Asia/Taipei;assess06:40/16:40/18:40afterwardonly;websitevisibilityseparate.",
+    "no_new_automation_or_manual_substitute": true
+  }
+}

@@ -1,8 +1,8 @@
 # 七項工程補強執行與驗收
 
 Current big goal: 依使用者指定順序完成目前可做的七項工程，測試、部署並更新固定清單。
-Current project state: R1/NO_TRADE；最新驗證資料111addd74b6a4e37026f1dcf931a81db606cd634，私人第16版已發布；完整主項仍false。
-Current step: A3k／A3l限定通過；A3f／A3h、原13項與目視仍待。下一步須補明確原件／真實市場證據，按同一E7計畫推進。
+Current project state: R1/NO_TRADE；最新驗證資料95664b1dadb18e2065cef77e0bbe528a222c0a61，私人第17版發布；完整主項仍false。
+Current step: A3m限定通過，2011單日資料已取得、歷史tick待補；原13、A3f／A3h及目視仍待，沿同一E7計畫。
 Distance to goal: 工程證據已齊；跨日準時、12 組價格、完整係數、前瞻成熟、歷史版本及瀏覽器目視仍有缺口，見 COMPLETION_CHECKLIST.md。
 Non-drift boundaries: 零付費、不啟用實盤、不修改凍結風控／商品政策、不回寫正式預測、不合成歷史發布時間；可用資料不足及前瞻有效性保留未完成。
 
@@ -98,3 +98,8 @@ Goodhart 風險：降低排程延遲不能繞過來源／預測閘門；增加�
 ## 中斷及2019附件批次
 
 193項本機／雲端、54原件錯誤0。A3k僅兩施行日與中斷合成邊界，A3l僅國內公式8項段落比較。真實中斷與價格復算0、完整版本鏈false。公開HTTP一致，私人第16版本人專用；來源5f69a84bad12bbcda8fc2d53e04c3922188df234、資料111addd74b6a4e37026f1dcf931a81db606cd634。原30預測、18,403帳本前綴及原涵蓋率完整；不改排程、交易與晉升閘門。細節docs/evidence/history-outage-20261212.json。
+
+
+## 2010–2011取樣切換批次
+
+203本機／最終雲端測試、61原件錯誤0。A3m限定規則／日期6／4及單日資料1081筆；獨立收盤9086.02相符、歷史tick未驗，價格復算0。原30預測與18,525前綴完整，原覆蓋及差異保留。來源23bb5036932b833484e22ad9cb46eafd5e4d859c、資料95664b1dadb18e2065cef77e0bbe528a222c0a61；兩站核對、私人第17版本人專用。原13項、A3f／A3h與目視未勾，不改排程或門檻。精確證據docs/evidence/history-transition-20261212.json。

@@ -42,4 +42,9 @@ TAIFEX原函SHA `3a2b4ea25c492de37f1077563018ad71083d8c8a566307c4273507906fae7f6
 
 ## 驗證狀態
 
-本機203項通過，61份原始證據載入錯誤0。18,525筆正式快照唯讀重播與網站欄位檢查，實際結果見`docs/evidence/history-transition-local-18525-20261212.json`。正式部署與限定驗收成功後另附證據，原13項及目視不因本機通過而勾選。
+本機203項通過，61份原始證據載入錯誤0。18,525筆正式快照唯讀重播與網站欄位檢查，實際結果見`docs/evidence/history-transition-corrected-local-18525-20261212.json`。正式部署及限定驗收見下節，原13項及目視仍未驗。
+
+
+## 正式部署與來源歸屬修正
+
+來源23bb5036932b833484e22ad9cb46eafd5e4d859c、正式資料95664b1dadb18e2065cef77e0bbe528a222c0a61；最終雲端203項通過。原30預測、18,525筆前綴與原零利率欄位完整，公開五檔相符，私人第17版原生發布成功、本人專用及r9標記保留。僅A3m限定勾選，完整價格與歷史未驗。初版年報metadata曾誤掛1/19首個到期日，修正版移除並由測試限制證據歸屬；原PDF未動。較早已發布重播保留，修正後另存`history-transition-corrected-local-18525-20261212.json`。精確部署與缺口見[evidence](evidence/history-transition-20261212.json)。
