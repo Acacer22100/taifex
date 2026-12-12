@@ -1121,6 +1121,27 @@
       "notice_number": "台財稅字第10704698870號",
       "effective_date": "2019-01-01",
       "review": "Official gazette HTML equivalent obtained after PDF transport timeout; decoded UTF8 and body read. Equity futures tax0.00002 effective2019-01-01; preserve separate version. Later complete tax history not certified."
+    },
+    {
+      "id": "closure4888",
+      "url": "https://www.taifex.com.tw/cht/11/newsDetail?newsType=1&idx=4888",
+      "sha256": "758084db5600dcc36855f08b488e3b34b62df2df19519eeb5e3c0598b2485b39",
+      "observed_at": "2026-12-12T01:09:16.951807+00:00",
+      "format": "html",
+      "year": 2013,
+      "kind": "special_closure",
+      "closed_dates": [
+        "2013-08-21"
+      ],
+      "open_dates": [],
+      "markets": [
+        "TX",
+        "MTX",
+        "TXO"
+      ],
+      "stated_publication_date": "2013-08-20",
+      "historical_vintage_verified": false,
+      "review": "TAIFEX original closes2013-08-21 and postpones stock-index last trade/settlement. Found by closure keyword, not typhoon name; cannot certify historical first availability."
     }
   ],
   "limitations": [

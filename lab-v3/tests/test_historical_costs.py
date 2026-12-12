@@ -1,6 +1,6 @@
 import pytest
 from mel.core import ROOT
-from mel.reviewed_history import load,annual_calendars
+from mel.reviewed_history import load,annual_calendars,closure_rows
 from mel.historical_costs import fee_component,equity_tax_version,boundary_audit
 
 
@@ -63,3 +63,13 @@ def test_earlier_reference_calendars_keep_saturdays_and_do_not_close_weekly_tria
     assert opens(2014)=={'2014-12-27'}
     closed={r['Date'] for r in c[2012]['rows'] if not r['is_open']}
     assert not closed & {'2012-11-28','2012-12-05','2012-12-12','2012-12-26'}
+
+
+def test_2013_original_closure_postpones_monthly_expiry_without_rewriting_annual_plan():
+    from mel.calendar import Calendar
+    sources=reviewed();annual=annual_calendars(sources)[2013]['rows']
+    make=lambda rows:Calendar([{'year':2013,'data':{'stat':'OK','data':[[r['Date'],'開始交易日' if r['is_open'] else r['label']] for r in rows]}}])
+    assert make(annual).expiry('201308')=='2013-08-21'
+    amended=annual+closure_rows(sources,2013,'TX')
+    assert make(amended).expiry('201308')=='2013-08-22'
+    assert next(s for s in sources if s['id']=='closure4888')['stated_publication_date']=='2013-08-20'

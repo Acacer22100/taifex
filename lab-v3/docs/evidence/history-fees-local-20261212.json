@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-12T08:56:54.204151+08:00",
+  "at": "2026-12-12T09:10:19.465152+08:00",
   "ledger_events": 18039,
-  "source_count": 43,
+  "source_count": 44,
   "results": [
     {
       "product": "TAIEX",
@@ -132,14 +132,12 @@
       },
       "after": {
         "year": 2013,
-        "status": "date_differences_require_review",
+        "status": "observed_date_range_matches",
         "actual_dates": 246,
         "compared_from": "2013-01-02",
         "compared_to": "2013-12-31",
         "calendar_missing_dates": [],
-        "calendar_only_dates": [
-          "2013-08-21"
-        ],
+        "calendar_only_dates": [],
         "special_closures_certified": false
       }
     },
@@ -160,14 +158,12 @@
       },
       "after": {
         "year": 2013,
-        "status": "date_differences_require_review",
+        "status": "observed_date_range_matches",
         "actual_dates": 246,
         "compared_from": "2013-01-02",
         "compared_to": "2013-12-31",
         "calendar_missing_dates": [],
-        "calendar_only_dates": [
-          "2013-08-21"
-        ],
+        "calendar_only_dates": [],
         "special_closures_certified": false
       }
     },
@@ -1619,7 +1615,8 @@
             "31785bd55c940beded9ff10f69316b326c2f6970b4694e455b3a6e8156f8e968"
           ],
           "actual_tax_paid_known": false,
-          "historical_availability_certified": false
+          "historical_availability_certified": false,
+          "evidence_available": true
         },
         "delivery_fee_automatically_included": false,
         "aggregate_customer_cost": null,
@@ -1691,7 +1688,8 @@
             "31785bd55c940beded9ff10f69316b326c2f6970b4694e455b3a6e8156f8e968"
           ],
           "actual_tax_paid_known": false,
-          "historical_availability_certified": false
+          "historical_availability_certified": false,
+          "evidence_available": true
         },
         "delivery_fee_automatically_included": false,
         "aggregate_customer_cost": null,
@@ -1762,7 +1760,8 @@
             "31785bd55c940beded9ff10f69316b326c2f6970b4694e455b3a6e8156f8e968"
           ],
           "actual_tax_paid_known": false,
-          "historical_availability_certified": false
+          "historical_availability_certified": false,
+          "evidence_available": true
         },
         "delivery_fee_automatically_included": false,
         "aggregate_customer_cost": null,
@@ -1834,7 +1833,8 @@
             "31785bd55c940beded9ff10f69316b326c2f6970b4694e455b3a6e8156f8e968"
           ],
           "actual_tax_paid_known": false,
-          "historical_availability_certified": false
+          "historical_availability_certified": false,
+          "evidence_available": true
         },
         "delivery_fee_automatically_included": false,
         "aggregate_customer_cost": null,
@@ -1864,7 +1864,8 @@
           "3c6574afdb798315a12ce59fec24f4294324b3081e3b113a5897eca36d7a25b6"
         ],
         "actual_tax_paid_known": false,
-        "historical_availability_certified": false
+        "historical_availability_certified": false,
+        "evidence_available": true
       },
       {
         "id": "equity_tax_2008",
@@ -1885,7 +1886,8 @@
           "31785bd55c940beded9ff10f69316b326c2f6970b4694e455b3a6e8156f8e968"
         ],
         "actual_tax_paid_known": false,
-        "historical_availability_certified": false
+        "historical_availability_certified": false,
+        "evidence_available": true
       },
       {
         "id": "equity_tax_2013",
@@ -1907,7 +1909,8 @@
           "31785bd55c940beded9ff10f69316b326c2f6970b4694e455b3a6e8156f8e968"
         ],
         "actual_tax_paid_known": false,
-        "historical_availability_certified": false
+        "historical_availability_certified": false,
+        "evidence_available": true
       },
       {
         "id": "equity_tax_2016",
@@ -1926,7 +1929,8 @@
           "8a7a2a4a41ffc6d97ef0e95ef83a1c66ec338c40739c2f89e7fc3358ac61e74c"
         ],
         "actual_tax_paid_known": false,
-        "historical_availability_certified": false
+        "historical_availability_certified": false,
+        "evidence_available": true
       },
       {
         "id": "equity_tax_2019",
@@ -1946,7 +1950,8 @@
           "df77c83876bcd5083c01e978bfaa78a3aedcbe9fb82ffdf0626efe03ee6b5e3b"
         ],
         "actual_tax_paid_known": false,
-        "historical_availability_certified": false
+        "historical_availability_certified": false,
+        "evidence_available": true
       }
     ],
     "full_historical_costs_certified": false,
