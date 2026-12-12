@@ -7,6 +7,7 @@ from mel.reviewed_history import load,annual_calendars,closure_rows
 from mel.institution_audit import calendar_check
 from mel.historical_rules import planned_calendar_audit,settlement_reform_2008
 from mel.historical_costs import boundary_audit
+from mel.index_sampling_history import audit as sampling_audit
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -45,6 +46,7 @@ def main():
     out['planned_calendar_audit']=planned_calendar_audit(sources,dates)
     out['settlement_reform_2008']=settlement_reform_2008(sources,settlement_datasets,dates,native_contract_dates)
     out['historical_cost_boundary']=boundary_audit(sources,months)
+    out['index_sampling_history']=sampling_audit(sources,settlement_datasets,native_contract_dates)
     args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf8')
     print(json.dumps({'source_count':len(sources),'comparisons':len(results),'matched':sum(r['after']['status']=='observed_date_range_matches' for r in results),'full_historical_audit_passed':False}))
 

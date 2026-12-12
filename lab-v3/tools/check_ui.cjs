@@ -22,6 +22,11 @@ assert.equal(data.institution_audit.historical_cost_boundary?.observed_trade_row
 assert.equal(data.institution_audit.historical_cost_boundary?.fee_components_supported,12);
 assert.equal(data.institution_audit.historical_cost_boundary?.full_historical_costs_certified,false);
 for(const text of ['2013 費用與期交稅版本','equity_tax_2013','equity_tax_2016','equity_tax_2019','尚缺核准原函'])assert.ok(node('#main').innerHTML.includes(text));
+assert.equal(data.institution_audit.index_sampling_history?.contract_dates_matched,12,'twelve actual contract-date boundaries required');
+assert.equal(data.institution_audit.index_sampling_history?.native_last_days_matched,8);
+assert.equal(data.institution_audit.index_sampling_history?.price_recalculation_certified,false);
+assert.equal(data.institution_audit.index_sampling_history?.later_revision_lead?.attachment_verified,false);
+for(const text of ['2012／2014 指數取樣版本','未倒填5秒','201402W4','2019 法令修訂線索'])assert.ok(node('#main').innerHTML.includes(text));
 assert.ok(node('#main').innerHTML.includes('unpriced-series-diagnosis.json'));
 context.location.hash='#options';vm.runInContext('render()',context);
 const valid=data.options.chain.find(r=>r.observed_rate_scenario?.status==='research_scenario');assert.ok(valid,'actual observed-rate priced row required');

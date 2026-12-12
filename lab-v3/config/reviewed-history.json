@@ -1142,6 +1142,131 @@
       "stated_publication_date": "2013-08-20",
       "historical_vintage_verified": false,
       "review": "TAIFEX original closes2013-08-21 and postpones stock-index last trade/settlement. Found by closure keyword, not typhoon name; cannot certify historical first availability."
+    },
+    {
+      "id": "sampling2012_notice",
+      "url": "https://www.taifex.com.tw/cht/6/inforDetail?idx=886&thetype=1",
+      "format": "html",
+      "sha256": "929cda6620e8bbfc613b37569002a71471e51092fc53a785992b730467ef1c38",
+      "observed_at": "2026-12-12T01:51:32.309534+00:00",
+      "historical_vintage_verified": false,
+      "closed_dates": [],
+      "open_dates": [],
+      "year": 2012,
+      "kind": "sampling_notice",
+      "stated_publication_date": "2011-10-13",
+      "effective_date": "2012-02-20",
+      "review": "Official notice index886 independently links the20-page rules PDF; format identified by actual PDF bytes, not web reader Flash label."
+    },
+    {
+      "id": "sampling2012",
+      "url": "https://www.taifex.com.tw/file/taifex/CHINESE/6/attach/10003009560.pdf",
+      "format": "pdf",
+      "sha256": "4413e7b197804c483bc92e1e3dec15ee55e9c5a6ab448f9a24fd8e867178e458",
+      "observed_at": "2026-12-12T01:51:40.493593+00:00",
+      "historical_vintage_verified": false,
+      "closed_dates": [],
+      "open_dates": [],
+      "year": 2012,
+      "kind": "sampling_rule",
+      "stated_publication_date": "2011-10-13",
+      "effective_date": "2012-02-20",
+      "notice_number": "台期結字第10003009560號",
+      "pages": 20,
+      "reviewed_pages": [
+        1,
+        2,
+        3,
+        6,
+        10,
+        17,
+        18,
+        19
+      ],
+      "covered_products": [
+        "TX",
+        "MTX",
+        "TXO"
+      ],
+      "sampling_definition": {
+        "mode": "fixed_15_second",
+        "window_start_exclusive": "13:00:00",
+        "window_end_inclusive": "13:25:00",
+        "fixed_seconds": 15,
+        "official_closing_index_required": true,
+        "delayed_closing_index_after_extended_auction": true,
+        "rounding": "nearest applicable futures tick; exact midpoint upward",
+        "first_introduction_of_15_seconds_verified": false,
+        "prior_to_effective_sampling_certified": false
+      },
+      "first_expiry_explicit_in_notice": null,
+      "review": "TX/MTX/TXO old/new columns add extended-close handling. Formula PDF17-18 has fixed15s and nearest/ties-up; do not claim15s first introduced2012-02-20 or carry2008minute/floor into pre2012. Stock contracts PDF19-20 use a different60-minute window and are excluded. Effective date, observed first post monthly expiry and publication separated."
+    },
+    {
+      "id": "sampling2014",
+      "url": "https://www.taifex.com.tw/chinese/11/attach/台期結字第10300002640號函.pdf",
+      "format": "pdf",
+      "sha256": "7c293fe81efe2102fdf867ce364f08a8c2290a3e2182ee8949751f1a84c68d65",
+      "observed_at": "2026-12-12T01:51:41.092817+00:00",
+      "historical_vintage_verified": false,
+      "closed_dates": [],
+      "open_dates": [],
+      "year": 2014,
+      "kind": "sampling_rule",
+      "stated_publication_date": "2014-02-05",
+      "effective_date": "2014-02-24",
+      "notice_number": "台期結字第10300002640號",
+      "pages": 6,
+      "reviewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "covered_products": [
+        "TX",
+        "MTX",
+        "TXO"
+      ],
+      "sampling_definition": {
+        "mode": "each_index_disclosure",
+        "window_start_exclusive": "13:00:00",
+        "window_end_inclusive": "13:25:00",
+        "fixed_seconds": null,
+        "rollout_disclosure_seconds_stated": 10,
+        "later_5_seconds_anticipated_only": true,
+        "official_closing_index_required": true,
+        "delayed_closing_index_after_extended_auction": true,
+        "rounding": "nearest applicable futures tick; exact midpoint upward"
+      },
+      "first_expiry_explicit_in_notice": {
+        "products": [
+          "MTX",
+          "TXO"
+        ],
+        "contract": "201402W4",
+        "date": "2014-02-26"
+      },
+      "review": "All6pages rendered and reviewed. Cover explicitly replaces fixed15s with each disclosure; rollout10s,5s only later anticipated. Index formula PDF3-4 vs stock60-minute formula PDF5-6 separated. No historical index timestamps obtained, no price recomputation."
+    },
+    {
+      "id": "sampling2019_lead",
+      "url": "https://www.taifex.com.tw/cht/6/inforDetail?idx=1920&thetype=1",
+      "format": "html",
+      "sha256": "71617e2e6272e7d6d24d2df3d63358353f1e2e53b6908d3fae07f6c1f589c612",
+      "observed_at": "2026-12-12T01:51:41.226377+00:00",
+      "historical_vintage_verified": false,
+      "closed_dates": [],
+      "open_dates": [],
+      "year": 2019,
+      "kind": "settlement_revision_lead",
+      "stated_publication_date": "2019-01-31",
+      "effective_date": "2019-09-30",
+      "attachment_reviewed": false,
+      "attachment_url": "https://www.taifex.com.tw/file/taifex/CHINESE/6/attach/108.1.31台期結字第10803000641號.pdf",
+      "review": "Original notice index1920 verified as legal revision, not TWSE or TAIFEX typhoon closure. Attachment changes not reviewed, cannot certify later sampling method or closing-date proof."
     }
   ],
   "limitations": [
