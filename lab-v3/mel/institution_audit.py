@@ -5,7 +5,7 @@ from collections import Counter
 from .core import ROOT,now,num,write_json
 from .calendar import Calendar,calendar_row_is_closed
 
-VERSION='institution-coverage-audit-v2'
+VERSION='institution-coverage-audit-v3'
 
 def calendar_check(year,rows,actual_dates):
     actual=sorted(d for d in set(actual_dates) if d.startswith(str(year)))
@@ -44,7 +44,7 @@ def run(ledger,datasets,frames,at=None):
         matrix.append(row)
     # Also compare actual day-session futures dates; do not infer missing
     # product years as pre-listing years without an official listing notice.
-    future_dates={p:set() for p in ['TX','MTX','TMF']};month_sources={}
+    future_dates={p:set() for p in ['TX','MTX','TMF']};month_sources={};native_contract_dates={}
     for rec in ledger.db.execute("SELECT id,payload FROM events WHERE kind='futures_history_month' ORDER BY seq"):
         ds=json.loads(rec['payload'])
         if ds.get('retrieved_at','')>at:continue
@@ -53,6 +53,9 @@ def run(ledger,datasets,frames,at=None):
         month_sources[(p,ds['year'],ds['month'])]=(rec['id'],ds)
     for (p,y,m),(identity,ds) in month_sources.items():
         future_dates[p].update(r['date'] for r in ds['rows'] if r['session']=='一般' and (r.get('volume') or 0)>0)
+        for r in ds['rows']:
+            if r['session']=='一般' and (r.get('volume') or 0)>0:
+                native_contract_dates.setdefault((p,r['contract']),set()).add(r['date'])
     future_matrix=[]
     for p,observed in future_dates.items():
         for y in years:
@@ -95,7 +98,10 @@ def run(ledger,datasets,frames,at=None):
     counts=Counter((r['kind'],r['date'][:4],r['status']) for r in settlements)
     summary=[{'kind':k,'year':int(y),'status':s,'rows':n} for (k,y,s),n in sorted(counts.items())]
     write_json(ROOT/'reports/settlement-date-audit-detail.json',{'at':at,'rows':settlements})
+    from .historical_rules import planned_calendar_audit,settlement_reform_2008
     result={'version':VERSION,'at':at,'calendar_matrix':matrix,'futures_calendar_matrix':future_matrix,'product_versions':versions,'observed_fees_and_taxes':taxes,
+      'planned_calendar_audit':planned_calendar_audit(reviewed,future_dates),
+      'settlement_reform_2008':settlement_reform_2008(reviewed,datasets,future_dates,native_contract_dates),
       'reviewed_history_sources':reviewed,'reviewed_history_errors':evidence_errors,
       'settlement_date_summary':summary,'settlement_rows_checked':len(settlements),
       'settlement_difference_sample':[r for r in settlements if r['status']=='historical_rule_or_calendar_difference'][:30],

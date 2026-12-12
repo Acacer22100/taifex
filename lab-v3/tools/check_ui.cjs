@@ -14,6 +14,10 @@ const reviewed=JSON.parse(fs.readFileSync(root+'/config/reviewed-history.json','
 assert.equal(data.institution_audit.reviewed_history_errors?.length,0,'published reviewed-history artifacts must have no errors');
 assert.deepEqual(data.institution_audit.reviewed_history_sources.map(x=>x.id).sort(),reviewed.map(x=>x.id).sort(),'published payload must contain every registered reviewed source');
 for(const entry of reviewed)assert.ok(node('#main').innerHTML.includes(entry.id),'rendered historical source '+entry.id);
+assert.equal(data.institution_audit.settlement_reform_2008?.settlement_dates_matched,6,'actual six boundary dates required');
+assert.equal(data.institution_audit.settlement_reform_2008?.native_last_trade_dates_matched,4,'actual four TX/MTX native last trade dates required');
+assert.ok(data.institution_audit.planned_calendar_audit.some(x=>x.date==='2016-09-28'&&x.status==='planned_open_later_suspended'));
+for(const text of ['計畫開市與後續實際停市','2008 年結算改制邊界','未重算'])assert.ok(node('#main').innerHTML.includes(text));
 assert.ok(node('#main').innerHTML.includes('unpriced-series-diagnosis.json'));
 context.location.hash='#options';vm.runInContext('render()',context);
 const valid=data.options.chain.find(r=>r.observed_rate_scenario?.status==='research_scenario');assert.ok(valid,'actual observed-rate priced row required');

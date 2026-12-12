@@ -30,6 +30,11 @@ function engineeringPanel(){
  table(['期貨商品','年度','實際日盤日期數','日曆／成交日比較','原年表差異日','補公告後差異日'],(h.futures_calendar_matrix||[]).filter(x=>x.actual_dates).map(x=>[x.product,x.year,x.actual_dates,esc(x.status),(x.annual_only_calendar_only_dates||x.calendar_only_dates||[]).length+(x.annual_only_calendar_missing_dates||x.calendar_missing_dates||[]).length,(x.calendar_only_dates||[]).length+(x.calendar_missing_dates||[]).length]))+
  `<p>已驗證 ${n((h.reviewed_history_sources||[]).length,0)} 份官方歷史原檔；依市場區分證據，原年表及補充公告結果分列。較早年度與完整制度版本仍待查。</p>`+
  table(['證據','適用年度','種類','原稿標示日期','實際取得時間','官方原頁'],(h.reviewed_history_sources||[]).map(x=>[esc(x.id),x.year,esc(x.kind),esc(x.stated_publication_date),fmt(x.observed_at),`<a href="${esc(x.url)}" target="_blank" rel="noopener">來源</a>`]))+
+ `<h3>計畫開市與後續實際停市</h3><p>年表與開休市調整公告保留原定安排；後續颱風原公告及實際日盤成交另列。政府補行上班不直接視為交易證據。</p>`+
+ table(['商品','日期','原定安排','當日成交','後續休市原公告','核對結果'],(h.planned_calendar_audit||[]).map(x=>[x.product,x.date,x.planned_open?'交易':'非交易',x.observed_trade?'有':'未觀測',(x.later_closure_source_ids||[]).map(esc).join('、'),esc(x.status)]))+
+ `<h3>2008 年結算改制邊界</h3><p>公告 2008/11/7、施行 11/21，新最後結算價自 200812 契約適用。僅驗證 TX／MTX／TXO 的 200811、200812 日期；不代表所有歷史制度已齊。</p>`+
+ table(['商品','契約','實際最後成交日','規則最後交易日','官方最後結算日','規則最後結算日','結算日期相符','官方結算值（未重算）'],(h.settlement_reform_2008?.rows||[]).map(x=>[x.product,x.contract,x.observed_last_trade_date||'未取得',x.rule_last_trade_date,x.official_final_settlement_date,x.expected_final_settlement_date,x.settlement_date_matches?'是':'待驗',n(x.official_final_settlement)]))+
+ notice((h.settlement_reform_2008?.limitations||[]).map(esc).join('；'))+
  table(['期貨／選擇權','年度','結算日比較','筆數'],(h.settlement_date_summary||[]).map(x=>[x.kind,x.year,esc(x.status),x.rows]))+
  notice((h.limitations||[]).map(esc).join('；'))+
  `<p>${link('reports/corporate-evidence.json','公司行動證據')} · ${link('reports/tail-scenarios.json','尾端壓力及數值檢查')} · ${link('reports/institution-audit.json','歷史制度矩陣')} · ${link('reports/settlement-date-audit-detail.json','完整結算日差異')}</p>`;

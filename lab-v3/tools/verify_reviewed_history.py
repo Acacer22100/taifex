@@ -5,6 +5,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from mel.core import ROOT,now
 from mel.reviewed_history import load,annual_calendars,closure_rows
 from mel.institution_audit import calendar_check
+from mel.historical_rules import planned_calendar_audit,settlement_reform_2008
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -15,17 +16,22 @@ def main():
     db=sqlite3.connect(args.ledger.resolve().as_uri()+'?mode=ro',uri=True)
     sources,errors=load(ROOT,now())
     if errors:raise ValueError(errors)
-    datasets={}
-    for (payload,) in db.execute("SELECT payload FROM events WHERE kind='dataset' ORDER BY seq"):
-        d=json.loads(payload)
+    datasets={};settlement_datasets={}
+    for identity,payload in db.execute("SELECT id,payload FROM events WHERE kind='dataset' ORDER BY seq"):
+        d=json.loads(payload);d['_id']=identity
         if d['source'].startswith('calendar_audit_'):datasets[int(d['source'].rsplit('_',1)[1])]=d['rows']
+        if d['source'] in ['future_final_history','option_final_history']:settlement_datasets[d['source']]=d
     datasets.update({y:d['rows'] for y,d in annual_calendars(sources).items()})
     dates={p:set() for p in ['TAIEX','TX','MTX','TMF']}
     for (payload,) in db.execute("SELECT payload FROM events WHERE kind='price' AND key LIKE 'TAIEX:%'"):
         dates['TAIEX'].add(json.loads(payload)['date'])
-    for (payload,) in db.execute("SELECT payload FROM events WHERE kind='futures_history_month'"):
-        d=json.loads(payload)
+    native_contract_dates={};months={}
+    for (payload,) in db.execute("SELECT payload FROM events WHERE kind='futures_history_month' ORDER BY seq"):
+        d=json.loads(payload);months[(d['product'],d['year'],d['month'])]=d
+    for d in months.values():
         if d['product'] in dates:dates[d['product']].update(r['date'] for r in d['rows'] if r['session']=='一般' and (r.get('volume') or 0)>0)
+        for r in d['rows']:
+            if r['session']=='一般' and (r.get('volume') or 0)>0:native_contract_dates.setdefault((d['product'],r['contract']),set()).add(r['date'])
     results=[]
     for year,rows in sorted(datasets.items()):
         for product,actual in dates.items():
@@ -35,6 +41,8 @@ def main():
             results.append({'product':product,'year':year,'before':before,'after':after})
     out={'at':now(),'ledger_events':db.execute('SELECT COUNT(*) FROM events').fetchone()[0],
         'source_count':len(sources),'results':results,'formal_ledger_read_only':True,'full_historical_audit_passed':False}
+    out['planned_calendar_audit']=planned_calendar_audit(sources,dates)
+    out['settlement_reform_2008']=settlement_reform_2008(sources,settlement_datasets,dates,native_contract_dates)
     args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf8')
     print(json.dumps({'source_count':len(sources),'comparisons':len(results),'matched':sum(r['after']['status']=='observed_date_range_matches' for r in results),'full_historical_audit_passed':False}))
 

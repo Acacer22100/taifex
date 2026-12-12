@@ -496,6 +496,325 @@
       ],
       "special_closures_complete": false,
       "review": "Official one-page closure notice rendered and visually checked"
+    },
+    {
+      "id": "calendar2015",
+      "url": "https://www.taifex.com.tw/chinese/4/2015Calendar_CH.pdf",
+      "sha256": "4bccb153ac3f72b141e7aca3a8e95fe3f5e72f9d8d6e925097be13a3a7da7e86",
+      "observed_at": "2026-12-11T23:47:37.760726+00:00",
+      "format": "pdf",
+      "historical_vintage_verified": false,
+      "year": 2015,
+      "kind": "annual_calendar",
+      "closed_dates": [
+        "2015-01-01",
+        "2015-01-02",
+        "2015-02-16",
+        "2015-02-17",
+        "2015-02-18",
+        "2015-02-19",
+        "2015-02-20",
+        "2015-02-23",
+        "2015-02-27",
+        "2015-04-03",
+        "2015-04-06",
+        "2015-05-01",
+        "2015-06-19",
+        "2015-09-28",
+        "2015-10-09"
+      ],
+      "open_dates": [],
+      "stated_publication_date": null,
+      "markets": [
+        "TX",
+        "MTX",
+        "TXO"
+      ],
+      "scope": "Planned regular/day session only; cross-market comparisons are diagnostics, not TWSE source proof",
+      "review": "Rendered color legend reviewed: pink (RGB 1,.6,1) is non-trading; other colors mark product expiry, not closure. All 365 Gregorian date cells mapped by coordinates and cross-checked visually; reference calendar, not version-complete proclamation.",
+      "special_closures_complete": false
+    },
+    {
+      "id": "calendar2016",
+      "url": "https://www.taifex.com.tw/chinese/4/2016Calendar_CH.pdf",
+      "sha256": "0f14b5791cf0d227bc3178b4301a931100d2e26ed51715d6716cd896f40b3f57",
+      "observed_at": "2026-12-11T23:47:38.318467+00:00",
+      "format": "pdf",
+      "historical_vintage_verified": false,
+      "year": 2016,
+      "kind": "annual_calendar",
+      "closed_dates": [
+        "2016-01-01",
+        "2016-02-04",
+        "2016-02-05",
+        "2016-02-08",
+        "2016-02-09",
+        "2016-02-10",
+        "2016-02-11",
+        "2016-02-12",
+        "2016-02-29",
+        "2016-04-04",
+        "2016-04-05",
+        "2016-05-02",
+        "2016-06-09",
+        "2016-06-10",
+        "2016-09-15",
+        "2016-09-16",
+        "2016-10-10"
+      ],
+      "open_dates": [
+        "2016-01-30",
+        "2016-06-04",
+        "2016-09-10"
+      ],
+      "stated_publication_date": null,
+      "markets": [
+        "TX",
+        "MTX",
+        "TXO"
+      ],
+      "scope": "Planned regular/day session only; cross-market comparisons are diagnostics, not TWSE source proof",
+      "review": "Rendered color legend reviewed: pink (RGB 1,.6,1) is non-trading; other colors mark product expiry, not closure. All 366 Gregorian date cells mapped by coordinates and cross-checked visually; reference calendar, not version-complete proclamation.",
+      "special_closures_complete": false
+    },
+    {
+      "id": "lny2016",
+      "url": "https://www.taifex.com.tw/chinese/11/attach/公告本公司期貨集中交易市場105年度農曆春節休市暨相關事宜.pdf",
+      "sha256": "0ee9702e367ea0cd8f9f9f1a5d0b8b1603c127a837a3eaf01d430c6285b52f51",
+      "observed_at": "2026-12-11T23:47:38.603617+00:00",
+      "format": "pdf",
+      "historical_vintage_verified": false,
+      "year": 2016,
+      "kind": "calendar_supplement",
+      "closed_dates": [
+        "2016-02-04",
+        "2016-02-05"
+      ],
+      "open_dates": [],
+      "stated_publication_date": "2016-01-08",
+      "markets": [
+        "TX",
+        "MTX",
+        "TXO"
+      ],
+      "notice_number": "台期交字第10402020220號",
+      "review": "Both scanned pages visually reviewed; February 4/5 are settlement-only. January 30 workday label alone is not trading proof; annual color cell and observed TX/MTX verify it independently.",
+      "referenced_original": {
+        "date": "2015-11-03",
+        "number": "台期交字第10400034310號",
+        "independently_obtained": false
+      },
+      "product_exceptions": [
+        {
+          "product": "TOPIX",
+          "contract": "201602",
+          "last_trade_date": "2016-02-03",
+          "final_settlement_date": "2016-02-04",
+          "official_result_replayed": false
+        },
+        {
+          "products": [
+            "MTX",
+            "TXO"
+          ],
+          "contract": "201602W2",
+          "scheduled_expiry": "2016-02-10",
+          "revised_expiry": "2016-02-15",
+          "official_result_replayed": false
+        }
+      ]
+    },
+    {
+      "id": "adjustment2016",
+      "url": "https://www.taifex.com.tw/chinese/11/attach/有關本(105)年9月28日、10月25日、10月31日、11月12日、12月25日本公司期貨集中交易市場開休市乙案，詳如說明，請查照。.pdf",
+      "sha256": "4c4cb753e582aacd551e396cbe84ef026bb908ec0b478498a192ca7110bac06e",
+      "observed_at": "2026-12-11T23:47:39.103827+00:00",
+      "format": "pdf",
+      "historical_vintage_verified": false,
+      "year": 2016,
+      "kind": "calendar_plan",
+      "open_dates": [
+        "2016-09-28",
+        "2016-10-25",
+        "2016-10-31"
+      ],
+      "closed_dates": [
+        "2016-11-12",
+        "2016-12-25"
+      ],
+      "markets": [
+        "TX",
+        "MTX",
+        "TXO"
+      ],
+      "stated_publication_date": "2016-09-20",
+      "notice_number": "台期交字第10502014380號",
+      "review": "All three scanned pages reviewed, including FSC 2016-09-08 金管銀國字第10520003570號. Scheduled trading only; later typhoon suspension is separate evidence. Never infer trading from a government make-up workday label."
+    },
+    {
+      "id": "settlement_reform2008_attachment",
+      "url": "https://www.taifex.com.tw/chinese/11/attach/09700108800公告函.pdf",
+      "sha256": "b76646f1efc95e7e006d6582214e8c90907f5f8468762dadd53be718e3ddd1ec",
+      "observed_at": "2026-12-11T23:47:41.918647+00:00",
+      "format": "pdf",
+      "historical_vintage_verified": false,
+      "year": 2008,
+      "kind": "settlement_rule",
+      "stated_publication_date": "2008-11-07",
+      "notice_number": "台期結字第09700108800號",
+      "effective_date": "2008-11-21",
+      "first_revised_final_price_contract": "200812",
+      "covered_products": [
+        "TX",
+        "MTX",
+        "TXO"
+      ],
+      "pages": 73,
+      "reviewed_pages": [
+        1,
+        2,
+        5,
+        6,
+        20,
+        21,
+        44,
+        45,
+        71,
+        72,
+        73
+      ],
+      "product_rule_pages": {
+        "TX": [
+          5,
+          6
+        ],
+        "MTX": [
+          20,
+          21
+        ],
+        "TXO": [
+          44,
+          45
+        ]
+      },
+      "before": {
+        "last_trade_weekday": "third Wednesday (holiday adjustment separately required)",
+        "final_settlement_day": "next business day after last trade",
+        "last_trade_cutoff_taipei": "13:45",
+        "final_price_basis": "Index calculated from each constituent opening 15-minute volume-weighted price; no-trade constituent uses price-limit reference"
+      },
+      "after": {
+        "final_settlement_day": "same day as last trade",
+        "last_trade_cutoff_taipei": "13:30",
+        "final_price_basis": "Arithmetic average of minute index samples 13:00 exclusive to 13:25 inclusive plus final closing index, rounded down to a whole contract tick"
+      },
+      "review": "73-page original retained. Publication/effective/first applicable expiry separated; old/new columns inspected for TX/MTX/TXO. Other products and complete fee/tax history not certified; no intraday historical index samples to independently recompute final settlement price.",
+      "full_historical_rules_certified": false
+    },
+    {
+      "id": "closure6489",
+      "url": "https://www.taifex.com.tw/cht/11/newsDetail?newsType=1&idx=6489",
+      "sha256": "694afcde80c3b35ba9ae8fe143c245722974069f88f4dd637e69ab782caa17d1",
+      "observed_at": "2026-12-11T23:53:39.021973+00:00",
+      "year": 2015,
+      "kind": "special_closure",
+      "format": "html",
+      "markets": [
+        "TX",
+        "MTX",
+        "TXO"
+      ],
+      "closed_dates": [
+        "2015-09-29"
+      ],
+      "open_dates": [],
+      "stated_publication_date": "2015-09-28",
+      "historical_vintage_verified": false,
+      "review": "TAIFEX original notice body explicitly closes its centralized derivatives market; no substitution of bank, FX or TWSE notice."
+    },
+    {
+      "id": "closure6193",
+      "url": "https://www.taifex.com.tw/cht/11/newsDetail?newsType=1&idx=6193",
+      "sha256": "298b4a337060ea7d75f21db92a097e67cff9321cbf9dc3fc00c560d59e059537",
+      "observed_at": "2026-12-11T23:53:39.133909+00:00",
+      "year": 2015,
+      "kind": "special_closure",
+      "format": "html",
+      "markets": [
+        "TX",
+        "MTX",
+        "TXO"
+      ],
+      "closed_dates": [
+        "2015-07-10"
+      ],
+      "open_dates": [],
+      "stated_publication_date": "2015-07-09",
+      "historical_vintage_verified": false,
+      "review": "TAIFEX original notice body explicitly closes its centralized derivatives market; no substitution of bank, FX or TWSE notice."
+    },
+    {
+      "id": "closure7407",
+      "url": "https://www.taifex.com.tw/cht/11/newsDetail?newsType=1&idx=7407",
+      "sha256": "2cd5114a9711ba58cf25f337c59355a69cbd774ca1ebdd7a5d7f4acbe3897f25",
+      "observed_at": "2026-12-11T23:53:39.234127+00:00",
+      "year": 2016,
+      "kind": "special_closure",
+      "format": "html",
+      "markets": [
+        "TX",
+        "MTX",
+        "TXO"
+      ],
+      "closed_dates": [
+        "2016-09-28"
+      ],
+      "open_dates": [],
+      "stated_publication_date": "2016-09-27",
+      "historical_vintage_verified": false,
+      "review": "TAIFEX original notice body explicitly closes its centralized derivatives market; no substitution of bank, FX or TWSE notice."
+    },
+    {
+      "id": "closure7406",
+      "url": "https://www.taifex.com.tw/cht/11/newsDetail?newsType=1&idx=7406",
+      "sha256": "9657d786860bf4ad0f7e5e27531af0747534e4e50c8f1aef3fda5808abb17b81",
+      "observed_at": "2026-12-11T23:53:39.366372+00:00",
+      "year": 2016,
+      "kind": "special_closure",
+      "format": "html",
+      "markets": [
+        "TX",
+        "MTX",
+        "TXO"
+      ],
+      "closed_dates": [
+        "2016-09-27"
+      ],
+      "open_dates": [],
+      "stated_publication_date": "2016-09-26",
+      "historical_vintage_verified": false,
+      "review": "TAIFEX original notice body explicitly closes its centralized derivatives market; no substitution of bank, FX or TWSE notice."
+    },
+    {
+      "id": "closure7129",
+      "url": "https://www.taifex.com.tw/cht/11/newsDetail?newsType=1&idx=7129",
+      "sha256": "b76b239a0ddd547710aaec25cd89f92825783c8f10ea1ca614caebec9ee5c636",
+      "observed_at": "2026-12-11T23:53:39.538774+00:00",
+      "year": 2016,
+      "kind": "special_closure",
+      "format": "html",
+      "markets": [
+        "TX",
+        "MTX",
+        "TXO"
+      ],
+      "closed_dates": [
+        "2016-07-08"
+      ],
+      "open_dates": [],
+      "stated_publication_date": "2016-07-07",
+      "historical_vintage_verified": false,
+      "review": "TAIFEX original notice body explicitly closes its centralized derivatives market; no substitution of bank, FX or TWSE notice."
     }
   ],
   "limitations": [
