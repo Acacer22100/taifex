@@ -90,7 +90,7 @@ def audit(sources,datasets,native_contract_dates,root=ROOT):
         'day_probe':probe,'market_prices_recomputed':0,'intervening_rounding_version_chain_verified':False,'all_historical_versions_certified':False,
         'limitations':['2010/12/15公告、12/16生效、2011/1/17揭示切換及1/19首個到期分欄；不以生效日錯套201012',
             '十一種契約由分鐘26筆改15秒101筆且向下取適用期貨tick；臺灣50／MSCI早已15秒，個股221筆另外列',
-            '2012原件採最接近tick，不假設2010到2012中間沒有捨入修訂；完整版本鏈仍未驗',
+            '2012原件採最接近tick；另已補2011/5/18向下改最接近修訂，不能因此認證全部中間版本鏈',
             '一日官方歷史回傳與獨立收盤已保存；不是當年封存原版或歷史可知時間的獨立認證',
             '歷史tick原件仍缺，故價格復算0；不以當前1點、官方結果反推tick或分鐘OHLC替代',
             '單日資料不外推2012／2014或其他商品；原13項、前瞻、即時深度及實際成交門檻不變']}

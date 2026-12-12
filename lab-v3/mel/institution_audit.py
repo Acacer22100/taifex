@@ -5,7 +5,7 @@ from collections import Counter
 from .core import ROOT,now,num,write_json
 from .calendar import Calendar,calendar_row_is_closed
 
-VERSION='institution-coverage-audit-v7'
+VERSION='institution-coverage-audit-v8'
 
 def calendar_check(year,rows,actual_dates):
     actual=sorted(d for d in set(actual_dates) if d.startswith(str(year)))
@@ -103,6 +103,7 @@ def run(ledger,datasets,frames,at=None):
     from .index_sampling_history import audit as sampling_audit
     from .market_interruption_history import audit as interruption_audit
     from .sampling_transition_history import audit as transition_audit
+    from .settlement_rounding_history import audit as rounding_audit
     result={'version':VERSION,'at':at,'calendar_matrix':matrix,'futures_calendar_matrix':future_matrix,'product_versions':versions,'observed_fees_and_taxes':taxes,
       'planned_calendar_audit':planned_calendar_audit(reviewed,future_dates),
       'settlement_reform_2008':settlement_reform_2008(reviewed,datasets,future_dates,native_contract_dates),
@@ -110,6 +111,7 @@ def run(ledger,datasets,frames,at=None):
       'index_sampling_history':sampling_audit(reviewed,datasets,native_contract_dates),
       'market_interruption_history':interruption_audit(reviewed),
       'sampling_transition_history':transition_audit(reviewed,datasets,native_contract_dates),
+      'settlement_rounding_history':rounding_audit(reviewed),
       'reviewed_history_sources':reviewed,'reviewed_history_errors':evidence_errors,
       'settlement_date_summary':summary,'settlement_rows_checked':len(settlements),
       'settlement_difference_sample':[r for r in settlements if r['status']=='historical_rule_or_calendar_difference'][:30],

@@ -86,7 +86,7 @@ def audit(sources,datasets,native_contract_dates):
             'attachment_source_id':attachment['id'] if attachment else None,'full_attachment_verified':False,'is_closure_evidence':False} if lead else None,
         'price_recalculation_certified':False,'all_historical_versions_certified':False,
         'limitations':['日期核對不是價格復算；缺2012／2014實際時間戳指數流、延後收盤事件與當時tick實證',
-            '2012來源證實固定15秒及延後收盤；另已保存2010／2011分鐘改15秒且向下取整原件，兩快照間捨入修訂鏈仍未驗',
+            '2012來源證實固定15秒及延後收盤；已補2011/5/18由向下改最接近版本，全部歷史版本鏈仍未驗',
             '2014改每次發布取樣，當時公告由15秒改10秒；5秒只是後續預計，不倒填到2月',
             '正常取樣13:00不含至13:25含，再加明確官方收盤指數；延後收盤只按原件處理最後收盤觀測，不用分鐘OHLC近似',
             '2012／2014為最接近適用期貨tick、中點向上；股票契約60分鐘窗口及其他商品不在本批認證範圍',

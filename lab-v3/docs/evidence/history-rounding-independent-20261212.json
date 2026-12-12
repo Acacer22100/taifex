@@ -1,0 +1,40 @@
+{
+  "computed_at": "2026-12-12T04:53:10.431935+00:00",
+  "locked_at": "2026-12-12T04:52:25.990838+00:00",
+  "lock_sha256": "5bd06a19b51d83ae15bb7cf6ec4496f4ca5efd359bd7aa9bea432df3bf281060",
+  "samples_sha256": "ce9a161c2544831d9d71e80686b424bc90786e9733d121789df8121463e5b5c2",
+  "sample_count": 101,
+  "sum": "902348.61",
+  "decimal_precision": 80,
+  "mean_decimal": "8934.1446534653465346534653465346534653465346534653465346534653465346534653465347",
+  "exact_mean_numerator": 90234861,
+  "exact_mean_denominator": 10100,
+  "independent_integer_quotient": 8934,
+  "independent_integer_remainder": 1461,
+  "independent_integer_rounded": 8934,
+  "decimal_integer_agree": true,
+  "checks": [
+    {
+      "product": "TX",
+      "date": "2011-05-18",
+      "official": "8934.0",
+      "computed": "8934",
+      "signed_difference": "0.0",
+      "matches": true
+    },
+    {
+      "product": "TXO",
+      "date": "2011-05-18",
+      "official": "8934.0",
+      "computed": "8934",
+      "signed_difference": "0.0",
+      "matches": true
+    }
+  ],
+  "unique_market_days": 1,
+  "product_checks": 2,
+  "all_match": true,
+  "full_historical_certified": false,
+  "historical_publication_vintage_verified": false,
+  "no_parameter_tuning": true
+}

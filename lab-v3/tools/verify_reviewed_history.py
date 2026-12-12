@@ -10,6 +10,7 @@ from mel.historical_costs import boundary_audit
 from mel.index_sampling_history import audit as sampling_audit
 from mel.market_interruption_history import audit as interruption_audit
 from mel.sampling_transition_history import audit as transition_audit
+from mel.settlement_rounding_history import audit as rounding_audit
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -51,6 +52,7 @@ def main():
     out['index_sampling_history']=sampling_audit(sources,settlement_datasets,native_contract_dates)
     out['market_interruption_history']=interruption_audit(sources)
     out['sampling_transition_history']=transition_audit(sources,settlement_datasets,native_contract_dates)
+    out['settlement_rounding_history']=rounding_audit(sources)
     args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf8')
     print(json.dumps({'source_count':len(sources),'comparisons':len(results),'matched':sum(r['after']['status']=='observed_date_range_matches' for r in results),'full_historical_audit_passed':False}))
 

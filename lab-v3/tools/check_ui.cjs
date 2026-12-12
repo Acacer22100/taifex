@@ -11,6 +11,8 @@ assert.ok(!node('#main').innerHTML.includes('undefined'));
 // A passing test job alone did not catch missing concurrently published inputs.
 // This release check ties the actual public payload to all reviewed inputs.
 const reviewed=JSON.parse(fs.readFileSync(root+'/config/reviewed-history.json','utf8')).sources;
+assert.equal(reviewed.filter(x=>x.official_source===false).length,1,'derived sample lock must not be counted as official original');
+assert.ok(node('#main').innerHTML.includes('份研究鎖定輸入'));
 assert.equal(data.institution_audit.reviewed_history_errors?.length,0,'published reviewed-history artifacts must have no errors');
 assert.deepEqual(data.institution_audit.reviewed_history_sources.map(x=>x.id).sort(),reviewed.map(x=>x.id).sort(),'published payload must contain every registered reviewed source');
 for(const entry of reviewed)assert.ok(node('#main').innerHTML.includes(entry.id),'rendered historical source '+entry.id);
@@ -30,6 +32,12 @@ assert.equal(data.institution_audit.index_sampling_history?.later_revision_lead?
 assert.equal(data.institution_audit.index_sampling_history?.later_revision_lead?.domestic_formula_comparison_verified,true);
 for(const text of ['2012／2014 指數取樣版本','未倒填5秒','201402W4','2019 法令修訂線索'])assert.ok(node('#main').innerHTML.includes(text));
 const interruptions=data.institution_audit.market_interruption_history;
+const rounding=data.institution_audit.settlement_rounding_history;
+assert.equal(rounding.status,'single_date_matches');assert.equal(rounding.unique_market_dates_recomputed,1);assert.equal(rounding.unique_market_dates_matched,1);
+assert.equal(rounding.product_result_checks,2);assert.equal(rounding.sample_count,101);assert.equal(rounding.sum,'902348.61');assert.equal(rounding.integer_rounded,8934);
+assert.ok(rounding.checks.every(x=>x.computed==='8934'&&Number(x.official)===8934&&x.matches));assert.equal(rounding.MTX_recomputed,false);
+assert.equal(rounding.full_historical_price_certified,false);assert.equal(rounding.actual_case_discriminates_floor_vs_nearest,false);
+for(const text of ['2011年5月取位修訂與單日研究復算','2011-05-04','2011-05-18','不能由相符反推修訂版本'])assert.ok(node('#main').innerHTML.includes(text));
 const transition=data.institution_audit.sampling_transition_history;
 assert.equal(transition.rule_evidence_complete,true);assert.equal(transition.contract_dates_matched,6);assert.equal(transition.native_last_days_matched,4);
 assert.equal(transition.day_probe.timestamp_rows_obtained,1081);assert.equal(transition.day_probe.eligible_regular_rows,100);assert.equal(transition.day_probe.closing_rows,1);
