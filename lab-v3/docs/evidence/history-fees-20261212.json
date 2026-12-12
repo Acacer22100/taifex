@@ -1,0 +1,235 @@
+{
+  "at": "2026-12-12T09:23:26.590256+08:00",
+  "scope": "A3f partial / A3g limited passed / A3h partial; original13 still open",
+  "deployment": {
+    "first_source_commit": "b0a18b4f00d3195d73e115685c397fbc2727f74b",
+    "final_source_commit": "aebd83feaf292e54a5086439a3dcb4219d6735eb",
+    "canonical_data_commit": "2d668de74996c527a527d39b4bcb6aa01cb3c988",
+    "first_cloud_run": 48910235053,
+    "first_cloud_tests": 173,
+    "final_cloud_run": 48911125901,
+    "final_cloud_job": 150426470527,
+    "final_cloud_tests": 174,
+    "pages_run": 48911912125,
+    "private": {
+      "version": 14,
+      "source_commit": "2292a885aaeafac604c5bf5cab906c72bb658e80",
+      "deployment_id": "appgdep_6b1ca19909248191a6291a18c7c5b7a4",
+      "version_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41~appgver_feb682ea3d8c8191b1c0dae04fcf74d2",
+      "status": "succeeded",
+      "url": "https://market-evolution-lab-chris-v3.jacky999254.chatgpt.site",
+      "audience": {
+        "mode": "custom",
+        "owners": 1,
+        "users": 1,
+        "groups": 0,
+        "external": 0
+      }
+    }
+  },
+  "invariants": {
+    "canonical_data_commit": "2d668de74996c527a527d39b4bcb6aa01cb3c988",
+    "all_30_prior_formal_forecasts_exact": true,
+    "prior_18039_event_prefix_unchanged": true,
+    "ledger_integrity": {
+      "events": 18281,
+      "head": "eec2bfc9470788c9f95150199ed190c8492d942503a70ca773740d51ebf7c642",
+      "integrity": "ok",
+      "tamper_resistance": "local hash chain; privileged operators can rewrite; external checkpoint recommended"
+    },
+    "reviewed_sources": 44,
+    "reviewed_artifact_errors": 0,
+    "futures_product_year_ranges": 33,
+    "matched_futures_ranges": 31,
+    "unresolved_future_ranges": [
+      {
+        "product": "TX",
+        "year": 2012,
+        "calendar_only_dates": [
+          "2012-08-02"
+        ]
+      },
+      {
+        "product": "MTX",
+        "year": 2012,
+        "calendar_only_dates": [
+          "2012-08-02"
+        ]
+      }
+    ],
+    "new_calendar_day_counts": {
+      "2012": 250,
+      "2013": 246,
+      "2014": 248
+    },
+    "fee_observed_trade_rows": 4,
+    "independent_fee_components": 12,
+    "tax_versions": 5,
+    "original_2008_2013_tax_approvals_obtained": false,
+    "full_historical_costs_certified": false,
+    "full_historical_audit_passed": false,
+    "prior_zero_iv_and_greeks_unchanged": true,
+    "prior_settlement_boundary_dates_still_matched": 6,
+    "audit_days": 32,
+    "audit_series": 211209,
+    "unpriced_cases": 12,
+    "live_trading": false,
+    "vix_date": "2026-12-11",
+    "vix_value": 42.69
+  },
+  "public_http": {
+    "canonical_data_commit": "2d668de74996c527a527d39b4bcb6aa01cb3c988",
+    "checks": [
+      {
+        "path": "data/public.json",
+        "http": 200,
+        "sha256": "ea79ff9e5c9e416a41397980ed30d9d76eb50f27704ac25c492dc5a4f01b8126",
+        "matches_canonical": true
+      },
+      {
+        "path": "data/public.js",
+        "http": 200,
+        "sha256": "a9d772fe60eca01e4d8e4ba622c712926a419b0b07cb94c6b5fe9f7b86aea3a8",
+        "matches_canonical": true
+      },
+      {
+        "path": "engineering.js",
+        "http": 200,
+        "sha256": "5740e56f5ea34cfde9203dfcffa64d20192289bff4a3546083810c2b4534d8e8",
+        "matches_canonical": true
+      },
+      {
+        "path": "app.js",
+        "http": 200,
+        "sha256": "03ebb250f836a5b3fe629412d0509c559b147a479f4a79c8c02785a7f76b762d",
+        "matches_canonical": true
+      },
+      {
+        "path": "index.html",
+        "http": 200,
+        "sha256": "14b0b14d12e749ea2983e3d06b069d46e9a8085066089bf228027067b09282d5",
+        "matches_canonical": true
+      }
+    ],
+    "all_match": true,
+    "browser_visual_verified": false
+  },
+  "private_http": {
+    "checks": [
+      {
+        "path": "data/public.json",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "ea79ff9e5c9e416a41397980ed30d9d76eb50f27704ac25c492dc5a4f01b8126",
+        "matches_canonical": true
+      },
+      {
+        "path": "data/public.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "a9d772fe60eca01e4d8e4ba622c712926a419b0b07cb94c6b5fe9f7b86aea3a8",
+        "matches_canonical": true
+      },
+      {
+        "path": "engineering.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "5740e56f5ea34cfde9203dfcffa64d20192289bff4a3546083810c2b4534d8e8",
+        "matches_canonical": true
+      },
+      {
+        "path": "app.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "03ebb250f836a5b3fe629412d0509c559b147a479f4a79c8c02785a7f76b762d",
+        "matches_canonical": true
+      }
+    ],
+    "all_canonical_bytes_match": true,
+    "summary": {
+      "base_date": "2026-12-11",
+      "vix_date": "2026-12-11",
+      "vix_value": 42.69,
+      "full_audit_days": 32,
+      "source_pending": 0,
+      "rate_iv_rows": 374,
+      "integrity": "ok",
+      "live_trading": false,
+      "factor_version": "ten-domains-v4",
+      "native_rv_factor": 0.00020657461439137396,
+      "reviewed_sources": 44,
+      "reviewed_errors": 0,
+      "reform_settlement_dates_matched": 6,
+      "native_last_trade_dates_matched": 4,
+      "fee_boundary_observed_trades": 4,
+      "fee_components_supported": 12,
+      "full_historical_costs_certified": false
+    },
+    "browser_visual_verified": false
+  },
+  "private_index": {
+    "checks": [
+      {
+        "path": "index.html",
+        "initial_http": 307,
+        "http": 200,
+        "sha256": "66b72b26178223d4807061f2bcb5a9195aff087a40794436a99792906d6100b4",
+        "matches_canonical": false
+      }
+    ],
+    "all_canonical_bytes_match": false,
+    "summary": {
+      "page_title": "Market Evolution Lab｜量化研究實驗室",
+      "critical_markers": {
+        "id=\"main\"": true,
+        "data/public.js?v=20261212-history-r6": true,
+        "engineering.js?v=20261212-history-r6": true,
+        "app.js?v=20261212-history-r6": true
+      },
+      "canonical_text_retained_fraction": 1.0,
+      "html_bytes": 2716,
+      "canonical_html_bytes": 1595
+    },
+    "browser_visual_verified": false
+  },
+  "local_tests": 174,
+  "cloud_tests": 174,
+  "raw_originals_added": 12,
+  "source_artifacts_protected": "config/reference-evidence",
+  "newly_accepted_items": [
+    "A3g"
+  ],
+  "partially_verified_items": [
+    "A3f",
+    "A3h"
+  ],
+  "original_13_core_items_unchecked": true,
+  "browser_visual_verified": false,
+  "full_project_accepted": false,
+  "no_schedule_or_request_cap_changes": true,
+  "no_policy_or_forecast_rewrites": true,
+  "readonly_replay": "docs/evidence/history-fees-local-20261212.json",
+  "color_replay": "docs/evidence/history-fees-colors-20261212.json",
+  "source_findings": [
+    "2012/2013/2014 color/layout independently reviewed;2012 weekly triangle text initially produced362cells and was rejected until366exactcells recovered.",
+    "2013 original idx4888 found by closure keyword; its title omitted typhoon, explaining initial miss. Official201308settlement date2013-08-22,value7813 retained,not independently repriced.",
+    "2012 Aug2 original still missing after typhoon/closure/no-keyword bounded archive queries and public source search; no assertion it cannot be recovered.",
+    "2018 gazette PDF timed out; exact official gazette HTML equivalent obtained. TTC endpoint was empty JS shell and rejected.",
+    "Government tax manual relevant PDF9/printed8; FSC tax account PDF12/printed52. Manual colophon104.8 independently confirms2015 publication year.",
+    "43-source173-test deployment succeeded first; final44-source174-test run required separately after additional closure original.",
+    "Private host root adds platform markup; exact data/scripts and100percentcanonicaltext/r6markers verified. This is not browser visual."
+  ],
+  "remaining": {
+    "annual_sources": "2006-2011 original calendars still to recover; reference/vintage completeness remains unknown",
+    "futures_closure_original": "2012-08-02 TAIFEX original; two TX/MTX range differences retained",
+    "twse_closure_originals": "2012/2013/2014/2015/2016/2019 date differences remain market-specific; TAIFEX proof not reused",
+    "tax_approvals": "2008-10-02 approval and2013-03-28院臺財字1020017890 originals missing",
+    "other_costs": "historical product multiplier/tax rounding/options-premium and delivery tax/broker commission/complete legal succession not certified",
+    "unchanged_gaps": "12 unpriced cases,4 company effective coefficients,real synchronous quotes/depth/fills,mature200-origin forward evidence,browser visual"
+  },
+  "next_checks": {
+    "existing_2026_12_14_batches": "06:20/16:20/18:20 Asia/Taipei; assess only afterward",
+    "readiness_deadlines": "06:40/16:40/18:40; website visibility separately; manual push not scheduled timeliness evidence",
+    "forecast_targets": "2026-12-14 /2026-12-18 /2027-01-12; no synthetic samples or promotions"
+  }
+}
