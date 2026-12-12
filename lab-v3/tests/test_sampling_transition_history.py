@@ -21,6 +21,9 @@ def test_announcement_effective_rollout_and_first_expiry_are_four_distinct_dates
     d=r['definition'];assert d['affected_contract_count']==11 and d['expected_samples']==101 and d['stock_sample_count']==221
     assert len(d['already_15_second'])==3 and d['rounding']=='floor_to_applicable_futures_tick'
     assert not r['intervening_rounding_version_chain_verified']
+    specs={s['id']:s for s in sources()}
+    assert specs['sampling2011_taifex_rollout']['first_expiry_date']=='2011-01-19'
+    assert 'first_expiry_date' not in specs['sampling2011_twse_annual']
 
 
 def test_december_before_january_after_has_six_dates_but_only_four_native_future_days():
