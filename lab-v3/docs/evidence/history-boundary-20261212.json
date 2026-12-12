@@ -1,0 +1,211 @@
+{
+  "at": "2026-12-12T08:13:38.162931+08:00",
+  "scope": "A3d/A3e limited acceptance only",
+  "deployment": {
+    "source_commit": "adea60686e54098cc0ae847eb173b00066a15f39",
+    "canonical_data_commit": "66a4f5fbc16f27c170652cf7e20c3092ba0f4008",
+    "cloud_run": 48902593017,
+    "cloud_job": 150397163819,
+    "cloud_tests": 168,
+    "pages_run": 48903458254,
+    "private": {
+      "version": 13,
+      "source_commit": "9ccaeab2506ba44f6166641fb81233531d1aa46a",
+      "deployment_id": "appgdep_6b1c90f44df48191a40b6769338dfdff",
+      "version_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41~appgver_bdca179c65f08191a592d9ef06185416",
+      "status": "succeeded",
+      "url": "https://market-evolution-lab-chris-v3.jacky999254.chatgpt.site",
+      "audience": {
+        "access_mode": "custom",
+        "users": 1,
+        "owners": 1,
+        "groups": 0,
+        "external": 0
+      }
+    },
+    "browser_visual_verified": false
+  },
+  "invariants": {
+    "canonical_data_commit": "66a4f5fbc16f27c170652cf7e20c3092ba0f4008",
+    "all_30_prior_formal_forecasts_exact": true,
+    "prior_17888_event_prefix_unchanged": true,
+    "ledger_integrity": {
+      "events": 18039,
+      "head": "fb403589b6d784bb129ce54b86e92bd563351dd4d6ceab5d7c9b7bfea82d1c84",
+      "integrity": "ok",
+      "tamper_resistance": "local hash chain; privileged operators can rewrite; external checkpoint recommended"
+    },
+    "reviewed_sources": 32,
+    "reviewed_artifact_errors": 0,
+    "observed_futures_product_year_ranges_matched": 27,
+    "new_annual_tx_mtx_ranges": 4,
+    "new_annual_day_counts_each": 244,
+    "reform_boundary_dates_matched": 6,
+    "native_last_trade_dates_matched": 4,
+    "unresolved_twse_calendar_dates": {
+      "2015": [
+        "2015-07-10",
+        "2015-09-29"
+      ],
+      "2016": [
+        "2016-07-08",
+        "2016-09-27",
+        "2016-09-28"
+      ],
+      "2019": [
+        "2019-08-09",
+        "2019-09-30"
+      ]
+    },
+    "historical_price_recalculation_certified": false,
+    "full_historical_audit_passed": false,
+    "prior_zero_rate_fields_unchanged": true,
+    "audit_days": 32,
+    "audit_series": 211209,
+    "unpriced_review_cases": 12,
+    "live_trading": false,
+    "vix_date": "2026-12-11",
+    "vix_value": 42.69
+  },
+  "public_http": {
+    "canonical_data_commit": "66a4f5fbc16f27c170652cf7e20c3092ba0f4008",
+    "checks": [
+      {
+        "path": "data/public.json",
+        "http": 200,
+        "sha256": "cef9c6963df458b5e371ae51ee0eba6d90aa6205740f66a98bb1815360138fee",
+        "matches_canonical": true
+      },
+      {
+        "path": "data/public.js",
+        "http": 200,
+        "sha256": "6221461db6f44845d03b4cd0ce4f401ef2b2527351b3bea7659f13c905f69f04",
+        "matches_canonical": true
+      },
+      {
+        "path": "engineering.js",
+        "http": 200,
+        "sha256": "c2185e4be94b96414e6dee4735f043509d49e2bf132398c87a6df4763e82c488",
+        "matches_canonical": true
+      },
+      {
+        "path": "app.js",
+        "http": 200,
+        "sha256": "03ebb250f836a5b3fe629412d0509c559b147a479f4a79c8c02785a7f76b762d",
+        "matches_canonical": true
+      },
+      {
+        "path": "index.html",
+        "http": 200,
+        "sha256": "5756182c7d861f30cb90e4a2789efc6d830b26374d354a212fb610c3cea568df",
+        "matches_canonical": true
+      }
+    ],
+    "all_match": true,
+    "browser_visual_verified": false
+  },
+  "private_http": {
+    "checks": [
+      {
+        "path": "data/public.json",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "cef9c6963df458b5e371ae51ee0eba6d90aa6205740f66a98bb1815360138fee",
+        "matches_canonical": true
+      },
+      {
+        "path": "data/public.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "6221461db6f44845d03b4cd0ce4f401ef2b2527351b3bea7659f13c905f69f04",
+        "matches_canonical": true
+      },
+      {
+        "path": "engineering.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "c2185e4be94b96414e6dee4735f043509d49e2bf132398c87a6df4763e82c488",
+        "matches_canonical": true
+      },
+      {
+        "path": "app.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "03ebb250f836a5b3fe629412d0509c559b147a479f4a79c8c02785a7f76b762d",
+        "matches_canonical": true
+      }
+    ],
+    "all_canonical_bytes_match": true,
+    "summary": {
+      "base_date": "2026-12-11",
+      "vix_date": "2026-12-11",
+      "vix_value": 42.69,
+      "full_audit_days": 32,
+      "source_pending": 0,
+      "rate_iv_rows": 374,
+      "integrity": "ok",
+      "live_trading": false,
+      "factor_version": "ten-domains-v4",
+      "native_rv_factor": 0.00020657461439137396,
+      "reviewed_sources": 32,
+      "reviewed_errors": 0,
+      "reform_settlement_dates_matched": 6,
+      "native_last_trade_dates_matched": 4
+    },
+    "browser_visual_verified": false
+  },
+  "private_index": {
+    "checks": [
+      {
+        "path": "index.html",
+        "initial_http": 307,
+        "http": 200,
+        "sha256": "12d1fac8753400d80836337f56ba25dd7045ed8c20fdebfeffb1c4c2db2b4b29",
+        "matches_canonical": false
+      }
+    ],
+    "all_canonical_bytes_match": false,
+    "summary": {
+      "page_title": "Market Evolution Lab｜量化研究實驗室",
+      "critical_markers": {
+        "id=\"main\"": true,
+        "data/public.js?v=20261212-history-r5": true,
+        "engineering.js?v=20261212-history-r5": true,
+        "app.js?v=20261212-history-r5": true
+      },
+      "canonical_text_retained_fraction": 1.0,
+      "html_bytes": 2716,
+      "canonical_html_bytes": 1595
+    },
+    "browser_visual_verified": false
+  },
+  "browser_visual_verified": false,
+  "full_project_accepted": false,
+  "original_13_core_items_unchecked": true,
+  "newly_accepted_items": [
+    "A3d",
+    "A3e"
+  ],
+  "local_tests": 168,
+  "cloud_tests": 168,
+  "source_artifacts_protected": "config/reference-evidence",
+  "readonly_replay": "docs/evidence/history-boundary-local-20261212.json",
+  "calendar_color_replay": "tools/verify_calendar_colors.py",
+  "raw_originals_added": 10,
+  "no_schedule_or_request_cap_changes": true,
+  "no_policy_or_forecast_rewrites": true,
+  "next_checks": {
+    "existing_batches": "2026-12-14 06:20/16:20/18:20 Asia/Taipei",
+    "readiness_deadlines": "06:40/16:40/18:40; inspect only after each batch",
+    "website_visibility": "record separately from readiness; not established by manual rerun",
+    "maturity": "T+1/T+5/T+20 target dates 2026-12-14/2026-12-18/2027-01-12; at least 200 effective origins remains required",
+    "history": "2006-2014 annual sources; missing TWSE closure originals 2015/2016/2019; historical product/fee/tax versions and independently recomputed 2008 final settlement values"
+  },
+  "notes": [
+    "Early Pages HTTP was stale while deployment pending; final normal URLs all match canonical bytes.",
+    "Private host redirects index.html to root and injects hosting markup; all canonical text retained, r5 critical markers present. No assertion of byte identity for hosted root HTML.",
+    "Native private terminal success is sufficient publication proof; HTTP checks are content evidence, not browser visual.",
+    "Local Git ownership mismatch fixed with exact-checkout process-scoped safe.directory; no global configuration change.",
+    "First final invariant command ran before ledger restore finished and failed its expected-commit guard; rerun after restore succeeded."
+  ]
+}
