@@ -1,0 +1,242 @@
+{
+  "at": "2026-12-12T11:22:46.109112+08:00",
+  "scope": "A3k interruption snapshot regression; A3l limited domestic formula comparison",
+  "deployment": {
+    "source_commit": "5f69a84bad12bbcda8fc2d53e04c3922188df234",
+    "canonical_data_commit": "111addd74b6a4e37026f1dcf931a81db606cd634",
+    "cloud_run": 48923561662,
+    "cloud_job": 150468386280,
+    "cloud_tests": 193,
+    "pages_run": 48924228816,
+    "private": {
+      "version": 16,
+      "source_commit": "0ec1513dc2747584fc4ace2b7c2c48a928cfa199",
+      "deployment_id": "appgdep_6b1cbd9dfb1081919d85284262c78654",
+      "version_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41~appgver_ce7b49ce69cc81919e0e35803fad6bd2",
+      "status": "succeeded",
+      "url": "https://market-evolution-lab-chris-v3.jacky999254.chatgpt.site",
+      "audience": {
+        "mode": "custom",
+        "owners": 1,
+        "users": 1,
+        "groups": 0,
+        "external": 0
+      }
+    }
+  },
+  "invariants": {
+    "canonical_data_commit": "111addd74b6a4e37026f1dcf931a81db606cd634",
+    "all_30_prior_formal_forecasts_exact": true,
+    "prior_18403_event_prefix_unchanged": true,
+    "ledger_integrity": {
+      "events": 18525,
+      "head": "5da5c9ce95fd074a8e069d10ac6e0f414ac41e1468e72cf713d6e8f81400c945",
+      "integrity": "ok",
+      "tamper_resistance": "local hash chain; privileged operators can rewrite; external checkpoint recommended"
+    },
+    "reviewed_sources": 54,
+    "reviewed_artifact_errors": 0,
+    "calendar_comparisons": 48,
+    "calendar_matched": 40,
+    "futures_ranges": 33,
+    "futures_ranges_matched": 31,
+    "unresolved_future_closure": "2012-08-02 TX/MTX; no imputation",
+    "sampling_contract_dates_matched": 12,
+    "sampling_native_last_days_matched": 8,
+    "actual_index_timestamp_rows_obtained": 0,
+    "sampling_prices_recomputed": 0,
+    "price_recalculation_certified": false,
+    "later2019_attachment_verified": false,
+    "prior2008_date_checks_preserved": 6,
+    "prior_fee_boundary_trades_preserved": 4,
+    "prior_fee_components_preserved": 12,
+    "tax_approval_originals_still_missing": true,
+    "audit_days": 32,
+    "audit_series": 211209,
+    "unpriced_cases": 12,
+    "prior_zero_iv_greeks_unchanged": true,
+    "full_historical_audit_passed": false,
+    "live_trading": false,
+    "vix_date": "2026-12-11",
+    "vix_value": 42.69,
+    "observed_outage_cases": 0,
+    "market_prices_recomputed": 0,
+    "synthetic_boundary_cases": 2,
+    "domestic_clauses_reviewed": 8,
+    "domestic_clauses_match": true,
+    "full2019_attachment_verified": false,
+    "immediate_pre2019_version_verified": false,
+    "nifty2016_effective_date_verified": false,
+    "later2019_attachment_obtained": true
+  },
+  "local_tests": 193,
+  "cloud_tests": 193,
+  "raw_originals_added": 6,
+  "source_count": 54,
+  "readonly_replay_events": 18403,
+  "newly_accepted_items": [
+    "A3k",
+    "A3l"
+  ],
+  "still_partial_items": [
+    "A3f",
+    "A3h"
+  ],
+  "original_13_core_items_unchecked": true,
+  "public_http": {
+    "canonical_commit": "111addd74b6a4e37026f1dcf931a81db606cd634",
+    "checks": [
+      {
+        "path": "index.html",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/index.html",
+        "http": 200,
+        "sha256": "2134f642e13ae31d617e33b5ba20e51538c985e994f00bd47ff6427d7c67ad91",
+        "matches_canonical": true
+      },
+      {
+        "path": "data/public.json",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/data/public.json",
+        "http": 200,
+        "sha256": "807f969ebcad75a7926521ab7c8eb6d7d1db42d60a2358d791a4f61cef68534b",
+        "matches_canonical": true
+      },
+      {
+        "path": "data/public.js",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/data/public.js",
+        "http": 200,
+        "sha256": "94368291b80659c1c22223ebadfb1932b0c67abf3962143f105217e068a1410e",
+        "matches_canonical": true
+      },
+      {
+        "path": "engineering.js",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/engineering.js",
+        "http": 200,
+        "sha256": "74017f6d564881a70df09a61ed23b97171f4487c9476da65d6b3bfabb26da9fd",
+        "matches_canonical": true
+      },
+      {
+        "path": "app.js",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/app.js",
+        "http": 200,
+        "sha256": "03ebb250f836a5b3fe629412d0509c559b147a479f4a79c8c02785a7f76b762d",
+        "matches_canonical": true
+      }
+    ],
+    "all_match": true,
+    "browser_visual_verified": false
+  },
+  "private_http": {
+    "checks": [
+      {
+        "path": "data/public.json",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "807f969ebcad75a7926521ab7c8eb6d7d1db42d60a2358d791a4f61cef68534b",
+        "matches_canonical": true
+      },
+      {
+        "path": "data/public.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "94368291b80659c1c22223ebadfb1932b0c67abf3962143f105217e068a1410e",
+        "matches_canonical": true
+      },
+      {
+        "path": "engineering.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "74017f6d564881a70df09a61ed23b97171f4487c9476da65d6b3bfabb26da9fd",
+        "matches_canonical": true
+      },
+      {
+        "path": "app.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "03ebb250f836a5b3fe629412d0509c559b147a479f4a79c8c02785a7f76b762d",
+        "matches_canonical": true
+      }
+    ],
+    "all_canonical_bytes_match": true,
+    "summary": {
+      "base_date": "2026-12-11",
+      "vix_date": "2026-12-11",
+      "vix_value": 42.69,
+      "full_audit_days": 32,
+      "source_pending": 0,
+      "rate_iv_rows": 374,
+      "integrity": "ok",
+      "live_trading": false,
+      "factor_version": "ten-domains-v4",
+      "native_rv_factor": 0.00020657461439137396,
+      "reviewed_sources": 54,
+      "reviewed_errors": 0,
+      "reform_settlement_dates_matched": 6,
+      "native_last_trade_dates_matched": 4,
+      "fee_boundary_observed_trades": 4,
+      "fee_components_supported": 12,
+      "full_historical_costs_certified": false,
+      "sampling_contract_dates_matched": 12,
+      "sampling_native_last_days_matched": 8,
+      "observed_outage_cases": 0,
+      "domestic_clauses_match": true,
+      "sampling_price_recalculation_certified": false
+    },
+    "browser_visual_verified": false
+  },
+  "private_index": {
+    "checks": [
+      {
+        "path": "index.html",
+        "initial_http": 307,
+        "http": 200,
+        "sha256": "c20af98c9e8a58635518d512bc838ab480c1422fbc1e84b10f83a6656600ff4c",
+        "matches_canonical": false
+      }
+    ],
+    "all_canonical_bytes_match": false,
+    "summary": {
+      "page_title": "Market Evolution Lab｜量化研究實驗室",
+      "critical_markers": {
+        "id=\"main\"": true,
+        "data/public.js?v=20261212-history-r8": true,
+        "engineering.js?v=20261212-history-r8": true,
+        "app.js?v=20261212-history-r8": true
+      },
+      "canonical_text_retained_fraction": 1.0,
+      "html_bytes": 2709,
+      "canonical_html_bytes": 1595
+    },
+    "browser_visual_verified": false
+  },
+  "browser_visual_verified": false,
+  "full_project_accepted": false,
+  "source_artifacts_protected": "config/reference-evidence",
+  "readonly_replay": "docs/evidence/history-outage-local-18403-20261212.json",
+  "no_schedule_or_request_cap_changes": true,
+  "no_policy_or_forecast_rewrites": true,
+  "findings": [
+    "2015-08-31 is announced amendment; relevant implementation separately announced. Other immediate settlement-procedure provisions are outside this batch.",
+    "2015-10-23 original confirms system rules2015-12-21 versus specified stock material-information provisions2016-01-15; not a single effective date.",
+    "Underlying TWSE/TPEX system failures differ from TAIFEX own failure,stock-specific suspensions and typhoon closure. Regression scope TWSE-linkedTX/MTX/TXO only.",
+    "Actual underlying899sec defers,900sec keepsdate; synthetic only. Trading intervals exclude halt gaps; no invented ticks,OHLC substitution or301 padding. Explicit normal cap and anchor required; exact long-window left endpoint rejected pending proof.",
+    "2016 formulaPDF8-9 versus2019PDF13-14 manually reviewed across8numeric clauses. Metadata consistency is not independent OCR verification. Domestic legal-basis and foreign product lists differ; cannot date all cross-snapshot changes to2019.",
+    "2016-09-29 Nifty amendment effective date separately announced and still unverified. Full2019attachment,immediately prior version,and intervening version chain remain uncertified.",
+    "2019-01-31 law attachment effective2019-09-30 is not TWSE typhoon closure original.",
+    "Initial local replay referenced18281-event older snapshot; corrected before acceptance to18403-event canonical baseline. Corrected replay is the linked evidence; no official ledger was modified.",
+    "0actualoutage/stockhaltcases,0timestampedindexrows,0marketpricerecomputations. No synthetic ledger,training,price audit or forward samples.",
+    "193local/cloudtests;54hash-lockedoriginals with0errors; calendar48/40,futures33/31,sampling12/8,cost4trades12components unchanged. Full audit32days211209series12unpriced remains.",
+    "Private root includes hosting markup but retains100percentcanonicaltext/r8markers. HTTP andVM are not browser visual."
+  ],
+  "remaining": {
+    "A3f": "TAIFEX2012-08-02original,2006-2011calendars,andmarket-specificTWSEoriginals",
+    "A3h": "2008/2013originaltaxapprovalletters",
+    "historical_pricing": "actualtimestampedindexstreams,completeness,historicalticks,closingdelay/outageevents; no minute approximations",
+    "version_chain": "2016Niftyeffective-dateoriginal,immediatepre2019version,otherattachmentclauses,older/latercompletehistory",
+    "other_core": "12unpricedcases,fourcompanyeffectivecoefficients,synchronousquotes/depth/actualpaperfills,200matureforwardorigins,browservisual"
+  },
+  "next_checks": {
+    "existing_2026_12_14_batches": "06:20/16:20/18:20 Asia/Taipei; assess06:40/16:40/18:40 readiness afterward only",
+    "website_visibility": "separate observation; push success does not prove scheduled multi-day timeliness",
+    "no_new_automation_or_manual_substitute": true
+  }
+}
