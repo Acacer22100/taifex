@@ -1,0 +1,373 @@
+{
+  "at": "2026-12-12T13:12:56.491934+08:00",
+  "scope": "A3n2011Mayroundingrevisionandone2011-05-18TX/TXOsharedindexresearchreplayonly",
+  "deployment": {
+    "source_commit": "bf22b8170ba7c26dbaa6ae55a640ed4087ba60c0",
+    "canonical_data_commit": "a8c6a2a24f821d4f8bd87024bc52456c384879d5",
+    "cloud_run": 48933986968,
+    "cloud_job": 150502753377,
+    "cloud_tests": 215,
+    "pages_run": 48934432579,
+    "private": {
+      "version": 18,
+      "source_commit": "14af0f3770d979ef1e78b2ca9e7fd191070700ac",
+      "deployment_id": "appgdep_6b1cd770bf108191bfbee379d0206364",
+      "version_id": "appgprj_6b16be3291ec8191b7ca04aaef9cac41~appgver_26a3ba329ef081919da535834408abf7",
+      "status": "succeeded",
+      "url": "https://market-evolution-lab-chris-v3.jacky999254.chatgpt.site",
+      "audience": {
+        "mode": "custom",
+        "owners": 1,
+        "users": 1,
+        "groups": 0,
+        "external": 0
+      }
+    }
+  },
+  "invariants": {
+    "canonical_data_commit": "a8c6a2a24f821d4f8bd87024bc52456c384879d5",
+    "all_30_prior_formal_forecasts_exact": true,
+    "prior_18765_event_prefix_unchanged": true,
+    "ledger_integrity": {
+      "events": 18886,
+      "head": "a4255488ec9c1da2acaedcb441f3f8d08bc4b2c380397428a4fd7de758624bec",
+      "integrity": "ok",
+      "tamper_resistance": "local hash chain; privileged operators can rewrite; external checkpoint recommended"
+    },
+    "reviewed_sources": 68,
+    "reviewed_artifact_errors": 0,
+    "calendar_comparisons": 48,
+    "calendar_matched": 40,
+    "futures_ranges": 33,
+    "futures_ranges_matched": 31,
+    "unresolved_future_closure": "2012-08-02 TX/MTX; no imputation",
+    "sampling_contract_dates_matched": 12,
+    "sampling_native_last_days_matched": 8,
+    "prior2012_2014_timestamp_rows_obtained": 0,
+    "january2011_timestamp_rows_obtained": 1081,
+    "prior2012_2014_sampling_prices_recomputed": 0,
+    "prior2012_2014_price_recalculation_certified": false,
+    "later2019_attachment_verified": false,
+    "prior2008_date_checks_preserved": 6,
+    "prior_fee_boundary_trades_preserved": 4,
+    "prior_fee_components_preserved": 12,
+    "tax_approval_originals_still_missing": true,
+    "audit_days": 32,
+    "audit_series": 211209,
+    "unpriced_cases": 12,
+    "prior_zero_iv_greeks_unchanged": true,
+    "full_historical_audit_passed": false,
+    "live_trading": false,
+    "vix_date": "2026-12-11",
+    "vix_value": 42.69,
+    "observed_outage_cases": 0,
+    "outage_market_prices_recomputed": 0,
+    "synthetic_boundary_cases": 2,
+    "domestic_clauses_reviewed": 8,
+    "domestic_clauses_match": true,
+    "full2019_attachment_verified": false,
+    "immediate_pre2019_version_verified": false,
+    "nifty2016_effective_date_verified": false,
+    "later2019_attachment_obtained": true,
+    "transition_contract_dates_matched": 6,
+    "transition_native_last_days_matched": 4,
+    "transition_regular_samples_obtained": 100,
+    "transition_independent_close_rows": 1,
+    "historical2011_tick_verified": false,
+    "transition_market_prices_recomputed": 0,
+    "transition_rounding_version_chain_complete": false,
+    "independent2011_close": "9086.02",
+    "official_source_artifacts": 67,
+    "derived_locked_inputs": 1,
+    "may2011_real_unique_days_recomputed": 1,
+    "may2011_real_unique_days_matched": 1,
+    "may2011_product_checks": 2,
+    "may2011_timestamp_rows_obtained": 1081,
+    "may2011_samples": 101,
+    "may2011_sum": "902348.61",
+    "may2011_mean_exact": "90234861/10100",
+    "may2011_computed": 8934,
+    "may2011_signed_differences": [
+      0,
+      0
+    ],
+    "may2011_close": "8944.84",
+    "may2011_full_history_certified": false,
+    "may2011_MTX_recomputed": false,
+    "january_tick_retroactively_certified": false,
+    "april_recomputed": false
+  },
+  "first_independent_computation": {
+    "computed_at": "2026-12-12T04:53:10.431935+00:00",
+    "locked_at": "2026-12-12T04:52:25.990838+00:00",
+    "lock_sha256": "5bd06a19b51d83ae15bb7cf6ec4496f4ca5efd359bd7aa9bea432df3bf281060",
+    "samples_sha256": "ce9a161c2544831d9d71e80686b424bc90786e9733d121789df8121463e5b5c2",
+    "sample_count": 101,
+    "sum": "902348.61",
+    "decimal_precision": 80,
+    "mean_decimal": "8934.1446534653465346534653465346534653465346534653465346534653465346534653465347",
+    "exact_mean_numerator": 90234861,
+    "exact_mean_denominator": 10100,
+    "independent_integer_quotient": 8934,
+    "independent_integer_remainder": 1461,
+    "independent_integer_rounded": 8934,
+    "decimal_integer_agree": true,
+    "checks": [
+      {
+        "product": "TX",
+        "date": "2011-05-18",
+        "official": "8934.0",
+        "computed": "8934",
+        "signed_difference": "0.0",
+        "matches": true
+      },
+      {
+        "product": "TXO",
+        "date": "2011-05-18",
+        "official": "8934.0",
+        "computed": "8934",
+        "signed_difference": "0.0",
+        "matches": true
+      }
+    ],
+    "unique_market_days": 1,
+    "product_checks": 2,
+    "all_match": true,
+    "full_historical_certified": false,
+    "historical_publication_vintage_verified": false,
+    "no_parameter_tuning": true
+  },
+  "local_tests": 215,
+  "cloud_tests": 215,
+  "new_official_originals": 6,
+  "new_derived_locked_inputs": 1,
+  "protected_evidence_files": 68,
+  "official_originals": 67,
+  "derived_locked_inputs": 1,
+  "newly_accepted_items": [
+    "A3n"
+  ],
+  "still_partial_items": [
+    "A3f",
+    "A3h"
+  ],
+  "original_13_core_items_unchecked": true,
+  "browser_visual_verified": false,
+  "full_project_accepted": false,
+  "public_http": {
+    "canonical_commit": "a8c6a2a24f821d4f8bd87024bc52456c384879d5",
+    "checks": [
+      {
+        "path": "index.html",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/index.html",
+        "http": 200,
+        "sha256": "de955b2823439b277bcaa019166598435c7bc2c3b6828f56f6093f77fdc01493",
+        "matches_canonical": true
+      },
+      {
+        "path": "data/public.json",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/data/public.json",
+        "http": 200,
+        "sha256": "9c5d4c4ec0b3badfc53aac318f69697fce16b8e537d6448fbdb53b8cada5e901",
+        "matches_canonical": true
+      },
+      {
+        "path": "data/public.js",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/data/public.js",
+        "http": 200,
+        "sha256": "3e56bc89e685403fd5edde501bcdded43d28e4549f433569e0d1b71e36c83ec3",
+        "matches_canonical": true
+      },
+      {
+        "path": "engineering.js",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/engineering.js",
+        "http": 200,
+        "sha256": "fe289c516f88a147fefec882816ff3fd5ca1e65ef3a065857d23c45a548025a9",
+        "matches_canonical": true
+      },
+      {
+        "path": "app.js",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/app.js",
+        "http": 200,
+        "sha256": "03ebb250f836a5b3fe629412d0509c559b147a479f4a79c8c02785a7f76b762d",
+        "matches_canonical": true
+      }
+    ],
+    "all_match": true,
+    "browser_visual_verified": false
+  },
+  "public_immutable_artifact_http": {
+    "canonical_commit": "a8c6a2a24f821d4f8bd87024bc52456c384879d5",
+    "checks": [
+      {
+        "path": "docs/evidence/history-rounding-samples-20110518.csv",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/docs/evidence/history-rounding-samples-20110518.csv",
+        "http": 200,
+        "sha256": "cb440f11928bccc62d585706f9479bacdc415d20c2a31210478f2d1bc87185b8",
+        "matches_canonical": true
+      },
+      {
+        "path": "docs/evidence/history-rounding-independent-20261212.json",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/docs/evidence/history-rounding-independent-20261212.json",
+        "http": 200,
+        "sha256": "468bfec46e19151e2aa982343a61a0ebf8b3e31440d8220bba511946491a1ecc",
+        "matches_canonical": true
+      },
+      {
+        "path": "docs/evidence/history-rounding-sample-lock-20110518.json",
+        "url": "https://acacer22100.github.io/taifex/lab-v3/docs/evidence/history-rounding-sample-lock-20110518.json",
+        "http": 200,
+        "sha256": "5bd06a19b51d83ae15bb7cf6ec4496f4ca5efd359bd7aa9bea432df3bf281060",
+        "matches_canonical": true
+      }
+    ],
+    "all_match": true,
+    "browser_visual_verified": false
+  },
+  "private_http": {
+    "checks": [
+      {
+        "path": "data/public.json",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "9c5d4c4ec0b3badfc53aac318f69697fce16b8e537d6448fbdb53b8cada5e901",
+        "matches_canonical": true
+      },
+      {
+        "path": "data/public.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "3e56bc89e685403fd5edde501bcdded43d28e4549f433569e0d1b71e36c83ec3",
+        "matches_canonical": true
+      },
+      {
+        "path": "engineering.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "fe289c516f88a147fefec882816ff3fd5ca1e65ef3a065857d23c45a548025a9",
+        "matches_canonical": true
+      },
+      {
+        "path": "app.js",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "03ebb250f836a5b3fe629412d0509c559b147a479f4a79c8c02785a7f76b762d",
+        "matches_canonical": true
+      },
+      {
+        "path": "docs/evidence/history-rounding-samples-20110518.csv",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "cb440f11928bccc62d585706f9479bacdc415d20c2a31210478f2d1bc87185b8",
+        "matches_canonical": true
+      },
+      {
+        "path": "docs/evidence/history-rounding-independent-20261212.json",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "468bfec46e19151e2aa982343a61a0ebf8b3e31440d8220bba511946491a1ecc",
+        "matches_canonical": true
+      },
+      {
+        "path": "docs/evidence/history-rounding-sample-lock-20110518.json",
+        "initial_http": 200,
+        "http": 200,
+        "sha256": "5bd06a19b51d83ae15bb7cf6ec4496f4ca5efd359bd7aa9bea432df3bf281060",
+        "matches_canonical": true
+      }
+    ],
+    "all_canonical_bytes_match": true,
+    "summary": {
+      "base_date": "2026-12-11",
+      "vix_date": "2026-12-11",
+      "vix_value": 42.69,
+      "full_audit_days": 32,
+      "source_pending": 0,
+      "rate_iv_rows": 374,
+      "integrity": "ok",
+      "live_trading": false,
+      "factor_version": "ten-domains-v4",
+      "native_rv_factor": 0.00020657461439137396,
+      "reviewed_sources": 68,
+      "reviewed_errors": 0,
+      "reform_settlement_dates_matched": 6,
+      "native_last_trade_dates_matched": 4,
+      "fee_boundary_observed_trades": 4,
+      "fee_components_supported": 12,
+      "full_historical_costs_certified": false,
+      "sampling_contract_dates_matched": 12,
+      "sampling_native_last_days_matched": 8,
+      "observed_outage_cases": 0,
+      "domestic_clauses_match": true,
+      "transition_contract_dates_matched": 6,
+      "transition_native_last_days_matched": 4,
+      "transition_disclosure_rows": 1081,
+      "transition_historical_tick_verified": false,
+      "transition_market_prices_recomputed": 0,
+      "rounding_unique_dates": 1,
+      "rounding_matched_dates": 1,
+      "rounding_sample_count": 101,
+      "rounding_computed": 8934,
+      "rounding_full_history_certified": false,
+      "sampling_price_recalculation_certified": false
+    },
+    "browser_visual_verified": false
+  },
+  "private_index": {
+    "checks": [
+      {
+        "path": "index.html",
+        "initial_http": 307,
+        "http": 200,
+        "sha256": "38e8c7eb49f87270d28e954dfeb60ece1d1435a531cf4db44180abf88f6697d8",
+        "matches_canonical": false
+      }
+    ],
+    "all_canonical_bytes_match": false,
+    "summary": {
+      "page_title": "Market Evolution Lab｜量化研究實驗室",
+      "critical_markers": {
+        "id=\"main\"": true,
+        "data/public.js?v=20261212-history-r10": true,
+        "engineering.js?v=20261212-history-r10": true,
+        "app.js?v=20261212-history-r10": true
+      },
+      "canonical_text_retained_fraction": 1.0,
+      "html_bytes": 2712,
+      "canonical_html_bytes": 1598
+    },
+    "browser_visual_verified": false
+  },
+  "readonly_replay": "docs/evidence/history-rounding-local-18765-20261212.json",
+  "readonly_replay_events": 18765,
+  "locked_samples": "docs/evidence/history-rounding-samples-20110518.csv",
+  "sample_lock": "docs/evidence/history-rounding-sample-lock-20110518.json",
+  "source_artifacts_protected": "config/reference-evidence",
+  "no_schedule_or_request_cap_changes": true,
+  "no_policy_or_forecast_rewrites": true,
+  "findings": [
+    "Original台期結字10000016700published2011-05-04,effective2011-05-18from201105contracts.14indexproductsfloor tonearestfuturestick,midpointup;fixed15sec101observationsunchanged.2012delayedcloseisdifferentrevision.",
+    "Presentationcoveronly2011May,noexactMay2publicationday. Slide6priorfloor,7nearest,8TX/TXO1pointsettlementexample,10formula101,11TX/TXOsettlementtick1,14May18rollout;MTXnotdirectlylisted. Notoptionpremiumtick.",
+    "BoundedJanuaryticklookupnotestablished;MaydecknotbackfilledtoJanuaryorApril. Onlymainreplaydate2011-05-18;MTX/January/Aprilnotrepriced.",
+    "100original13:00exclusive..13:25inclusivesamplesplus13:30officialclose1lockedbeforecomputation. All101values,order,timezone,rawindices,sourceSHA,productticks,independentclose,andTAIFEXresultsretained.",
+    "TWSEhistoricaldate/title15sec/full1081rows/orderchecked;independentFMTQIKclose8944.84matches. TAIFEXMay2011TX/TXOofficial8934alsoexactlymatchespriorcanonicaldatasetrows.",
+    "Decimalprecision80sum902348.61/101;exactindependentintegerfraction90234861/10100,quotient8934,remainder1461;bothnearest1pointresults8934. Signeddifference0forTXandTXO.",
+    "ThisisONEactualmarketdatewithtworesultchecks,not2independentdays. Actualmean8934.144653...flooralso8934;agreementdoesnotidentifytherule.Syntheticmidpointsverifyroundingonly.",
+    "Mismatchfixturekeepscomputed8934andreportsdifferencewithoutretuning;missingSHA/tick/date/close/sampleorder fails. No formalforecast,trainingorforwardsamplewrites.",
+    "215local/finalcloudtests;68protectedartifacts0errors=67official+1researcher-derivedlock. RawPDFandoriginalresponsebytespreserved,derivedlocknotmislabelledofficial.",
+    "Priorcalendar48/40,futures33/31,2008dates6/4,sampling2012/14dates12/8,cost4trades12components,2010/11dates6/4,January1081databut0prices,and32day211209series12unpricedpreserved.",
+    "Public5corefilesand3immutableevidenceURLsbyte-identical.Private18owneronly,4coredata/scriptsplus3evidencefilesexact;rootplatformmarkupretains100percentcanonicaltext/r10markers.HTTP/VMnotbrowservisual."
+  ],
+  "remaining": {
+    "historical_prices": "Only2011-05-18TX/TXOsharedindexcaseaccepted;otherdates/productsincludingJanuary/April/MTXneedapplicabletick,completeofficialstreams,independentclosesandversionevidence.",
+    "historical_availability": "Originalcontemporaneousarchive/versionandpublication-timeproofremainuncertified.",
+    "version_chain": "May2011floor-to-nearestidentified,butcompleteinterveningversions,2016Niftyeffectivedateandimmediatepre2019remainopen.",
+    "A3f": "TAIFEX2012-08-02closureoriginal,2006-2011calendars,market-specificTWSEoriginals.",
+    "A3h": "Original2008/2013taxapprovals.",
+    "other_core": "12unpricedcases,fourcompanyeffectivecoefficients,synchronousquotes/depth/actualpaperfills,200matureforwardorigins,browservisual."
+  },
+  "next_checks": {
+    "existing_2026_12_14_batches": "06:20/16:20/18:20Asia/Taipei;assess06:40/16:40/18:40afterward;websitevisibilityseparate.",
+    "no_new_automation_or_manual_substitute": true
+  }
+}
