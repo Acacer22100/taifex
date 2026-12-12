@@ -61,3 +61,11 @@ node('#chain-rate').value='zero';vm.runInContext('drawChain()',context);assert.o
 console.log(JSON.stringify({engineering_page:'passed',observed_rate_selector:'passed',zero_rate_selector:'passed',quote_rows:data.options.rows,full_audit_rows:data.intraday_full_audit.series_checked}));
 
 context.location.hash='#factors';vm.runInContext('render()',context);assert.ok(node('#main').innerHTML.includes('tx_adjacent_minute_rv_single_book'));console.log('native RV factor render passed; browser visual is still unverified');
+context.location.hash='#strategies';vm.runInContext('render()',context);
+const costs=data.paper_research.cost_model_validation;
+assert.equal(costs.version,'paper-costs-per-contract-v2');assert.equal(costs.source_artifacts_verified,true);assert.equal(costs.synthetic_only,true);
+assert.equal(costs.single_side_three_contracts.total,'27');assert.equal(costs.cash_settlement_three_contracts.total,'27');
+assert.equal(costs.scenario_checks.length,4);assert.ok(costs.scenario_checks.every(x=>x.synthetic_only&&x.status==='calculated'));
+for(const s of ['逐口稅額與現金結算稅基','合成研究情境','未確認','5940','-11304','舊結算紀錄不回寫'])assert.ok(node('#main').innerHTML.includes(s),s);
+assert.equal(data.paper_research.automatic_entries_enabled,false);assert.equal(data.live_trading,false);
+console.log('paper per-contract tax/cash-basis render passed; original trading gates retained');

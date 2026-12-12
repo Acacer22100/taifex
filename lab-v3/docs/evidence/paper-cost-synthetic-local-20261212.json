@@ -1,0 +1,99 @@
+{
+  "version": "paper-costs-per-contract-v2",
+  "snapshot": "tw-tax-guidance-observed-20261212",
+  "observed_date": "2026-12-12",
+  "source_ids": [
+    "tax_ntbt_20261212",
+    "tax_mof_871953260",
+    "tax_taifex_products_20261212",
+    "tax_taifex_fees_20261212"
+  ],
+  "source_artifacts_verified": true,
+  "synthetic_only": true,
+  "single_side_three_contracts": {
+    "status": "calculated",
+    "amount_per_contract": "437500",
+    "rate": "0.00002",
+    "contracts": 3,
+    "unrounded_per_contract": "8.75000",
+    "rounded_per_contract": "9",
+    "total": "27",
+    "rounding": "per_contract_TWD_half_up"
+  },
+  "entry_three_contracts": {
+    "status": "calculated",
+    "amount_per_contract": "8750",
+    "rate": "0.001",
+    "contracts": 3,
+    "unrounded_per_contract": "8.750",
+    "rounded_per_contract": "9",
+    "total": "27",
+    "rounding": "per_contract_TWD_half_up"
+  },
+  "exit_three_contracts": {
+    "status": "calculated",
+    "amount_per_contract": "10750",
+    "rate": "0.001",
+    "contracts": 3,
+    "unrounded_per_contract": "10.750",
+    "rounded_per_contract": "11",
+    "total": "33",
+    "rounding": "per_contract_TWD_half_up"
+  },
+  "cash_settlement_three_contracts": {
+    "status": "calculated",
+    "amount_per_contract": "437500",
+    "rate": "0.00002",
+    "contracts": 3,
+    "unrounded_per_contract": "8.75000",
+    "rounded_per_contract": "9",
+    "total": "27",
+    "rounding": "per_contract_TWD_half_up"
+  },
+  "scenario_checks": [
+    {
+      "event": "premium_exit",
+      "side": "long",
+      "quantity": 3,
+      "synthetic_only": true,
+      "status": "calculated",
+      "tax_total": "60",
+      "net_pnl_decimal": "5940"
+    },
+    {
+      "event": "cash_settlement",
+      "side": "long",
+      "quantity": 3,
+      "synthetic_only": true,
+      "status": "calculated",
+      "tax_total": "54",
+      "net_pnl_decimal": "-11304"
+    },
+    {
+      "event": "premium_exit",
+      "side": "short",
+      "quantity": -3,
+      "synthetic_only": true,
+      "status": "calculated",
+      "tax_total": "60",
+      "net_pnl_decimal": "-6060"
+    },
+    {
+      "event": "cash_settlement",
+      "side": "short",
+      "quantity": -3,
+      "synthetic_only": true,
+      "status": "calculated",
+      "tax_total": "54",
+      "net_pnl_decimal": "11196"
+    }
+  ],
+  "tax_basis": "TXO entry/exit premium amount; ITM cash settlement official final index times contract multiplier",
+  "rounding": "each contract and each event/side separately; then sum legs, never net quantities",
+  "unknown_low_amount": "0 < unrounded tax per contract <= 1 TWD: unresolved exemption/rounding order; net PnL unavailable",
+  "actual_tax_paid_known": false,
+  "actual_fee_tariff_known": false,
+  "historical_applicability_certified": false,
+  "historical_2008_2013_originals_obtained": false,
+  "full_cost_acceptance": false
+}

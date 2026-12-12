@@ -3,8 +3,9 @@ from __future__ import annotations
 from datetime import datetime
 import math
 from .core import now,digest
-from .derivatives import payoff_summary,official_settlement,payoff
+from .derivatives import payoff_summary,official_settlement
 from .diagnostics import trade_metrics
+from .paper_costs import position_costs,validation_report,VERSION as COST_VERSION
 
 VERSION='timestamped-paper-v1'
 CATALOG=[
@@ -51,6 +52,7 @@ def check_entry(intent,quotes,at,max_age_seconds=90,max_leg_skew_seconds=2):
       'fill_model':'displayed side and size; hypothetical paper fill, not guaranteed execution','live_trading':False}
 
 def settle_position(position,rows):
+    if not position.get('legs'):return {'status':'settlement_cost_unknown','reason':'cost_legs_missing','net_pnl':None}
     prices=[]
     for leg in position['legs']:
         value=official_settlement(rows,position.get('product','TXO'),leg['contract'],leg['expiry'])
@@ -58,17 +60,14 @@ def settle_position(position,rows):
         prices.append(value)
     if len(set(leg['expiry'] for leg in position['legs']))>1:return {'status':'calendar_requires_leg_cashflows_and_mark_to_market','net_pnl':None}
     if len(set(prices))!=1:return {'status':'inconsistent_official_settlements','net_pnl':None}
-    entry=payoff([prices[0]],position['legs'],position['multiplier'],position['fee_per_contract'],position['tax_rate'],position['slippage_points'])[0]
-    # Cash settlement handling fee is an explicit scenario, never assumed to be a broker tariff.
-    charge=position.get('settlement_fee_per_contract')
-    settlement_tax=position.get('settlement_tax_rate')
-    if charge is None or settlement_tax is None:return {'status':'settlement_cost_unknown','net_pnl':None}
-    tax=sum(abs(l['quantity'])*max((prices[0]-l['strike']) if l['kind']=='C' else l['strike']-prices[0],0)*position['multiplier']*settlement_tax for l in position['legs'])
-    return {'status':'settled','net_pnl':float(entry-charge*sum(abs(l['quantity']) for l in position['legs'])-tax),
-      'official_settlement':prices[0],'cost_basis':position.get('cost_label','explicit hypothetical cost scenario')}
+    costs=position_costs(position,settlement_index=prices[0])
+    if costs['status']!='calculated':return {'status':'settlement_cost_unknown','reason':costs['status'],'net_pnl':None,'cost_breakdown':costs}
+    return {'status':'settled','net_pnl':costs['net_pnl'],'net_pnl_decimal':costs['net_pnl_decimal'],
+      'official_settlement':prices[0],'cost_basis':costs['cost_label'],'caller_cost_label':position.get('cost_label'),
+      'cost_model_version':COST_VERSION,'actual_tax_paid_known':False,'cost_breakdown':costs}
 
 def mark_to_market(position,quotes,at):
-    total=0.;fees=0.
+    exit_prices=[]
     for leg in position['legs']:
         q=quotes.get((leg['contract'],leg['strike'],leg['kind']))
         if not q or not q.get('quote_timestamp'):return {'status':'missing_exit_quotes','net_pnl':None}
@@ -77,9 +76,11 @@ def mark_to_market(position,quotes,at):
         if q.get('bid') is None or q.get('ask') is None or q['bid']<=0 or q['ask']<q['bid']:return {'status':'invalid_exit_bid_ask','net_pnl':None}
         price=q.get('bid') if leg['quantity']>0 else q.get('ask')
         if price is None:return {'status':'missing_exit_quotes','net_pnl':None}
-        total+=leg['quantity']*(price-leg['premium'])*position['multiplier']
-        fees+=abs(leg['quantity'])*(2*position['fee_per_contract']+(price+leg['premium'])*position['multiplier']*position['tax_rate']+2*position['slippage_points']*position['multiplier'])
-    return {'status':'marked_with_observed_exit_quotes','net_pnl':total-fees,'exit_time':at,'mark_is_execution':False}
+        exit_prices.append(price)
+    costs=position_costs(position,exit_prices=exit_prices,exit_at=at)
+    if costs['status']!='calculated':return {'status':'exit_cost_unknown','reason':costs['status'],'net_pnl':None,'mark_is_execution':False,'cost_breakdown':costs}
+    return {'status':'marked_with_observed_exit_quotes','net_pnl':costs['net_pnl'],'net_pnl_decimal':costs['net_pnl_decimal'],
+      'exit_time':at,'mark_is_execution':False,'cost_model_version':COST_VERSION,'actual_tax_paid_known':False,'cost_breakdown':costs}
 
 def screen(options,spot):
     rows=options.get('chain',[]);contracts=sorted({r['contract'] for r in rows if r.get('expiry') and r['session']=='一般'});out=[]
@@ -128,7 +129,10 @@ def run(ledger,options,spot,datasets,risk):
         result=settle_position(position,settlement_rows)
         if result['status']=='settled':ledger.append('paper_settlement',position['_id'],dict(result,position_id=position['_id'],verified_at=now()))
     closed=ledger.records('paper_settlement')
-    return {'version':VERSION,'catalog':catalog,'decisions':ledger.records('paper_decision')[-20:],
+    return {'version':VERSION,'cost_model_version':COST_VERSION,'cost_model_validation':validation_report(),
+      'existing_settlement_cost_versions':sorted(set(r.get('cost_model_version','legacy_unverified') for r in closed)),
+      'existing_settlements_recomputed':False,'actual_costs_verified':False,
+      'catalog':catalog,'decisions':ledger.records('paper_decision')[-20:],
       'statistics':trade_metrics([r['net_pnl'] for r in closed],1_000_000),'reference_capital_label':'hypothetical research capital; not user funds',
       'open_positions':len(ledger.records('paper_open'))-len(closed),'live_trading':False,
       'automatic_entries_enabled':False,'missing':['licensed timestamped quotes and depth','validated target-specific distribution','cost/margin review']}
