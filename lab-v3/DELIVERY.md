@@ -1,6 +1,6 @@
 # Market Evolution Lab V3.0 實際交付紀錄
 
-更新時間：2026-12-12T15:42:03.332870+08:00
+更新時間：2026-12-14T06:43:42.607262+08:00
 
 系統已開始保存真正前瞻預測；現階段 R1。未完成項目公開列出，並未宣稱完整 67 節規格全部驗收。
 
@@ -15,7 +15,7 @@
 | TAIEX | 2006-01-02–2026-12-11 | 5147 | 20.94 |
 | TAIEX_TR | 2006-01-02–2026-12-11 | 5147 | 20.94 |
 
-期貨實際契約歷史：{'continuous_series': 'research factors only; unadjusted/difference/ratio separated', 'contracts': 788, 'execution_backtest_enabled': False, 'first': '2006-01-02', 'historical_spec_audit': False, 'last': '2026-12-11', 'nonpositive_settlement_rows_excluded_from_continuous': 34157, 'products': ['MTX', 'TX', 'TMF'], 'rolls': 251, 'rows': 96000}。
+期貨實際契約歷史：{'continuous_series': 'research factors only; unadjusted/difference/ratio separated', 'contracts': 788, 'execution_backtest_enabled': False, 'first': '2006-01-02', 'historical_spec_audit': False, 'last': '2026-12-14', 'nonpositive_settlement_rows_excluded_from_continuous': 34176, 'products': ['MTX', 'TX', 'TMF'], 'rolls': 251, 'rows': 96019}。
 
 TXO 行情 6366 筆；有效盤後價差 760 筆；可估算 IV 548 筆。均非盤中可成交證據。
 
@@ -34,7 +34,7 @@ TXO 行情 6366 筆；有效盤後價差 760 筆；可估算 IV 548 筆。均非
 
 ## 驗收與限制
 
-測試：{'tests': 237, 'failures': 0, 'timestamp': '2026-12-12T15:41:31.447252+08:00'}。
+測試：{'tests': 237, 'failures': 0, 'timestamp': '2026-12-14T06:43:17.924159+08:00'}。
 
 | 驗收條件 | 狀態 | 證據或限制 |
 |---|---|---|
