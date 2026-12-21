@@ -1,32 +1,32 @@
 # Market Evolution Lab V3.0 實際交付紀錄
 
-更新時間：2026-12-21T06:41:47.263652+08:00
+更新時間：2026-12-21T16:51:24.071326+08:00
 
 系統已開始保存真正前瞻預測；現階段 R1。未完成項目公開列出，並未宣稱完整 67 節規格全部驗收。
 
 網站：https://acacer22100.github.io/taifex/lab-v3/。儲存庫：https://github.com/Acacer22100/taifex/tree/main/lab-v3 。
 
-第一期 180 天實驗起始：2026-12-07T21:43:39.178660+08:00；正式預測 60 筆，已到期驗證 28 筆。
+第一期 180 天實驗起始：2026-12-07T21:43:39.178660+08:00；正式預測 66 筆，已到期驗證 32 筆。
 
 ## 歷史資料與研究結果
 
 | 標的 | 範圍 | 筆數 | 年數 |
 |---|---|---:|---:|
-| TAIEX | 2006-01-02–2026-12-18 | 5152 | 20.96 |
-| TAIEX_TR | 2006-01-02–2026-12-18 | 5152 | 20.96 |
+| TAIEX | 2006-01-02–2026-12-21 | 5153 | 20.97 |
+| TAIEX_TR | 2006-01-02–2026-12-21 | 5153 | 20.97 |
 
-期貨實際契約歷史：{'continuous_series': 'research factors only; unadjusted/difference/ratio separated', 'contracts': 790, 'execution_backtest_enabled': False, 'first': '2006-01-02', 'historical_spec_audit': False, 'last': '2026-12-21', 'nonpositive_settlement_rows_excluded_from_continuous': 34262, 'products': ['MTX', 'TX', 'TMF'], 'rolls': 252, 'rows': 96200}。
+期貨實際契約歷史：{'continuous_series': 'research factors only; unadjusted/difference/ratio separated', 'contracts': 790, 'execution_backtest_enabled': False, 'first': '2006-01-02', 'historical_spec_audit': False, 'last': '2026-12-21', 'nonpositive_settlement_rows_excluded_from_continuous': 34274, 'products': ['MTX', 'TX', 'TMF'], 'rolls': 252, 'rows': 96232}。
 
-TXO 行情 6322 筆；有效盤後價差 920 筆；可估算 IV 696 筆。均非盤中可成交證據。
+TXO 行情 5744 筆；有效盤後價差 756 筆；可估算 IV 576 筆。均非盤中可成交證據。
 
 | 標的 | 週期 | 樣本數 | ML 報酬 MAE | 歷史均值 MAE | ML Brier | 基準 Brier |
 |---|---:|---:|---:|---:|---:|---:|
-| TAIEX | T+1 | 756 | 0.008530 | 0.008497 | 0.246481 | 0.245938 |
-| TAIEX | T+5 | 152 | 0.020721 | 0.020736 | 0.238911 | 0.241061 |
-| TAIEX | T+20 | 38 | 0.048024 | 0.046799 | 0.237984 | 0.231853 |
-| TAIEX_TR | T+1 | 756 | 0.008538 | 0.008508 | 0.245763 | 0.245223 |
-| TAIEX_TR | T+5 | 152 | 0.020767 | 0.020784 | 0.235804 | 0.238217 |
-| TAIEX_TR | T+20 | 38 | 0.047984 | 0.046982 | 0.223448 | 0.219858 |
+| TAIEX | T+1 | 756 | 0.008519 | 0.008485 | 0.246416 | 0.245804 |
+| TAIEX | T+5 | 152 | 0.019269 | 0.019104 | 0.240240 | 0.240788 |
+| TAIEX | T+20 | 38 | 0.042737 | 0.042409 | 0.243051 | 0.236471 |
+| TAIEX_TR | T+1 | 756 | 0.008526 | 0.008496 | 0.245676 | 0.245076 |
+| TAIEX_TR | T+5 | 152 | 0.019370 | 0.019169 | 0.238402 | 0.235786 |
+| TAIEX_TR | T+20 | 38 | 0.043074 | 0.042732 | 0.235294 | 0.231013 |
 
 以上為探索性樣本外結果。歷史發布時間未稽核；不作正式優勢或可交易結論。最後 252 日保留集未用於選模。
 
@@ -34,7 +34,7 @@ TXO 行情 6322 筆；有效盤後價差 920 筆；可估算 IV 696 筆。均非
 
 ## 驗收與限制
 
-測試：{'tests': 237, 'failures': 0, 'timestamp': '2026-12-21T06:41:13.439171+08:00'}。
+測試：{'tests': 237, 'failures': 0, 'timestamp': '2026-12-21T16:50:49.532183+08:00'}。
 
 | 驗收條件 | 狀態 | 證據或限制 |
 |---|---|---|
@@ -61,8 +61,8 @@ TXO 行情 6322 筆；有效盤後價差 920 筆；可估算 IV 696 筆。均非
 | 策略模擬測試通過 | partial | timestamp/depth/cost/official-settlement paper engine and calendar quote MTM tested; no licensed prospective execution feed or validated P distribution |
 | 風險管理及壓力測試通過 | pass | risk_gate tests and stress-results.json; hypothetical paper limits |
 | 不交易機制測試通過 | pass | data/edge/quotes/risk failures produce NO_TRADE |
-| 第一筆正式預測成功產生 | pass | 492bca1e4ace91cbc149c1be4c6d6566c9cd56e4d6ae7019dc346ca1cdb56afb |
-| 到期驗證功能通過測試 | pass | isolated event tests; actual matured formal evaluations: 28 |
+| 第一筆正式預測成功產生 | pass | c6f6b3b577c8e8f93fadc9b95bb85da169d0ff0df1135b0ece450c699bbb8617 |
+| 到期驗證功能通過測試 | pass | isolated event tests; actual matured formal evaluations: 32 |
 | 自主進化引擎完成至少一次完整實驗循環 | pass | finite hypothesis->train->walk-forward->independent reject->retained baseline; all experiments kept |
 | 新因子組合及候選模型可自動產生 | pass | enumerated feature ablation / Ridge alpha / RF search; no arbitrary generated code |
 | 挑戰者拒絕、晉升及回退流程通過測試 | pass | isolated fixture only; no actual candidate promoted |
