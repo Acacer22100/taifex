@@ -1,0 +1,123 @@
+{
+  "scope": "Operational storage regression only; original13/history/model/visual acceptance unchanged",
+  "date_taipei": "2026-12-23",
+  "source_commit": "fab24d50c544ccdbc29f2db9bb27b92acb068d49",
+  "canonical_data_commit": "2ed69804cf82e8ee65955d52d7c0858d9980c284",
+  "cloud_run": 51310260712,
+  "cloud_job": 158507304778,
+  "cloud_conclusion": "success",
+  "source_pages": 51310258879,
+  "data_pages": 51313251040,
+  "local_tests": 242,
+  "cloud_tests": 242,
+  "independent_storage_tests": 5,
+  "resource_before": {
+    "at": "2026-12-23T16:36:35.506806+08:00",
+    "data_bytes": 1508573812,
+    "disk_free_bytes": 89479778304,
+    "limit_bytes": 1500000000,
+    "max_cycle_seconds": 480,
+    "max_requests": 600,
+    "reasons": [
+      "configured_storage_budget_exceeded"
+    ],
+    "status": "stop_nonessential_research"
+  },
+  "protected_blobs": {
+    "checked": 680,
+    "changes": []
+  },
+  "official_vix_reference": {
+    "url": "https://www.taifex.com.tw/file/taifex/Dailydownload/vix/log2data/202612new.txt",
+    "sha256": "3ccf1ac2c24ab8817a012f18f15ef01f9e82f6f4c70c753060d1f2291eb52e8c",
+    "date": "2026-12-23",
+    "value": 39.14
+  },
+  "verification": {
+    "commit": "2ed69804cf82e8ee65955d52d7c0858d9980c284",
+    "all_public_bytes_match": true,
+    "old_ledger_prefix_unchanged": true,
+    "common_immutable_parts": 81,
+    "compared_tail_events": 201,
+    "before_event_count": 23897,
+    "before_head": "d6bda559becdf2bdcf556bf4b412d36fbe2cd130788ebe90650c327f6d4bc63b",
+    "after_manifest": {
+      "event_count": 24277,
+      "head": "845a8c70bff196762790a6727284f49cdbd2f15b319125a8b8c12c71dd7686b4"
+    },
+    "resource": {
+      "at": "2026-12-23T18:43:42.687087+08:00",
+      "data_bytes": 1132143577,
+      "disk_free_bytes": 89835577344,
+      "limit_bytes": 1500000000,
+      "max_cycle_seconds": 480,
+      "max_requests": 600,
+      "reasons": [],
+      "status": "ok"
+    },
+    "budget": {
+      "at": "2026-12-23T18:38:23.812378+08:00",
+      "limit": 600,
+      "requests": 80
+    },
+    "backup": {
+      "compressed_bytes": 52139804,
+      "compression": "gzip",
+      "events": 24274,
+      "head": "9738e207e238386aa69194aa01e9cf0cacf0c75f7ee67578039fb494b8bd600b",
+      "integrity": "ok",
+      "tamper_resistance": "local hash chain; privileged operators can rewrite; external checkpoint recommended"
+    },
+    "integrity": {
+      "events": 24274,
+      "head": "9738e207e238386aa69194aa01e9cf0cacf0c75f7ee67578039fb494b8bd600b",
+      "integrity": "ok",
+      "tamper_resistance": "local hash chain; privileged operators can rewrite; external checkpoint recommended"
+    },
+    "forecasts_ok": true,
+    "vix": {
+      "status": "ready",
+      "value": 39.14,
+      "observation_date": "2026-12-23"
+    },
+    "collection": {
+      "at": "2026-12-23T18:38:14.825994+08:00",
+      "available_closed_files": 60,
+      "backfill_pending_files": 0,
+      "base_date": "2026-12-23",
+      "errors": [],
+      "expected_files": 60,
+      "new_archives": 2,
+      "pending": [],
+      "status": "ready"
+    },
+    "audit": {
+      "status": "ready",
+      "base_date": "2026-12-23",
+      "source_pending_files": 0,
+      "pending": [],
+      "price_unverifiable_series": 13
+    },
+    "latest_dates": {
+      "futures": "2026-12-23",
+      "options": "2026-12-23"
+    },
+    "risk": "NO_TRADE",
+    "live_trading": false
+  },
+  "automation": {
+    "id": "73d2b34b-cf2d-46a4-9cec-6637747f3610",
+    "status": "ACTIVE",
+    "schedule_unchanged": true,
+    "notification_policy": "failed_runs_only",
+    "write_scope_unchanged": "lab-v3/config/recovery-request.json only",
+    "deterministic_resource_failure_stops_repeated_recovery_requests": true
+  },
+  "limitations": [
+    "Future storage growth remains subject to unchanged 1.5GB cap.",
+    "Single push recovery success is not multi-day on-time schedule acceptance.",
+    "Legacy local uncompressed backups are retained and still counted.",
+    "Temporary backup verification uses system temp disk; original policy measures data/ only.",
+    "Private site not republished; no browser visual acceptance claimed."
+  ]
+}
