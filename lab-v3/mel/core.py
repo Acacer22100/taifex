@@ -1,6 +1,6 @@
 from __future__ import annotations
-import hashlib, json, sqlite3, gzip, os, zipfile, re,io,uuid
-from contextlib import contextmanager
+import hashlib, json, sqlite3, gzip, os, zipfile, re,io,uuid,shutil,tempfile
+from contextlib import contextmanager,closing
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -128,6 +128,32 @@ class Ledger:
         dest=sqlite3.connect(path)
         with dest:self.db.backup(dest)
         dest.close()
+    def backup_verified_compressed(self,path):
+        # Keep the durable backup lossless without retaining a second full SQLite
+        # file in the budgeted data directory. Verify the actual gzip round trip
+        # before atomically replacing the previous verified backup.
+        path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
+        staged=path.with_name('.'+path.name+'.'+uuid.uuid4().hex+'.tmp')
+        try:
+            with tempfile.TemporaryDirectory(prefix='mel-backup-') as work:
+                original=Path(work)/'snapshot.sqlite';restored=Path(work)/'restored.sqlite'
+                self.backup(original)
+                with closing(sqlite3.connect(original)) as db:
+                    db.row_factory=sqlite3.Row;expected=self.verify(db)
+                with original.open('rb') as src,staged.open('wb') as output:
+                    with gzip.GzipFile(filename='',mode='wb',fileobj=output,mtime=0) as compressed:
+                        shutil.copyfileobj(src,compressed)
+                    output.flush();os.fsync(output.fileno())
+                with gzip.open(staged,'rb') as compressed,restored.open('wb') as output:
+                    shutil.copyfileobj(compressed,output)
+                with closing(sqlite3.connect(restored)) as db:
+                    db.row_factory=sqlite3.Row;actual=self.verify(db)
+                if actual!=expected:raise ValueError('compressed backup chain mismatch')
+                rec=dict(actual,compression='gzip',compressed_bytes=staged.stat().st_size)
+            os.replace(staged,path)
+            return rec
+        finally:
+            if staged.exists():staged.unlink()
     def export_archives(self,directory,max_bytes=8_000_000):
         # Snapshot first: later appends cannot alter this export's manifest head.
         snapshot=sqlite3.connect(':memory:');snapshot.row_factory=sqlite3.Row;self.db.backup(snapshot)
@@ -168,6 +194,9 @@ class Ledger:
                     self.db.execute('INSERT INTO events(seq,id,kind,key,created_at,payload,previous_hash,chain_hash) VALUES(?,?,?,?,?,?,?,?)',tuple(r[k] for k in ['seq','id','kind','key','created_at','payload','previous_hash','chain_hash']))
             verified=self.verify()
             if verified['head']!=meta['head'] or meta.get('event_count',verified['events'])!=verified['events']:raise ValueError('archive head mismatch')
+        # A clean restore may leave the entire committed database duplicated in
+        # its WAL. Reclaim it after commit, preserving every row and chain hash.
+        self.db.execute('PRAGMA wal_checkpoint(TRUNCATE)')
 
 class Fetcher:
     def __init__(self,ledger,max_requests=300):self.ledger=ledger;self.count=0;self.max_requests=max_requests

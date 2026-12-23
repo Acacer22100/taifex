@@ -378,8 +378,8 @@ def build(run_research=False):
     with gzip.open(export,'wt',encoding='utf8') as handle:
         for row in ledger.db.execute('SELECT * FROM events ORDER BY seq'):handle.write(canonical(dict(row))+'\n')
     ledger.export_archives(ROOT/'data/ledger-parts')
-    backups=ROOT/'data/backups';backups.mkdir(exist_ok=True);backup=backups/'latest.sqlite';ledger.backup(backup)
-    restored=Ledger(backup);check=restored.verify();restored.db.close()
+    backups=ROOT/'data/backups';backups.mkdir(exist_ok=True)
+    check=ledger.backup_verified_compressed(backups/'latest.sqlite.gz')
     write_json(ROOT/'reports/backup-verification.json',check)
     write_json(ROOT/'reports/run-latest.json',{'at':now(),'new_evaluations':evaluation_count,'issue':issued,'integrity':data['integrity'],'backup_restored':True,'forward_performance':'pending'})
     print(json.dumps({'forecasts':len(forecast_all),'issued':issued,'coverage':coverage,'experiments':len(experiments),'integrity':data['integrity']},ensure_ascii=False),flush=True)
