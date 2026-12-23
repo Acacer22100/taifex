@@ -1,1 +1,1 @@
-{"at":"2026-12-23T06:32:35.206562+08:00","data_bytes":1505279646,"disk_free_bytes":89484640256,"limit_bytes":1500000000,"max_cycle_seconds":480,"max_requests":600,"reasons":["configured_storage_budget_exceeded"],"status":"stop_nonessential_research"}
+{"at":"2026-12-23T09:17:10.447969+08:00","data_bytes":1506068392,"disk_free_bytes":89483411456,"limit_bytes":1500000000,"max_cycle_seconds":480,"max_requests":600,"reasons":["configured_storage_budget_exceeded"],"status":"stop_nonessential_research"}
