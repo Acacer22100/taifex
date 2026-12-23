@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "request_id": "scheduler-overdue-20261223-1620-20261223083432000-c2a82ede",
-  "requested_at": "2026-12-23T08:34:32.000Z",
+  "request_id": "scheduler-overdue-20261224-0620-20261223223044000-6d867d36",
+  "requested_at": "2026-12-23T22:30:44.000Z",
   "reason": "scheduler_overdue",
-  "expected_slot": "2026-12-23:16:20"
+  "expected_slot": "2026-12-24:06:20"
 }
